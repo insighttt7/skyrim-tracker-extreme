@@ -8,6 +8,7 @@
               'skyrim-tracker-eid':'eid'};
   var MARKS = 'skyrim-tracker-marks';
   var FILTERS = 'skyrim-tracker-filters';
+  var ADDONS_OFF = 'skyrim-tracker-addons-off';   // ids of the add-ons the player switched off
   var other = {};
 
   // Tauri may not be ready on the very first calls: wait a moment and try again
@@ -38,6 +39,7 @@
       if (KEYS[k]) { var v = S[KEYS[k]]; return (v === undefined || v === null) ? null : String(v); }
       if (k === MARKS) return S.marks ? JSON.stringify(cleanMarks(S.marks)) : null;
       if (k === FILTERS) return S.filters ? JSON.stringify(S.filters) : null;
+      if (k === ADDONS_OFF) return S.addons_off ? JSON.stringify(S.addons_off) : null;
       return Object.prototype.hasOwnProperty.call(other, k) ? other[k] : null;
     },
     setItem: function(k, v){
@@ -51,6 +53,11 @@
         var f = {}; try { f = JSON.parse(v) || {}; } catch(e){}
         S.filters = f; send('filters', Object.keys(f).length ? f : null); return;
       }
+      if (k === ADDONS_OFF) {
+        var a = []; try { a = JSON.parse(v) || []; } catch(e){}
+        a = Array.isArray(a) ? a.filter(function(id){ return typeof id === 'string' && id; }) : [];
+        S.addons_off = a; send('addons_off', a.length ? a : null); return;
+      }
       other[k] = v;
     },
     removeItem: function(k){
@@ -58,6 +65,7 @@
       if (KEYS[k]) { delete S[KEYS[k]]; send(KEYS[k], null); return; }
       if (k === MARKS) { delete S.marks; send('marks', null); return; }
       if (k === FILTERS) { delete S.filters; send('filters', null); return; }
+      if (k === ADDONS_OFF) { delete S.addons_off; send('addons_off', null); return; }
       delete other[k];
     },
     clear: function(){ other = {}; },
@@ -70,12 +78,17 @@
   // through exported(), see export_csv in main.rs)
   var exportDone = null;
   window.SteApp = {
+    ruleErrors: function(messages){ invoke('log_rule_errors', {messages: messages}); },
     openData: function(){ invoke('open_data_folder'); },
+    openNexus: function(){ invoke('open_nexus_page'); },
     exportCsv: function(name, text){
       if (exportDone) return Promise.resolve(false);
       return new Promise(function(r){ exportDone = r; invoke('export_csv', {name: name, text: text}); });
     },
-    exported: function(ok){ var r = exportDone; exportDone = null; if (r) r(!!ok); }
+    exported: function(ok){ var r = exportDone; exportDone = null; if (r) r(!!ok); },
+    // an add-on switched on or off: the app reads the last save again
+    reloadSave: function(){ invoke('reload_save'); },
+    reloaded: function(ok){ if (window.onSteReloaded) window.onSteReloaded(!!ok); }
   };
 
   // "Choose .ess file" opens the Windows dialog

@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Skyrim Tracker Extreme</title>
+
 <style>
 /* fonts: Tracker Title - titles and row names, Barlow SC - interface, Crimson Text - notes and digits */
 /* STE Title Strut: only the space, so rows in every language keep one height. */
@@ -67,7 +68,8 @@ body.searching .panel.search-hit{display:block;margin-bottom:8px}
 .bg-base{position:fixed;inset:0;pointer-events:none;z-index:0}
 .bg-base.bg-shutter{z-index:3;opacity:.999}
 #themeFade{position:fixed;inset:0;z-index:2147483646;pointer-events:none;opacity:0;will-change:opacity;contain:strict}
-input[type=text],textarea{cursor:var(--cur-text)}
+body{user-select:none;-webkit-user-select:none}
+input[type=text],textarea,[contenteditable="true"]{cursor:var(--cur-text);user-select:text;-webkit-user-select:text}
 body *{font-variant-numeric:lining-nums tabular-nums}
 .bg-base .bg-pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;visibility:hidden;user-select:none}
 /* no transitions on the first paint and during a theme switch */
@@ -93,6 +95,7 @@ body:where(:not(.theme-parchment)){
   --c-dg:#ec8378;
   --c-db:#ee9a5c;
   --c-ae:#5a4fd8;
+  --c-addon:#4fc3c8;
   --c-nec:#b58cff;
   --c-rc:#d4e86a;
   --cur:image-set(url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InNobiIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFjMjQzMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA3MDkwYyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGQ9Ik0zIDIgTDMgMjUgTDkgMTkuNSBMMTMgMjggTDE3LjUgMjYgTDEzLjYgMTcuNiBMMjEuNSAxNy42IFoiIGZpbGw9InVybCgjc2huKSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zIDIgTDMgMjUgTDkgMTkuNSBMMTEgMjMuOCBMOC42IDEzIFoiIGZpbGw9IiM1YTY4NzgiIG9wYWNpdHk9Ii41NSIvPjxwYXRoIGQ9Ik0zIDIgTDMgMjUgTDkgMTkuNSBMMTMgMjggTDE3LjUgMjYgTDEzLjYgMTcuNiBMMjEuNSAxNy42IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZhODNhMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTUuMiA3IEw1LjIgMjAuMiBMOS42IDE2LjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzkzYTNiNiIgc3Ryb2tlLXdpZHRoPSIuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIuODUiLz48L3N2Zz4=") 1x,url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDMyIDMyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InNobiIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFjMjQzMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA3MDkwYyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGQ9Ik0zIDIgTDMgMjUgTDkgMTkuNSBMMTMgMjggTDE3LjUgMjYgTDEzLjYgMTcuNiBMMjEuNSAxNy42IFoiIGZpbGw9InVybCgjc2huKSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zIDIgTDMgMjUgTDkgMTkuNSBMMTEgMjMuOCBMOC42IDEzIFoiIGZpbGw9IiM1YTY4NzgiIG9wYWNpdHk9Ii41NSIvPjxwYXRoIGQ9Ik0zIDIgTDMgMjUgTDkgMTkuNSBMMTMgMjggTDE3LjUgMjYgTDEzLjYgMTcuNiBMMjEuNSAxNy42IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZhODNhMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTUuMiA3IEw1LjIgMjAuMiBMOS42IDE2LjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzkzYTNiNiIgc3Ryb2tlLXdpZHRoPSIuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIuODUiLz48L3N2Zz4=") 2x) 3 2,auto;
@@ -155,6 +158,7 @@ body:where(.theme-parchment){
   --c-dg:#8c3a4a;
   --c-db:#b4561c;
   --c-ae:#3f37b0;
+  --c-addon:#1f6f73;
   --c-nec:#6b3fa6;
   --c-rc:#5f6e0e;
   --j-pole:#120c06;
@@ -200,11 +204,11 @@ body:where(.theme-parchment){
 .topbar .center{justify-self:center;position:relative}
 .topbar .right{justify-self:start;width:100%;max-width:320px}
 .sticky-shell .topbar{margin-bottom:16px}
-body.tb-stuck .topbar,body.tabs-stuck .tabs-row{background:var(--nh-stick)}
+.topbar.tb-stuck,.sticky-shell.stuck .tabs-row{background:var(--nh-stick)}
 .topbar > .right{display:flex;align-items:center;gap:10px}
-body.tb-stuck:where(:not(.theme-parchment)) .topbar,body.tabs-stuck:where(:not(.theme-parchment)) .tabs-row{box-shadow:0 8px 22px rgba(0,0,0,.55)}
-body.tb-stuck:where(.theme-parchment) .topbar,body.tabs-stuck:where(.theme-parchment) .tabs-row{box-shadow:0 8px 20px rgba(90,60,25,.28)}
-body.tabs-stuck .topbar{box-shadow:none}
+body:where(:not(.theme-parchment)) .topbar.tb-stuck,body:where(:not(.theme-parchment)) .sticky-shell.stuck .tabs-row{box-shadow:0 8px 22px rgba(0,0,0,.55)}
+body:where(.theme-parchment) .topbar.tb-stuck,body:where(.theme-parchment) .sticky-shell.stuck .tabs-row{box-shadow:0 8px 20px rgba(90,60,25,.28)}
+.sticky-shell.stuck .topbar{box-shadow:none}
 @media(max-width:1099px){
   .topbar{grid-template-columns:auto 1fr;grid-template-areas:"c c" "l r";row-gap:14px}
   .topbar .center{grid-area:c}
@@ -310,7 +314,7 @@ body:where(.theme-parchment) .theme-btn .icon-moon{display:none}
   transition:opacity .28s cubic-bezier(.4,0,.2,1),transform .28s cubic-bezier(.4,0,.2,1);
   will-change:opacity,transform
 }
-body.tabs-stuck .title-row{opacity:0;transform:scale(.92)}
+.sticky-shell.stuck .title-row{opacity:0;transform:scale(.92)}
 .title-row h1{
   user-select:none;
   text-transform:uppercase;
@@ -519,7 +523,7 @@ body:where(.theme-parchment) .x-tip{box-shadow:0 8px 22px rgba(90,60,25,.25)}
 }
 
 /* mini profile: level, name and progress in place of the title once the tabs stick */
-body.tabs-stuck .mini-prof{opacity:1;pointer-events:auto;cursor:var(--cur-hand)}
+.sticky-shell.stuck .mini-prof{opacity:1;pointer-events:auto;cursor:var(--cur-hand)}
 .mini-prof{
   user-select:none;
   font-family:var(--f-ui);
@@ -541,8 +545,8 @@ body.tabs-stuck .mini-prof{opacity:1;pointer-events:auto;cursor:var(--cur-hand)}
   height:max-content
 }
 body:where(:not(.theme-parchment)) .mini-prof{transform:scale(.92)}
-body.tabs-stuck:where(:not(.theme-parchment)) .mini-prof{transform:scale(1)}
-body:where(.theme-parchment) .mini-prof,body.tabs-stuck:where(.theme-parchment) .mini-prof{transform:none}
+body:where(:not(.theme-parchment)) .sticky-shell.stuck .mini-prof{transform:scale(1)}
+body:where(.theme-parchment) .mini-prof,body:where(.theme-parchment) .sticky-shell.stuck .mini-prof{transform:none}
 .mini-prof .mav{
   font-family:var(--f-ui);
   font-weight:600;
@@ -576,6 +580,8 @@ body:where(.theme-parchment) .mini-prof .mav{
   background:linear-gradient(90deg,color-mix(in srgb,var(--c-opt) 55%,#000),var(--c-opt));
   box-shadow:none
 }
+.mini-prof.full .mbar i{background:linear-gradient(90deg,color-mix(in srgb,var(--c-done) 50%,#000),var(--c-done))}
+.mini-prof.full .mpc{color:var(--c-done)}
 .mini-prof .mpc{margin-left:8px}
 
 /* tabs, the pills under them and the scroll buttons beside them */
@@ -668,7 +674,7 @@ body:where(.theme-parchment) .tab:not(.active):hover{color:color-mix(in srgb,var
   .tab{padding:9px 4px 11px;font-size:15px;letter-spacing:.02em}
 }
 @media(min-width:1100px){
-  body.tabs-stuck .tab{font-size:20px;padding:10px 16px 12px;letter-spacing:.1em}
+  .sticky-shell.stuck .tab{font-size:20px;padding:10px 16px 12px;letter-spacing:.1em}
 }
 .icon-group{display:flex;align-items:center;gap:6px;pointer-events:none;opacity:0;transition:opacity .3s cubic-bezier(.4,0,.2,1)}
 .icon-group.left{justify-self:start;transform-origin:left center}
@@ -1007,9 +1013,9 @@ html :is(.q .q-n,.pg-list .n):lang(it){
   font-family:'STE Title Text',var(--f-text);
   font-weight:400
 }
-html :is(.q .q-n,.pg-list .n):lang(pl){font-family:'STE Title Strut',var(--f-text)}
-html :is(.q .q-n,.pg-list .n):lang(ja),html :is(.q .q-n,.pg-list .n):lang(zh-Hant){font-family:'STE Title Strut',var(--f-text);font-weight:500}
-html :is(.q .q-n,.pg-list .n):lang(ru){font-family:'STE Title Strut','STE Cyrillic Serif',var(--f-text)}
+html :is(.q .q-n,.pg-list .n,.adv-quest > span,.adv-title):lang(pl){font-family:'STE Title Strut',var(--f-text)}
+html :is(.q .q-n,.pg-list .n,.adv-quest > span,.adv-title):lang(ja),html :is(.q .q-n,.pg-list .n,.adv-quest > span,.adv-title):lang(zh-Hant){font-family:'STE Title Strut',var(--f-text);font-weight:500}
+html :is(.q .q-n,.pg-list .n,.adv-quest > span,.adv-title):lang(ru){font-family:'STE Title Strut','STE Cyrillic Serif',var(--f-text)}
 /* the page is zoomed by 1.05 on wide screens: the text of rows and notes keeps 19px */
 @media(min-width:1400px){
   :is(.q-n,body.dense .q-n,body.dense .inner .q-n,.tip-body,.er-msg){font-size:calc(19px / 1.05)}
@@ -1094,6 +1100,7 @@ body.dense .chip{height:21px;padding:0 8px;font-size:11.5px}
 .chip.not,.chip.notobtained,.chip.notdiscovered{--c:var(--c-not);--pl-fill:22%;--pl-edge:50%;--pl-text:55%}
 .chip.rarecurios,.chip.hearthfire,.chip.ae{--pl-fill:36%;--pl-text:15%}
 .chip.ae{--c:var(--c-ae);min-width:0;letter-spacing:.12em;--pl-fill:46%;--pl-text:22%}
+.chip.addon{--c:var(--c-addon);--pl-fill:36%;--pl-text:15%;letter-spacing:.1em}
 .chip.mark.m-toggle:hover,.chip.done.m-toggle:hover,.ma:hover,.ma.all:hover{--pl-fill:52%;--pl-edge:90%;--pl-text:22%}
 .q .s > .chip + .chip{margin-left:12px}
 body :is(.chip:not(.retort),.tip-body .chip-inline,.ma,.stp){padding:0 2px;font-weight:700}
@@ -1580,6 +1587,76 @@ body:where(.theme-parchment) .zoom-badge .zb-v{color:var(--nh-ink)}
 }
 .pg-hide:hover,.st-btn:hover{color:var(--nh-ink);border-color:var(--hide-hi)}
 
+/* Advanced inspector: existing theme surfaces and type families. */
+.adv-box{position:fixed;z-index:9997;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden;background:var(--bx-bg);border:1px solid var(--bx-line);color:var(--nh-ink);visibility:hidden;opacity:0;pointer-events:none;transform:translateY(9px);transition:opacity .2s ease,transform .24s ease,visibility .24s;isolation:isolate}
+.adv-box.on{visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0);transition:none}
+.adv-box:focus{outline:none}
+html.adv-page-locked,html.adv-page-locked body{overflow:hidden;overscroll-behavior:none}
+.adv-box .tip-head{flex:none;padding:12px 20px}
+.adv-body{display:flex;flex:1;min-height:0;overflow:hidden}
+.adv-side{display:flex;flex-direction:column;width:258px;min-width:0;flex:none;border-right:1px solid var(--nh-line);background:var(--nh-hover);overflow:hidden}
+.adv-side-head{display:flex;align-items:baseline;justify-content:space-between;padding:15px 18px 10px;flex:none}
+.adv-side-head h2{margin:0;font:600 19px/1.5 var(--f-ui)}
+.adv-count{font:16px/1.5 var(--f-ui);color:var(--nh-dim);font-variant-numeric:tabular-nums}
+.adv-search-wrap{position:relative;margin:0 12px 11px;flex:none}
+.adv-search-wrap svg{position:absolute;left:10px;top:10px;width:14px;height:14px;pointer-events:none;color:var(--nh-ink)}
+.adv-search{display:block;width:100%;height:34px;padding:5px 9px 5px 32px;box-sizing:border-box;background:var(--bx-bg);border:1px solid var(--bx-line);border-radius:0;color:var(--nh-ink);font:500 14px/1.5 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;appearance:none;-webkit-appearance:none}
+.adv-search::-webkit-search-cancel-button,.adv-search::-webkit-search-decoration{display:none}
+.adv-search:focus{outline:none;border-color:var(--nh-gold)}
+.adv-search::placeholder{color:transparent;opacity:0}
+.adv-placeholder{position:absolute;left:32px;right:9px;top:0;bottom:0;display:flex;align-items:center;pointer-events:none;white-space:nowrap;overflow:hidden;font:500 14px/1.5 var(--f-ui);letter-spacing:1px;text-transform:uppercase;color:var(--nh-dim)}
+.adv-search-dots{position:relative;top:1px;flex:none}
+.adv-search:not(:placeholder-shown)+.adv-placeholder{display:none}
+.adv-list{flex:1;min-height:0;overflow-y:auto}
+.adv-quest{position:relative;display:flex;flex-direction:column;justify-content:center;gap:3px;width:100%;min-height:60px;flex:none;box-sizing:border-box;padding:5px 18px;border:0;background:none;text-align:left;color:var(--nh-dim);cursor:var(--cur-hand,pointer)}
+.adv-quest:before{content:'';position:absolute;left:0;top:9px;bottom:9px;width:2px;background:var(--nh-gold);opacity:0}
+.adv-quest:hover{background:var(--nh-hover);color:var(--nh-ink)}
+.adv-quest.on{background:var(--lang-on);color:var(--nh-ink)}
+.adv-quest.on:before{opacity:1}
+.adv-quest span,.adv-quest small{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adv-quest span{font:500 15px/1.5 var(--f-title)}
+html .adv-box .adv-quest > span:is(:lang(ru),:lang(pl)){font-size:19px;line-height:1.25}
+.adv-quest small{font:16px/1.5 var(--f-ui);color:var(--nh-dim)}
+.adv-main{display:flex;flex-direction:column;flex:1;min-width:0;min-height:0;padding:0 23px 20px;overflow:hidden}
+.adv-identity{flex:none;text-align:center;padding:23px 4px 21px;border-bottom:1px solid var(--nh-line)}
+.adv-title{margin:0;font:500 25px/1.5 var(--f-title);color:var(--nh-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adv-id{margin:7px 0 0;font:16px/1.5 var(--f-ui);letter-spacing:.04em;color:var(--nh-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adv-columns{display:grid;grid-template-columns:1fr 1.12fr 1fr;flex:1;min-height:0;padding-top:21px;overflow:hidden}
+.adv-column{display:flex;flex-direction:column;min-width:0;min-height:0;padding:0 17px;overflow-y:auto}
+.adv-column:first-child{padding-left:0}
+.adv-column:last-child{padding-right:0}
+.adv-column+.adv-column{border-left:1px solid var(--nh-line)}
+.adv-column h3{margin:0 0 21px;flex:none;font:600 17px/1.5 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--nh-dim)}
+.adv-value{font:16px/1.5 var(--f-ui);color:var(--nh-ink);margin:0;overflow-wrap:anywhere;font-variant-numeric:lining-nums proportional-nums}
+.adv-muted{font:16px/1.5 var(--f-ui);color:var(--nh-dim);margin:0;overflow-wrap:anywhere}
+.adv-stage-list{display:flex;flex-direction:column;flex:none}
+.adv-stage{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:29px;font:16px/1.5 var(--f-ui);color:var(--nh-ink);font-variant-numeric:lining-nums proportional-nums}
+.adv-stage>span:first-child{font-variant-numeric:lining-nums proportional-nums;letter-spacing:normal}
+.adv-stage-state{white-space:nowrap}
+.adv-stage-label.complete{color:var(--c-done)}
+.adv-stage-label.failed{color:var(--c-fail)}
+.adv-stage-state.done{color:var(--c-done)}
+.adv-stage-state.not{color:var(--c-not)}
+.adv-stage-state.unknown{color:var(--nh-dim)}
+.adv-condition{padding:0 0 24px}
+.adv-condition-label{margin:0 0 5px;font:16px/1.5 var(--f-ui);color:var(--nh-dim)}
+.adv-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;min-height:43px;box-sizing:border-box;padding:8px 16px;border-top:1px solid var(--nh-line)}
+.adv-foot span{font:600 15px/1.5 var(--f-ui);color:var(--nh-ink)}
+.adv-mod-name{color:inherit;text-decoration:none;cursor:var(--cur-hand,pointer)}
+.adv-mod-name:hover{text-decoration:underline;text-underline-offset:7px;text-decoration-skip-ink:auto}
+.adv-mod-name:focus-visible{outline:1px solid var(--nh-gold);outline-offset:3px}
+.adv-list,.adv-column{overscroll-behavior:contain;scroll-behavior:auto;scrollbar-width:none;touch-action:pan-y}
+.adv-list::-webkit-scrollbar,.adv-column::-webkit-scrollbar{display:none}
+.adv-box *,.adv-box *::before,.adv-box *::after{transition:none!important;animation:none!important}
+.adv-empty{padding:17px;font:16px/1.5 var(--f-ui);color:var(--nh-dim)}
+.adv-search-empty{margin:20px 0 0;overflow-wrap:anywhere;min-height:0;overflow-y:auto;scrollbar-width:none}
+.adv-search-empty::-webkit-scrollbar{display:none}
+.st-row[data-r="advanced"] .d{white-space:nowrap;overflow-wrap:normal}
+.adv-box [hidden]{display:none!important}
+@media(max-width:850px){.adv-side{width:220px}.adv-main{padding:0 16px 16px}.adv-column{padding:0 11px}.adv-title{font-size:22px}}
+@media(max-width:650px){.adv-side{width:175px}.adv-main{padding:0 11px 12px}.adv-identity{padding:15px 0}.adv-title{font-size:18px}.adv-columns{padding-top:14px}.adv-column{padding:0 7px}.adv-column h3{font-size:13px;letter-spacing:.04em;margin-bottom:12px}.adv-value,.adv-stage{font-size:13px}.adv-side-head{padding-left:12px}.adv-quest{padding-left:12px}}
+@media(prefers-reduced-motion:reduce){.adv-box{transition:none!important}}
+
 /* Settings box (F6) */
 .st-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:2px 0 10px}
 .st-body::-webkit-scrollbar{display:none}
@@ -1589,6 +1666,12 @@ body:where(.theme-parchment) .zoom-badge .zb-v{color:var(--nh-ink)}
 .st-row .t{display:flex;flex-direction:column;gap:2px;min-width:0}
 .st-row .n{font-family:var(--f-title);font-size:15px;font-weight:500;color:var(--nh-ink)}
 .st-row .d{font-family:var(--f-ui);font-size:13px;color:var(--nh-dim);overflow-wrap:anywhere}
+.st-addon-list{--addon-row-height:56px;max-height:calc(5 * var(--addon-row-height));overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.st-addon-list:has(> .st-row:nth-child(6)){overscroll-behavior:contain}
+.st-addon-list::-webkit-scrollbar{display:none}
+.st-addon-list .st-row{height:var(--addon-row-height);min-height:var(--addon-row-height)}
+.st-addon-list .t{flex:1;overflow:hidden}
+.st-addon-list .n,.st-addon-list .d{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st-btn{flex:none;padding:4px 10px;font-size:11.5px}
 .st-btn:disabled{opacity:.4;pointer-events:none}
 .st-btn.ask{color:var(--c-fail);border-color:var(--c-fail)}
@@ -1604,11 +1687,14 @@ body:where(:not(.theme-parchment)) .st-lang li:not(.on) .c{color:color-mix(in sr
 .st-cb svg{width:16px;height:16px;visibility:hidden}
 .st-cb.on svg{visibility:visible}
 .st-cb:hover{border-color:var(--hide-hi)}
+.st-cb:disabled{opacity:.4;pointer-events:none}
+.st-row.bad .n,.st-row.bad .d{color:var(--c-fail)}
 .st-foot .vs span{transition:color .2s}
 .st-foot .vs span.msg{color:var(--c-done)}
 .set-btn svg{width:22px;height:22px}
 
-/* plugin warning in the player card (USSEP / USCCP missing) */
+/* USSEP compatibility warning in the player card */
+.patch-warning b{color:var(--c-opt)}
 .ste-warn{
   position:absolute;
   top:-4px;
@@ -1628,6 +1714,17 @@ body:where(:not(.theme-parchment)) .st-lang li:not(.on) .c{color:color-mix(in sr
 }
 .ste-warn.on{display:flex}
 .x-tip.wrap{white-space:normal;width:300px;line-height:1.45;background:var(--bx-bg);border-radius:0;transform:none}
+/* Add-on summary below Statistics; reserve the control column in the first two rows. */
+.ste-addons{position:absolute;top:34px;right:0;width:30px;height:30px;display:flex;align-items:center;justify-content:center;padding:0;cursor:var(--cur-hand,pointer);color:var(--nh-gold);border:1px solid color-mix(in srgb,var(--nh-brz,var(--nh-dim)) 70%,transparent);background:transparent}
+.ste-addons svg{width:17px;height:17px}
+.ste-addons:hover,.ste-addons:focus-visible{background:color-mix(in srgb,var(--nh-gold) 12%,transparent)}
+.ste-addons:focus-visible{outline:1px solid var(--nh-gold);outline-offset:2px}
+.player-info>.p-row:nth-of-type(-n+2){padding-right:38px}
+.player-info:has(.ste-warn.on)>.p-row:first-child{padding-right:76px}
+.addon-tooltip b{color:var(--c-opt);font-weight:600}
+.addon-tooltip .none{color:var(--nh-dim)}
+.addon-tooltip .addon-tip-row+.addon-tip-row{margin-top:5px}
+
 
 /* loading card: waiting, loading steps, error, done */
 body:not(.app-pre) .pre-card{display:none}
@@ -1784,6 +1881,12 @@ body:not(.has-save) #erBack{display:none}
 .stp .ic-done,.stp .ic-run,.stp .ic-fail{display:none}
 .stp.done .ic-done{display:block}
 .stp.fail .ic-fail{display:block}
+/* Player resources use the existing row spacing and icon dimensions. */
+.p-row.player-vitals{column-gap:18px;row-gap:5px}
+.player-vitals .pair{white-space:nowrap;flex:none}
+.player-vitals .p-v{display:inline-flex;align-items:baseline;white-space:nowrap;overflow-wrap:normal}
+.player-vitals .vital-separator{margin:0 4px;color:var(--nh-gold);font-weight:700}
+.player-vitals .pair[data-vital] > .p-v > .vital-separator{position:relative;top:-1px}
 </style>
 
 
@@ -1861,6 +1964,11 @@ body:not(.has-save) #erBack{display:none}
         <span class="pair"><span class="p-icon" title="Race"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.5c0 3.5 8 3.5 8 6.5s-8 3-8 6.5"/><path d="M12 1.5c0 3.5-8 3.5-8 6.5s8 3 8 6.5"/><path d="M5.5 4h5M5.5 12h5"/></svg></span><span class="p-k">Race:</span><span class="p-v">-</span></span>
         <span class="pair"><span class="p-icon" title="Game date"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="11" height="10" rx="1"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/><path d="M5 9h1.5M7.25 9h1.5M9.5 9H11M5 11h1.5M7.25 11h1.5"/></svg></span><span class="p-k">Date:</span><span class="p-v">-</span></span>
       </div>
+      <div class="p-row player-vitals" aria-label="Player attributes">
+        <span class="pair" data-vital="magicka"><span class="p-icon" title="Magicka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg></span><span class="p-k">Magicka:</span><span class="p-v">—</span></span>
+        <span class="pair" data-vital="health"><span class="p-icon" title="Health"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h4v4h4v4h-4v4H6v-4H2V6h4Z"/></svg></span><span class="p-k">Health:</span><span class="p-v">—</span></span>
+        <span class="pair" data-vital="stamina"><span class="p-icon" title="Stamina"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="2.7" r="1.3"/><path d="m8 5-2.2 2H2.5M8 5l2 3h3.5M8 5 6.8 9l2.7 2-1 3M6.8 9l-2 4H2"/></svg></span><span class="p-k">Stamina:</span><span class="p-v">—</span></span>
+      </div>
       <div class="p-row">
         <span class="pair"><span class="p-icon" title="Plugins"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h4v2.5a1.5 1.5 0 1 0 3 0V3h4v4h-2.5a1.5 1.5 0 1 0 0 3H14v4H3z"/></svg></span><span class="p-k">Plugins:</span><span class="p-v">-</span></span>
         <span class="pair"><span class="p-icon" title="Light"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="12" height="8" rx="1.5"/><path d="M2 7h12M5 4V2.5M11 4V2.5"/></svg></span><span class="p-k">Light:</span><span class="p-v">-</span></span>
@@ -1870,7 +1978,7 @@ body:not(.has-save) #erBack{display:none}
       </div>
       <!-- level and XP of the loaded save -->
       <div class="level-bar" id="levelBar" hidden data-level="" data-xp="0" data-xp-max="0"></div>
-      <!-- red "!" when the save lacks USSEP / USCCP (TrackerData.setPluginWarning) -->
+      <!-- USSEP compatibility warning -->
       <span class="ste-warn">!</span>
     </div>
     <div class="stats">
@@ -1889,7 +1997,7 @@ body:not(.has-save) #erBack{display:none}
       <button class="icon-pill" title="Enchanting" data-tab="enchanting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg></button>
       <button class="icon-pill" title="Ingredients" data-tab="reagents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></button>
       <button class="icon-pill" title="Spells" data-tab="spells"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8L3 12l7.1 3.2L12 21l1.9-5.8L21 12l-7.1-3.2z"/></svg></button>
-      <button class="icon-pill" title="Shouts" data-tab="shouts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 8 12l-5 2.5z" fill="currentColor"/><path d="M11 8.5a5 5 0 0 1 0 7"/><path d="M14.5 5.5a9.5 9.5 0 0 1 0 13"/><path d="M18 2.5a13.5 13.5 0 0 1 0 19"/></svg></button>
+      <button class="icon-pill" title="Shouts" data-tab="shouts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 8 12l-5 2.5z" fill="currentColor"/><path d="M11 8.5a5 5 0 0 1 0 7"/><path d="M14.5 5.5a9.5 9.5 0 0 1 0 13"/><path d="M18 2.5a13.5 13.5 0 0 1 0 19M21.5 15h.5"/></svg></button>
       <button class="icon-pill" id="scrollBottomBtn" type="button" title="Scroll to bottom" aria-label="Scroll to bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 7 7 7-7"/><path d="m5 12 7 7 7-7"/></svg></button>
     </div>
     <div class="tabs-center">
@@ -1938,7 +2046,7 @@ body:not(.has-save) #erBack{display:none}
   <div class="pill" data-tab="enchanting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg>Enchanting</div>
   <div class="pill" data-tab="reagents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>Ingredients</div>
   <div class="pill" data-tab="spells"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>Spells</div>
-  <div class="pill" data-tab="shouts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 8 12l-5 2.5z" fill="currentColor"/><path d="M11 8.5a5 5 0 0 1 0 7"/><path d="M14.5 5.5a9.5 9.5 0 0 1 0 13"/><path d="M18 2.5a13.5 13.5 0 0 1 0 19"/></svg>Shouts</div>
+  <div class="pill" data-tab="shouts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 8 12l-5 2.5z" fill="currentColor"/><path d="M11 8.5a5 5 0 0 1 0 7"/><path d="M14.5 5.5a9.5 9.5 0 0 1 0 13"/><path d="M18 2.5a13.5 13.5 0 0 1 0 19M21.5 15h.5"/></svg>Shouts</div>
   <div class="pill" data-tab="locations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Locations</div>
   <div class="pill" data-tab="perks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="1.5" d="M4.5 19.5 9.5 11l7.5 3.5L19.5 4.5"/><circle cx="4.5" cy="19.5" r="2.4" fill="currentColor" stroke="none"/><circle cx="9.5" cy="11" r="2.4" fill="currentColor" stroke="none"/><circle cx="17" cy="14.5" r="2.4" fill="currentColor" stroke="none"/><circle cx="19.5" cy="4.5" r="2.4" fill="currentColor" stroke="none"/></svg>Perks</div>
   <div class="pill" data-tab="collectibles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Collectibles</div>
@@ -1975,7 +2083,7 @@ body:not(.has-save) #erBack{display:none}
 
 <!-- Shouts -->
 <div class="panel" data-panel="shouts">
-  <div class="sec"><div class="sec-t">DRAGON SHOUTS<span class="tip-host"><button class="tip-icon" aria-label="Annotation" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg></button><div class="tip-box"><div class="tip-head"><span class="tip-title"><span class="tip-cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 8 12l-5 2.5z" fill="currentColor"/><path d="M11 8.5a5 5 0 0 1 0 7"/><path d="M14.5 5.5a9.5 9.5 0 0 1 0 13"/><path d="M18 2.5a13.5 13.5 0 0 1 0 19"/></svg></span>Dragon Shouts</span></div><div class="tip-body">A Word of Power only settles into memory once proven - learn it at a Word Wall, unlock it with a dragon soul, and shout it at least once to register it <span class="chip-glue">as <span class="chip-inline"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Learned</span>.</span></div></div></span></div>
+  <div class="sec"><div class="sec-t">DRAGON SHOUTS<span class="tip-host"><button class="tip-icon" aria-label="Annotation" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg></button><div class="tip-box"><div class="tip-head"><span class="tip-title"><span class="tip-cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 8 12l-5 2.5z" fill="currentColor"/><path d="M11 8.5a5 5 0 0 1 0 7"/><path d="M14.5 5.5a9.5 9.5 0 0 1 0 13"/><path d="M18 2.5a13.5 13.5 0 0 1 0 19M21.5 15h.5"/></svg></span>Dragon Shouts</span></div><div class="tip-body">A Word of Power only settles into memory once proven - learn it at a Word Wall, unlock it with a dragon soul, and shout it at least once to register it <span class="chip-glue">as <span class="chip-inline"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Learned</span>.</span></div></div></span></div>
   </div>
 </div>
 
@@ -2008,14 +2116,25 @@ body:not(.has-save) #erBack{display:none}
 <!-- Hidden Bosses -->
 <div class="panel" data-panel="bosses"></div>
 
+<!-- Treasures -->
+<div class="panel" data-panel="treasures"></div>
+
 <!-- Statistics -->
 <div class="panel" data-panel="stats"><div class="stx"></div></div>
 
 
 </div>
 
+<script src="rules.js"></script>
 <script>
 /* builds every tab's rows from the tables (__STE_TABLES__) before the other scripts run */
+function addonTagText(a){
+  const tag=String(a?.tag||'');
+  return tag.replace(/\u200B/g,'').trim()?tag:'';
+}
+function translatedRowName(names,key,english,fallbackKey){
+  return names?.[key]||(fallbackKey&&names?.[fallbackKey])||english;
+}
 (function(){
   var T = window.__STE_TABLES__ || {};
 
@@ -2049,6 +2168,8 @@ body:not(.has-save) #erBack{display:none}
     });
   }
   function rows(name){ return readCsv(T[name]); }
+  window.__STE_RULE_ROWS__ = rows('rules.csv');
+  window.__STE_QUEST_ROWS__ = rows('quests_tracker.csv');
 
   function esc(s){
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -2072,10 +2193,24 @@ body:not(.has-save) #erBack{display:none}
   // plugins every game has: their rows are never hidden
   // (_ResourcePack.esl is not one: it came with 1.6.1130 - its rows show only when the save has it)
   var BASE = {'skyrim.esm':1, 'update.esm':1, 'dawnguard.esm':1, 'hearthfires.esm':1, 'dragonborn.esm':1};
-  // Military Camps sub-blocks: the side a camp belongs to
-  var CAMP_SIDE = {'Imperial Legion':'imperial', 'Stormcloaks':'stormcloak'};
-
   function tags(r){ return (r.Tags || '').split('|').filter(Boolean); }
+  // add-on chips and quest tags read from the tables
+  var ADDONS = {};
+  (window.__STE_ADDONS__ || []).forEach(function(a){ ADDONS[a.id] = a; });
+  var AQ = window.__QUEST_TAGS__ = {optional: [], alternative: [], branches: {}};
+  function addonChip(r){
+    var a = r._Addon && ADDONS[r._Addon];
+    var tag = addonTagText(a);
+    return tag ? '<span class="chip addon" data-role="source"><span>' + esc(tag) + '</span></span>' : '';
+  }
+  function addonAttr(r, a){
+    if (r._Addon) a.push(['data-addon', r._Addon]);
+    if (r._TranslationKey) a.push(['data-translation-key', r._TranslationKey]);
+    var t = tags(r);
+    if (t.indexOf('Alternative') >= 0 && !a.some(function(x){ return x[0] === 'data-alternative'; })) a.push(['data-alternative', '1']);
+    if (t.indexOf('Optional') >= 0 && !a.some(function(x){ return x[0] === 'data-optional'; })) a.push(['data-optional', '1']);
+    return a;
+  }
   // Optional first, then the status chip (if any), then the content chips
   function chips(t, status){
     var out = (t.indexOf('Optional') >= 0 ? OPT : '') + (status || '');
@@ -2125,10 +2260,10 @@ body:not(.has-save) #erBack{display:none}
   function byEditorId(name, file){
     fill(name, rows(file).map(function(r){
       var t = tags(r), a = [];
-      if (r.SubBlock) a.push(['data-side', r.SubBlock.toLowerCase()]);   // spells: Dawnguard / Vampire side
-      a = a.concat(pluginAttr(r.ContentPlugin || r.Plugin));
+      var providers = [r.Plugin].concat((r.AltCandidates || '').split('|').filter(Boolean).map(function(c){return c.split(':')[0].trim()}));
+      a = a.concat(pluginAttr(r.ContentPlugin || providers.join('|')));
       if (t.indexOf('Optional') >= 0) a.push(['data-optional', '1']);
-      return [r.Block, r.SubBlock, row(r.EditorID, r.Name, chips(t), a)];
+      return [r.Block, r.SubBlock, row(r._Key || r.EditorID, r.Name, chips(t) + addonChip(r), addonAttr(r, a))];
     }));
   }
   byEditorId('spells', 'spells_tracker.csv');
@@ -2140,7 +2275,7 @@ body:not(.has-save) #erBack{display:none}
   fill('perks', rows('perks_tracker.csv').map(function(r){
     var t = tags(r), a = [['data-perk', r.Plugin + ':' + r.LocalID]].concat(pluginAttr(r.Plugin));
     if (t.indexOf('Optional') >= 0) a.push(['data-optional', '1']);
-    return [r.Block, r.SubBlock, row(r.EditorID, r.Name, chips(t), a)];
+    return [r.Block, r.SubBlock, row(r._Key || r.EditorID, r.Name, chips(t) + addonChip(r), addonAttr(r, a))];
   }));
 
   // books, collectibles
@@ -2149,7 +2284,7 @@ body:not(.has-save) #erBack{display:none}
       var first = r.BaseKeys.split('|')[0];
       var a = [['data-item', first]].concat(pluginAttr(first.split(':')[0]));
       if ((r.Mode || '').toUpperCase() === 'COUNT') a.push(['data-required', r.Required]);
-      return [r.Block, r.SubBlock, row(r.BaseEditorIDs, r.Name, chips(tags(r)), a)];
+      return [r.Block, r.SubBlock, row(r._Key || r.BaseEditorIDs, r.Name, chips(tags(r)) + addonChip(r), addonAttr(r, a))];
     }));
   }
   items('books', 'books_tracker.csv');
@@ -2161,15 +2296,14 @@ body:not(.has-save) #erBack{display:none}
     var id = (parseInt(m.slice(i + 1), 16) & 0xFFFFFF).toString(16).toUpperCase();
     while (id.length < 6) id = '0' + id;
     var a = pluginAttr(p);
-    if (CAMP_SIDE[r.SubBlock]) a.push(['data-side', CAMP_SIDE[r.SubBlock]]);   // Military Camps: the camp's side
-    return [r.Block, r.SubBlock, row(p + ':' + id, r.Name, chips(tags(r), NOT_DISCOVERED), a)];
+    return [r.Block, r.SubBlock, row(r._Key || p + ':' + id, r.Name, chips(tags(r), NOT_DISCOVERED) + addonChip(r), addonAttr(r, a))];
   }));
 
   // quests: Tab -> panel, Section -> section
   var PANEL = {'Skyrim':'skyrim', 'Dawnguard':'dawnguard', 'Dragonborn':'dragonborn',
-               'Townsfolk Requests':'subquests', 'Hidden Bosses':'bosses'};
+               'Townsfolk Requests':'subquests', 'Hidden Bosses':'bosses', 'Treasures':'treasures'};
   var SECTION_TITLE = {'AE': 'ANNIVERSARY EDITION'};
-  var SECTION_ATTR = {'AE': ' data-section="ae"'};
+  var SECTION_ATTR = {'AE': ' data-section="ae"', 'Creation Club': ' data-section="cc"'};
   var perPanel = {};
   rows('quests_tracker.csv').forEach(function(r){
     var secs = perPanel[PANEL[r.Tab]] = perPanel[PANEL[r.Tab]] || [];
@@ -2179,7 +2313,23 @@ body:not(.has-save) #erBack{display:none}
     var a = pluginAttr(plugin);
     if (r.NoCount.trim() === '1') a.push(['data-nocount', 'true']);
     if (r.Source) a.push(['data-source', r.Source.toLowerCase()]);
-    s.items.push([r.Block, r.SubBlock, row(r.Key, r.Name, '', a, r.EditorIDs.split('|'))]);
+    var key = r._Key || r.Key;
+    if ((r.Category || '').trim().toLowerCase() === 'handle') a.push(['data-handle', '1']);
+    if (r._Addon) a.push(['data-addon', r._Addon]);
+    if (r._TranslationKey) a.push(['data-translation-key', r._TranslationKey]);
+    tags(r).forEach(function(t){
+      if (t === 'Optional') AQ.optional.push(key);
+      if (t === 'Alternative') AQ.alternative.push(key);
+      if (r._Addon) {
+        var m = /^Branch=(.+):(.+)$/.exec(t);
+        // a branch group is the add-on's own: it never meets a vanilla group
+        if (m) {
+          var g = AQ.branches[r._Addon + ':' + m[1].trim()] = AQ.branches[r._Addon + ':' + m[1].trim()] || {};
+          (g[m[2].trim()] = g[m[2].trim()] || []).push(key);
+        }
+      }
+    });
+    s.items.push([r.Block, r.SubBlock, row(key, r.Name, '', a, r.EditorIDs.split('|'))]);
   });
   Object.keys(perPanel).forEach(function(name){
     panel(name).insertAdjacentHTML('beforeend', perPanel[name].map(function(s){
@@ -2215,15 +2365,15 @@ const DISC_ST={
   notdiscovered:{label:'Not discovered',icon:'<svg class="ic" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/></svg>'}
 };
 /* quest status from the save (TrackerData.load) */
-const QUEST_OPTIONAL=new Set(['MQ302','MQPaarthurnax','MGRejoinQuest','FreeformSkyhavenTempleA','FreeformSkyHavenTempleB','FreeformSkyHavenTempleD','DLC1Surgery','TGBan','DBEviction','FreeformValdDebt']);
+const QUEST_OPTIONAL=new Set(window.__QUEST_TAGS__.optional);
+const QUEST_ALTERNATIVE=new Set(window.__QUEST_TAGS__.alternative);
 const QUEST_DONE=new Set();
 /* Mark rows: quests the save cannot show, ticked by hand; saved per character ('-' before a save) */
 const QUEST_FAILED=new Set();
-const MARK_KEYS=new Set(['MGR01','MGR02','MGR30','MGR10','MGR11','MGR20','MGR20B','MGR21','DBrecurring','TGRNT','TGRBE','TGRGF','TGRSL','TGRFO','TGRDU','TGRHC','CR09','CR10','CR01','CR02','CR11','CR12','CR04','CR05','CR06','CR07','CR08','CR13','CR14','Favor254','Favor255','Favor252','Favor250','FreeformRiftenThane','Favor253','Favor258','Favor256','Favor257','ccBGSSSE001_Radiant_1','ccBGSSSE001_Radiant_2','ccBGSSSE001_Radiant_3','DLC1RH01','DLC1RH02','DLC1RH03','DLC1RH04','DLC1RH05','DLC1RH06','DLC1RH07','DLC1RH08','DLC1RV01','DLC1RV02','DLC1RV03','DLC1RV04','DLC1RV05','DLC1RV06','DLC1RV07','DLC2dunHrodulf','DLC2RRFavor05','DLC2TTR8','DLC2TTR2']);
 const MARK_DONE=new Set();
 
 /* the tabs that hold quests */
-const QUEST_PANELS=['skyrim','dawnguard','dragonborn','subquests','bosses'];
+const QUEST_PANELS=['skyrim','dawnguard','dragonborn','subquests','bosses','treasures'];
 /* row lists in page order, taken before any script moves or hides rows */
 const ORDER_ROWS={};
 (function(){
@@ -2240,21 +2390,86 @@ Object.keys(ORDER_ROWS).forEach(cat=>{
   ORDER_ROWS[cat].forEach(q=>{if(q.dataset.key) m.set(q.dataset.key,q)});
 });
 const questKey=q=>{const idEl=q.querySelector('.q-id');return q.dataset.key||(idEl?idEl.textContent.trim():'')};
+const TABLE_RULES=window.SteRules.compile(window.__STE_RULE_ROWS__||[]);
+let RULE_EFFECTS={};
+const ruleEffect=(cat,q)=>RULE_EFFECTS[cat]?.[q.dataset.key];
+function rowAlternative(cat,q){
+  const effect=ruleEffect(cat,q);
+  return effect?effect.status==='alternative':cat==='quests'?QUEST_ALTERNATIVE.has(q.dataset.key):q.dataset.alternative==='1';
+}
+function ruleIsCounted(cat,q,natural){
+  const effect=ruleEffect(cat,q);
+  if(natural===undefined){
+    const done=cat==='locations'?DISCOVERED_LOCATIONS.has(q.dataset.key):cat==='shouts'?LEARNED_SHOUT_WORDS.has(q.dataset.key):
+      cat==='enchanting'?LEARNED_ENCHANTMENTS.has(q.dataset.key):cat==='ingredients'?INGREDIENT_MASKS[q.dataset.key]===15:
+      cat==='books'?OBTAINED_BOOKS.has(q.dataset.item):cat==='collectibles'?OBTAINED_ITEMS.has(q.dataset.item):false;
+    natural=q.dataset.optional!=='1'||done;
+  }
+  // Learned alternative spells still count.
+  if(cat==='spells'&&rowAlternative(cat,q)&&LEARNED_SPELLS.has(q.dataset.key)) return true;
+  return effect?.count==='exclude'?false:effect?.count==='include'?true:natural;
+}
+function renderAlternative(cat,q,sEl){
+  sEl.querySelectorAll('.chip.alt').forEach(c=>c.remove());
+  if(!rowAlternative(cat,q)) return false;
+  sEl.querySelectorAll('.chip[data-role="status"]:not(.opt)').forEach(c=>c.remove());
+  q.querySelectorAll(':scope > .rt-slot').forEach(c=>c.remove());
+  const chip=document.createElement('span');
+  chip.className='chip alt';chip.dataset.role='status';chip.dataset.status='alt';
+  chip.innerHTML=ST.alt.icon+'<span>'+ST.alt.label+'</span>';
+  sEl.insertBefore(chip,afterOptional(sEl));
+  return true;
+}
+function applyRules(d){
+  const model={};
+  Object.entries(ORDER_ROWS).forEach(([cat,rows])=>{
+    model[cat]=rows.map(q=>({key:q.dataset.key,addon:q.dataset.addon||'',plugin:q.dataset.plugin||'',
+      rawKey:q.dataset.addon?q.dataset.key.slice(q.dataset.addon.length+1):q.dataset.key}));
+  });
+  const result=window.SteRules.evaluate(TABLE_RULES,d,model,{branches:window.__QUEST_TAGS__.branches});
+  RULE_EFFECTS=result.effects;
+  if(result.errors.length&&window.SteApp?.ruleErrors) window.SteApp.ruleErrors(result.errors);
+  const sets={quests:QUEST_DONE,locations:DISCOVERED_LOCATIONS,spells:LEARNED_SPELLS,
+    shouts:LEARNED_SHOUT_WORDS,enchanting:LEARNED_ENCHANTMENTS,perks:OBTAINED_PERKS,
+    books:OBTAINED_BOOKS,collectibles:OBTAINED_ITEMS};
+  Object.entries(ORDER_ROWS).forEach(([cat,rows])=>rows.forEach(q=>{
+    const effect=ruleEffect(cat,q),key=cat==='perks'?q.dataset.perk:
+      cat==='books'||cat==='collectibles'?q.dataset.item:q.dataset.key;
+    const completed=effect?.status==='done',failed=effect?.status==='failed';
+    const unavailable=rowAlternative(cat,q)&&cat!=='spells';
+    if(cat==='ingredients'){
+      if(completed) INGREDIENT_MASKS[key]=15;
+      else if(unavailable) INGREDIENT_MASKS[key]=0;
+    }else if(sets[cat]){
+      if(completed) sets[cat].add(key);
+      else if(failed||unavailable) sets[cat].delete(key);
+    }
+    if(cat==='quests'){
+      if(completed||unavailable) QUEST_FAILED.delete(key);
+      if(failed) QUEST_FAILED.add(key);
+    }
+    if(cat==='collectibles'&&q.dataset.required){
+      if(completed) COLLECTIBLE_COUNTS[key]=+q.dataset.required;
+      else if(unavailable) COLLECTIBLE_COUNTS[key]=0;
+    }
+  }));
+}
 ORDER_ROWS.quests.forEach(q=>{
   q.dataset.markId=q.dataset.key;
-  const p=q.closest('.panel').dataset.panel;
-  const idEl=q.querySelector('.q-id');
-  const ks=idEl?idEl.textContent.split(',').map(k=>k.trim()).filter(Boolean):[];
-  if(p==='subquests'||p==='bosses'||(ks.length&&ks.every(k=>MARK_KEYS.has(k)))) q.dataset.mark='1';
+  if(q.dataset.handle==='1') q.dataset.mark='1';
 });
 const isMarkDone=q=>MARK_DONE.has(q.dataset.markId);
 const MARKS_KEY='skyrim-tracker-marks';
 let markOwner='-';
 function readMarks(){try{return JSON.parse(localStorage.getItem(MARKS_KEY)||'{}')||{}}catch(e){return {}}}
+// Keep ticks saved with the old treasure-map keys.
+const LEGACY_TREASURE_MARKS=new Map([["STE_TreasureMap01","dunTreasMapRiverwood"],["STE_TreasureMap02","dunTreasMapValtheim"],["STE_TreasureMap03","dunTreasMapSolLightHouse"],["STE_TreasureMap04","dunTreasMapWhiterun"],["STE_TreasureMap05","dunTreasMapLostValleyRedoubt"],["STE_TreasureMap06","dunTreasMapKorvanjund"],["STE_TreasureMap07","dunTreasMapGallowsRock"],["STE_TreasureMap08","dunTreasMapDragonBridge"],["STE_TreasureMap09","dunTreasMapBrokenHelm"],["STE_TreasureMap10","dunTreasMapIlinaltasDeep"],["STE_TreasureMap11","dunTreasMapFortNeugrad"]]);
 function loadMarks(owner){
   markOwner=owner||'-';
   MARK_DONE.clear();
-  (readMarks()[markOwner]||[]).forEach(id=>MARK_DONE.add(id));
+  const saved=readMarks()[markOwner]||[];
+  saved.forEach(id=>MARK_DONE.add(LEGACY_TREASURE_MARKS.get(id)||id));
+  if(saved.some(id=>LEGACY_TREASURE_MARKS.has(id)))saveMarks();
 }
 function saveMarks(){
   try{
@@ -2275,7 +2490,7 @@ function renderQuestChips(){
     sEl.querySelectorAll('.chip').forEach(c=>c.remove());
     const panelName=q.closest('.panel').dataset.panel;
     let parts=rawStatusParts(questKey(q));
-    if(q.dataset.mark&&!(parts.includes('alt')&&!isMarkDone(q))) parts=[isMarkDone(q)?'done':'mark'];
+    if(q.dataset.mark&&!parts.includes('alt')&&!['done','failed'].includes(ruleEffect('quests',q)?.status)) parts=[isMarkDone(q)?'done':'mark'];
     if(panelName==='dawnguard'||panelName==='dragonborn') parts.push(panelName);
     else if(q.dataset.source) parts.push(q.dataset.source);
     parts.forEach(key=>{
@@ -2293,12 +2508,23 @@ function renderQuestChips(){
       }
       sEl.appendChild(chip);
     });
-    if(q.closest('[data-section="ae"]')){
+    if(q.closest('[data-section="ae"],[data-section="cc"]')){
       const aeChip=document.createElement('span');
       aeChip.className='chip ae';
       aeChip.dataset.role='source';
       aeChip.innerHTML='<span>AE</span>';
       sEl.appendChild(aeChip);
+    }
+    // the add-on chip comes after every other chip, as in the other tabs
+    if(q.dataset.addon){
+      const a=(window.__STE_ADDONS__||[]).find(x=>x.id===q.dataset.addon);
+      const tag=addonTagText(a);
+      if(tag){
+        const ch=document.createElement('span');
+        ch.className='chip addon';ch.dataset.role='source';
+        ch.innerHTML='<span></span>';ch.firstChild.textContent=tag;
+        sEl.appendChild(ch);
+      }
     }
   });
 }
@@ -2306,22 +2532,8 @@ function renderQuestChips(){
 /* locations */
 const DISCOVERED_LOCATIONS = new Set([]);   // row keys, filled by TrackerData.load()
 
-/* Civil War side from the quests: 'imperial', 'stormcloak' or null */
-function civilWarSide(){
-  const has=k=>QUEST_DONE.has(k);
-  if(has('CW02A')!==has('CW02B')) return has('CW02A')?'imperial':'stormcloak';
-  if(has('CW01A')!==has('CW01B')) return has('CW01A')?'imperial':'stormcloak';
-  return null;
-}
-/* Military Camps: until a side is joined all 16 are an Alternative line that counts as not discovered;
-   after it the player's own side stays an Alternative line and leaves the counter, and the camps
-   of the other side count as usual (all of them are enabled once the war is over) */
-function campIsAlt(q){
-  const side=civilWarSide();
-  return !side||side===q.dataset.side;
-}
-const locationIsCounted=q=>{const side=q.dataset.side&&civilWarSide();return !side||side!==q.dataset.side};
-const locationIsDone=q=>DISCOVERED_LOCATIONS.has(q.dataset.key)&&(!q.dataset.side||!campIsAlt(q));
+const locationIsCounted=q=>ruleIsCounted('locations',q);
+const locationIsDone=q=>DISCOVERED_LOCATIONS.has(q.dataset.key)&&!rowAlternative('locations',q);
 
 function renderLocations(){
   const panel = document.querySelector('.panel[data-panel="locations"]');
@@ -2334,8 +2546,8 @@ function renderLocations(){
 
     sEl.querySelectorAll('.chip.discovered, .chip.notdiscovered, .chip.alt').forEach(c => c.remove());
 
-    // a camp on the Alternative line shows only that chip: it is not discovered for the tracker, whatever the save says
-    if(q.dataset.side && campIsAlt(q)){
+    // Alternative camps show no discovery status.
+    if(rowAlternative('locations',q)){
       const a = document.createElement('span');
       a.className = 'chip alt'; a.dataset.role = 'status'; a.dataset.status = 'alt';
       a.innerHTML = ST.alt.icon + '<span>' + ST.alt.label + '</span>';
@@ -2383,29 +2595,10 @@ const LEARNED_SPELLS = new Set([]);   // row keys, filled by TrackerData.load()
 
 const LEARNED_SHOUT_WORDS = new Set([]);   // row keys, filled by TrackerData.load()
 
-/* Dawnguard side spells: Alternative line until a side is picked, then the other side counts only if learned */
-function dawnguardSide(){
-  const g=ALT_GROUPS.find(gr=>gr.branches[0].includes('DLC1VQ03Hunter'));
-  if(!g) return null;
-  if(branchIsDone(g.branches[0])) return 'dawnguard';
-  if(branchIsDone(g.branches[1])) return 'vampire';
-  return null;
-}
-function spellIsAlt(q){
-  const side=q.dataset.side;
-  if(!side) return false;
-  const picked=dawnguardSide();
-  return !picked||picked!==side;
-}
+function spellIsAlt(q){ return rowAlternative('spells',q); }
 function spellIsCounted(q){
-  const st = q.querySelector('.chip.obtained, .chip.notobtained');
-  const learned = !!(st && st.dataset.status === 'done');
-  if(q.dataset.side){
-    const picked=dawnguardSide();
-    return !picked||picked===q.dataset.side||learned;
-  }
-  if(q.dataset.optional !== '1') return true;
-  return learned;
+  const learned=LEARNED_SPELLS.has(q.dataset.key);
+  return ruleIsCounted('spells',q,q.dataset.optional!=='1'||learned);
 }
 
 function renderSpells(){
@@ -2494,9 +2687,7 @@ function updateTopSpellsStat(){
 const OBTAINED_PERKS = new Set([]);
 
 function perkIsCounted(q){
-  if(q.dataset.optional !== '1') return true;
-  const st = q.querySelector('.chip.obtained, .chip.notobtained');
-  return !!(st && st.dataset.status === 'done');
+  return ruleIsCounted('perks',q,q.dataset.optional!=='1'||OBTAINED_PERKS.has(q.dataset.perk));
 }
 
 function renderPerks(){
@@ -2506,6 +2697,7 @@ function renderPerks(){
   panel.querySelectorAll('.q').forEach(q => {
     const sEl = q.querySelector('.s');
     if(!sEl) return;
+    if(renderAlternative('perks',q,sEl)) return;
     sEl.querySelectorAll('.chip.obtained, .chip.notobtained').forEach(c => c.remove());
     const isObtained = OBTAINED_PERKS.has(q.dataset.perk);
     // an Optional row that is not obtained shows only its Optional chip
@@ -2577,6 +2769,7 @@ function renderCollectibles(){
   panel.querySelectorAll('.q').forEach(q => {
     const sEl = q.querySelector('.s');
     if(!sEl) return;
+    if(renderAlternative('collectibles',q,sEl)) return;
     sEl.querySelectorAll('.chip.obtained, .chip.notobtained').forEach(c => c.remove());
     const key = q.dataset.item;
     let isObtained;
@@ -2615,8 +2808,8 @@ function renderCollectibles(){
   panel.querySelectorAll('.cat').forEach(cat => {
     const body = cat.querySelector(':scope > .cat-b');
     if(!body) return;
-    const qs = [...body.querySelectorAll('.q')];
-    if(!qs.length) return;
+    const qs = [...body.querySelectorAll('.q')].filter(q=>ruleIsCounted('collectibles',q));
+    if(!body.querySelector('.q')) return;
     // Kagrumez gems: the block shows the gem count (X/5), other blocks the rows found
     let done = 0, total = 0;
     qs.forEach(q => {
@@ -2648,6 +2841,7 @@ function updateTopCollectiblesStat(){
   if(!panel) return;
   let done=0, total=0;
   panel.querySelectorAll('.q').forEach(q=>{
+    if(!ruleIsCounted('collectibles',q)) return;
     const st = q.querySelector('.chip.obtained, .chip.notobtained');
     if(!st) return;
     if(q.dataset.required){   // Kagrumez gems: every gem counts (0-5 of 5)
@@ -2680,6 +2874,7 @@ function renderBooks(){
   panel.querySelectorAll('.q').forEach(q => {
     const sEl = q.querySelector('.s');
     if(!sEl) return;
+    if(renderAlternative('books',q,sEl)) return;
     sEl.querySelectorAll('.chip.obtained, .chip.notobtained').forEach(c => c.remove());
     const isObtained = OBTAINED_BOOKS.has(q.dataset.item);
     const st = OBTAINED_ST[isObtained ? 'obtained' : 'notobtained'];
@@ -2694,8 +2889,8 @@ function renderBooks(){
   panel.querySelectorAll('.cat').forEach(cat => {
     const body = cat.querySelector(':scope > .cat-b');
     if(!body) return;
-    const qs = [...body.querySelectorAll('.q')];
-    if(!qs.length) return;
+    const qs = [...body.querySelectorAll('.q')].filter(q=>ruleIsCounted('books',q));
+    if(!body.querySelector('.q')) return;
     let done = 0;
     qs.forEach(q => {
       const st = q.querySelector('.chip.obtained, .chip.notobtained');
@@ -2728,6 +2923,7 @@ function renderShouts(){
     const nameEl = q.querySelector('.q-n');
     const sEl    = q.querySelector('.s');
     if(!nameEl || !sEl) return;
+    if(renderAlternative('shouts',q,sEl)) return;
 
     sEl.querySelectorAll('.chip.done, .chip.not').forEach(c => c.remove());
 
@@ -2745,8 +2941,8 @@ function renderShouts(){
   panel.querySelectorAll('.cat').forEach(cat => {
     const body = cat.querySelector(':scope > .cat-b');
     if(!body) return;
-    const qs = body.querySelectorAll('.q');
-    if(!qs.length) return;
+    const qs = [...body.querySelectorAll('.q')].filter(q=>ruleIsCounted('shouts',q));
+    if(!body.querySelector('.q')) return;
 
     let done = 0;
     qs.forEach(q => {
@@ -2774,7 +2970,7 @@ function updateTopShoutsStat(){
   // the top counter counts shouts, not words: a shout is done when all 3 words are learned
   let done=0, total=0;
   panel.querySelectorAll('.cat').forEach(cat=>{
-    const qs = cat.querySelectorAll('.q');
+    const qs = [...cat.querySelectorAll('.q')].filter(q=>ruleIsCounted('shouts',q));
     if(!qs.length) return;
     total++;
     const allLearned = [...qs].every(q=>{
@@ -2806,6 +3002,7 @@ function renderEnchanting(){
     const nameEl = q.querySelector('.q-n');
     const sEl    = q.querySelector('.s');
     if(!nameEl || !sEl) return;
+    if(renderAlternative('enchanting',q,sEl)) return;
 
     sEl.querySelectorAll('.chip.done, .chip.not').forEach(c => c.remove());
 
@@ -2823,8 +3020,8 @@ function renderEnchanting(){
   panel.querySelectorAll('.cat').forEach(cat => {
     const body = cat.querySelector(':scope > .cat-b');
     if(!body) return;
-    const qs = body.querySelectorAll('.q');
-    if(!qs.length) return;
+    const qs = [...body.querySelectorAll('.q')].filter(q=>ruleIsCounted('enchanting',q));
+    if(!body.querySelector('.q')) return;
 
     let done = 0;
     qs.forEach(q => {
@@ -2851,6 +3048,7 @@ function updateTopEnchantingStat(){
   if(!panel) return;
   let done=0, total=0;
   panel.querySelectorAll('.q').forEach(q=>{
+    if(!ruleIsCounted('enchanting',q)) return;
     total++;
     const st = q.querySelector('.chip.done, .chip.not');
     if(st && st.dataset.status === 'done') done++;
@@ -2880,6 +3078,7 @@ function renderIngredients(){
     const nameEl = q.querySelector('.q-n');
     const sEl    = q.querySelector('.s');
     if(!nameEl || !sEl) return;
+    if(renderAlternative('ingredients',q,sEl)) return;
 
     sEl.querySelectorAll('.chip.discovered, .chip.notdiscovered').forEach(c => c.remove());
     q.querySelectorAll(':scope > .rt-slot').forEach(c => c.remove());
@@ -2917,8 +3116,8 @@ function renderIngredients(){
   panel.querySelectorAll('.cat').forEach(cat => {
     const body = cat.querySelector(':scope > .cat-b');
     if(!body) return;
-    const qs = body.querySelectorAll('.q');
-    if(!qs.length) return;
+    const qs = [...body.querySelectorAll('.q')].filter(q=>ruleIsCounted('ingredients',q));
+    if(!body.querySelector('.q')) return;
     let done = 0;
     qs.forEach(q => {
       const st = q.querySelector('.chip[data-role="status"]');
@@ -2943,6 +3142,7 @@ function updateTopIngredientsStat(){
   if(!panel) return;
   let done=0, total=0;
   panel.querySelectorAll('.q').forEach(q=>{
+    if(!ruleIsCounted('ingredients',q)) return;
     total++;
     const st = q.querySelector('.chip[data-role="status"]');
     if(st && st.dataset.status === 'done') done++;
@@ -2963,10 +3163,10 @@ const QUEST_FILTERS=[{k:'all',l:'All'},{k:'done',l:'Done'},{k:'not',l:'Not done'
 const SIMPLE_FILTERS=[{k:'all',l:'All'},{k:'done',l:'Done'},{k:'not',l:'Not done'}];
 const FILTER_CONFIG={
   skyrim:QUEST_FILTERS,dawnguard:QUEST_FILTERS,
-  // Dragonborn has no Optional quests: no Optional pill there
-  dragonborn:QUEST_FILTERS.filter(f=>f.k!=='opt'),
+  dragonborn:QUEST_FILTERS,
   subquests:SIMPLE_FILTERS,
   bosses:SIMPLE_FILTERS,
+  treasures:SIMPLE_FILTERS,
   enchanting:[{k:'all',l:'All'},{k:'done',l:'Learned'},{k:'not',l:'Not learned'}],
   collectibles:[{k:'all',l:'All'},{k:'done',l:'Obtained'},{k:'not',l:'Not obtained'}],
   spells:[{k:'all',l:'All'},{k:'done',l:'Obtained'},{k:'not',l:'Not obtained'},{k:'opt',l:'Optional'},{k:'alt',l:'Alternative line'}],
@@ -2988,9 +3188,9 @@ let currentSearch='';
 // search covers every tab; clicking a result group opens that tab with the text kept
 let globalSearch=false;
 /* hidden panels, opened from the Skyrim tab */
-const HIDDEN_PANELS=['subquests','bosses'];
-const HIDDEN_LABELS={subquests:'Townsfolk Requests',bosses:'Hidden Bosses'};
-const SEARCH_ORDER=['dawnguard','skyrim','subquests','bosses','dragonborn','enchanting','reagents','spells','shouts','locations','perks','collectibles','books'];
+const HIDDEN_PANELS=['subquests','bosses','treasures'];
+const HIDDEN_LABELS={subquests:'Townsfolk Requests',bosses:'Hidden Bosses',treasures:'Treasures'};
+const SEARCH_ORDER=['dawnguard','skyrim','subquests','bosses','treasures','dragonborn','enchanting','reagents','spells','shouts','locations','perks','collectibles','books'];
 const GLOBAL_FILTERS=[{k:'all',l:'All'},{k:'done',l:'Done'},{k:'not',l:'Not done'}];
 const GLOBAL_DONE=['done','discovered'], GLOBAL_NOT=['not','notdiscovered','failed'];
 const filtersEl=document.getElementById('filters');
@@ -3000,7 +3200,10 @@ const searchBox=document.getElementById('searchBox');
 function filterConfig(panelName){
   if(globalSearch) return GLOBAL_FILTERS;
   const base=FILTER_CONFIG[panelName]||QUEST_FILTERS;
-  if(!['skyrim','dawnguard','dragonborn'].includes(panelName)) return base;
+  if(!['skyrim','dawnguard','dragonborn'].includes(panelName)){
+    const p=document.querySelector('.panel[data-panel="'+panelName+'"]');
+    return !base.some(f=>f.k==='alt')&&p?.querySelector('.chip.alt')?base.concat({k:'alt',l:'Alternative line'}):base;
+  }
   // Failed and Mark pills only when the tab has such rows
   const panel=document.querySelector('.panel[data-panel="'+panelName+'"]');
   const c=base.slice();
@@ -3155,7 +3358,7 @@ function activateTab(name,opts){
   if(name==='collectibles') renderCollectibles();
   if(name==='books') renderBooks();
   // another tab opens at its start, with the tabs row still stuck
-  if(prev&&prev.dataset.panel!==name&&document.body.classList.contains('tabs-stuck')){
+  if(prev&&prev.dataset.panel!==name&&document.getElementById('stickyShell').classList.contains('stuck')){
     const tr=document.querySelector('.tabs-row'),stuck=parseFloat(getComputedStyle(tr).top)+tr.offsetHeight;
     tr.style.position='static';
     const flow=tr.getBoundingClientRect().bottom+window.scrollY;
@@ -3178,85 +3381,27 @@ document.querySelectorAll('.cat-h').forEach(h=>{
 });
 
 /* counting */
-const ALT_GROUPS=[
-  { branches:[
-      ['CW01A','CW02A','CW03_imperial','CWObj_imperial','CWMission03_imperial','CWMission04_imperial','CWMission07_imperial','CWFortSiegeFort_imperial','CWSiegeObj_imperial'],
-      ['CW01B','CW02B','CW03_stormcloak','CWObj_stormcloak','CWMission03_stormcloak','CWMission04_stormcloak','CWMission07_stormcloak','CWFortSiegeFort_stormcloak','CWSiegeObj_stormcloak']
-  ]},
-  { branches:[
-      ['DarkBrotherhoodSanctuaryRepair'],
-      ['DBDestroy']
-  ]},
-  { branches:[
-      ['DLC2MH02'],
-      ['DLC2MH01','DLC2ThirskFFHilund','DLC2ThirskFFElmusBack','DLC2ThirskFFHalbarn']
-  ]},
-  { branches:[
-      ['ccKRTSSE001_QuestFortune'],
-      ['ccKRTSSE001_QuestPower']
-  ]},
-  { branches:[
-      ['DLC1HunterBaseIntro','DLC1VQ03Hunter','DLC1RH01','DLC1RH02','DLC1RH03','DLC1RH04','DLC1RH05','DLC1RH06','DLC1RH07','DLC1RH08','DLC1HunterBaseStage2'],
-      ['DLC1VampireBaseIntro','DLC1VQ03Vampire','DLC1RV01','DLC1RV02','DLC1RV03','DLC1RV04','DLC1RV05','DLC1RV06','DLC1RV07','DLC1RV08','DLC1RV09','DLC1RV10']
-  ]}
-];
-
-const ALT_KEY_INFO={};
-ALT_GROUPS.forEach(group=>{
-  group.branches.forEach((branch,branchIndex)=>{
-    branch.forEach(key=>{ ALT_KEY_INFO[key]={group,branchIndex}; });
-  });
-});
-
-function branchIsDone(branch){
-  return branch.some(key=>QUEST_DONE.has(key));
-}
-
-/* quest status: 'opt' + 'done' | 'alt' | 'not' ('alt': another branch is chosen, or none yet) */
+/* Quest tags supply the initial state; rules supply availability and fallbacks. */
 function rawStatusParts(key){
   const parts=[];
   if(QUEST_OPTIONAL.has(key)) parts.push('opt');
-  if(QUEST_DONE.has(key)) parts.push('done');
-  else{
-    const info=ALT_KEY_INFO[key];
-    const altDone=info&&info.group.branches.some((br,i)=>i!==info.branchIndex&&branchIsDone(br));
-    const untouched=info&&!info.group.branches.some(branchIsDone);
-    if(altDone||untouched) parts.push('alt');
-    else if(!parts.length) parts.push(QUEST_FAILED.has(key)?'failed':'not');
-  }
+  const q=ROW_BY_KEY.quests.get(key);
+  if(q&&rowAlternative('quests',q)) parts.push('alt');
+  else if(QUEST_DONE.has(key)) parts.push('done');
+  else if(!parts.length) parts.push(QUEST_FAILED.has(key)?'failed':'not');
   return parts;
 }
-
 function isQuestCounted(q,inBlock){
-  // a NoCount row is a copy of a quest listed elsewhere: it counts in its own block only
-  if(q.dataset.nocount&&!inBlock)return false;
-
-  const idEl=q.querySelector('.q-id');
-  if(!idEl)return true;
-  const key=q.dataset.key||idEl.textContent.trim();
-  const parts=rawStatusParts(key);
-
-  if(parts.includes('opt') && !parts.includes('done'))return false;
-
-  const info=ALT_KEY_INFO[key];
-  if(info){
-    const myBranch=info.group.branches[info.branchIndex];
-    const myBranchDone=branchIsDone(myBranch);
-    if(!myBranchDone){
-      // untouched group -> both branches count; once a branch is chosen only it counts
-      const otherBranchDone=info.group.branches.some((br,i)=>i!==info.branchIndex&&branchIsDone(br));
-      if(otherBranchDone)return false;
-    }
-  }
-  return true;
+  if(q.dataset.nocount&&!inBlock) return false;
+  const key=questKey(q),done=isQuestDone(q);
+  return ruleIsCounted('quests',q,!QUEST_OPTIONAL.has(key)||done);
 }
-
 function isQuestDone(q){
-  if(q.dataset.mark) return isMarkDone(q);
-  const idEl=q.querySelector('.q-id');
-  if(!idEl)return false;
-  const key=q.dataset.key||idEl.textContent.trim();
-  return rawStatusParts(key).includes('done');
+  if(rowAlternative('quests',q)) return false;
+  const effect=ruleEffect('quests',q);
+  if(effect?.status==='done') return true;
+  if(effect?.status==='failed') return false;
+  return q.dataset.mark?isMarkDone(q):QUEST_DONE.has(questKey(q));
 }
 
 function reorderOptionalQuests(){
@@ -3367,12 +3512,23 @@ function restorePluginNodes(){
 function rowPluginLoaded(q){
   return q.dataset.plugin.toLowerCase().split('|').some(p => LOADED_PLUGINS.has(p.trim()));
 }
+/* add-ons: the save says which ones are on and which rows it does not show (inner keys) */
+let SAVE_SHOWN = false;
+let ADDON_ACTIVE = null;
+let ADDON_HIDDEN = null;
+const PANEL_CAT = {skyrim:'quests',dawnguard:'quests',dragonborn:'quests',subquests:'quests',bosses:'quests',treasures:'quests',
+  locations:'locations',spells:'spells',shouts:'shouts',enchanting:'enchanting',reagents:'ingredients',perks:'perks',books:'books',collectibles:'collectibles'};
+function rowAddonHidden(q){
+  if(q.dataset.addon && !(ADDON_ACTIVE && ADDON_ACTIVE.has(q.dataset.addon))) return true;
+  const h = ADDON_HIDDEN && ADDON_HIDDEN[PANEL_CAT[q.closest('.panel').dataset.panel]];
+  return !!(h && h.has(q.dataset.key));
+}
 function applyPluginFilter(){
   restorePluginNodes();
-  if(!LOADED_PLUGINS) return;
+  if(!LOADED_PLUGINS && !document.querySelector('.q[data-addon]')) return;
   const touched = new Set();
-  document.querySelectorAll('.q[data-plugin]').forEach(q => {
-    if(rowPluginLoaded(q)) return;
+  document.querySelectorAll('.q').forEach(q => {
+    if(!rowAddonHidden(q) && (!q.dataset.plugin || !LOADED_PLUGINS || rowPluginLoaded(q))) return;
     for(let a = q.parentElement; a; a = a.parentElement){
       if(a.classList.contains('cat') || a.classList.contains('sec')) touched.add(a);
     }
@@ -3411,7 +3567,6 @@ function refreshAll(){
 
 renderQuestChips();
 reorderOptionalQuests();
-applyPluginFilter();
 refreshAll();
 
 searchInput.addEventListener('input',()=>{
@@ -3430,9 +3585,38 @@ function clearSearch(){
 searchInput.addEventListener('keydown',e=>{
   if(e.key==='Escape'){clearSearch();searchInput.blur();}
 });
+/* Only app hotkeys and text editing may use the keyboard. */
+(function(){
+  const hotkeys=new Set(['Escape','F4','F5','F6','F7','F11']);
+  const zoomKeys=new Set(['Equal','Minus','Digit0','NumpadAdd','NumpadSubtract','Numpad0']);
+  const editKeys=new Set(['Backspace','Delete','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End']);
+  const editCommands=new Set(['KeyA','KeyC','KeyV','KeyX','KeyZ','KeyY']);
+  document.addEventListener('keydown',e=>{
+    const field=e.target?.closest?.('input:not([type="file"]),textarea,[contenteditable="true"]');
+    const control=e.ctrlKey||e.metaKey;
+    const plain=!control&&!e.altKey&&!e.shiftKey;
+    const appHotkey=(plain&&hotkeys.has(e.key))
+      ||(control&&!e.altKey&&!e.shiftKey&&e.code==='KeyF')
+      ||(control&&!e.altKey&&zoomKeys.has(e.code));
+    if(appHotkey)return;
+    const composing=e.isComposing||e.key==='Process'||e.key==='Dead'
+      ||(e.getModifierState('AltGraph')&&e.key.length===1);
+    const editCommand=control&&!e.altKey&&editCommands.has(e.code)
+      &&(!e.shiftKey||e.code==='KeyV'||e.code==='KeyZ');
+    const textKey=field&&e.key!=='Tab'&&(composing||editCommand||(!e.altKey&&(
+      editKeys.has(e.key)||(!control&&(e.key.length===1
+        ||(e.key==='Enter'&&field.matches('textarea,[contenteditable="true"]')))))));
+    if(textKey)return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  },true);
+  document.addEventListener('dragstart',e=>{
+    if(!e.target.closest('input,textarea,[contenteditable="true"]'))e.preventDefault();
+  });
+})();
 /* Ctrl+F: go to the search field; F4: choose a save */
 document.addEventListener('keydown',e=>{
-  if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.code==='KeyF'){e.preventDefault();searchInput.focus();searchInput.select();}
+  if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.code==='KeyF'){e.preventDefault();const input=document.querySelector('.adv-box.on .adv-search')||searchInput;input.focus();input.select();}
   if(e.key==='F4'&&!e.ctrlKey&&!e.altKey&&!e.shiftKey&&!e.repeat){e.preventDefault();essInput.click();}
 });
 /* F11: full screen on and off (the app's window; in a browser, the page) */
@@ -3446,6 +3630,7 @@ document.addEventListener('keydown',e=>{
 });
 /* a clicked button keeps no focus: no focus ring after a hotkey (annotation icons keep it) */
 document.addEventListener('mousedown',e=>{
+  if(e.button===1){e.preventDefault();return;} // No browser middle-button autoscroll.
   const el=e.target.closest('button,label');
   if(el&&!el.closest('.tip-host')) e.preventDefault();
 });
@@ -3465,10 +3650,8 @@ const shell=document.getElementById('stickyShell');
     const sticky=getComputedStyle(topbar).position==='sticky';
     const tbStuck=sticky&&window.scrollY>0&&topbar.getBoundingClientRect().top<=0.5;
     const tabsStuck=tbStuck&&tabsRow.offsetParent!==null&&tabsRow.getBoundingClientRect().top<=topbar.getBoundingClientRect().bottom+0.5;
-    document.body.classList.toggle('tb-stuck',tbStuck);
-    document.body.classList.toggle('tabs-stuck',tabsStuck);
+    topbar.classList.toggle('tb-stuck',tbStuck);
     shell.classList.toggle('stuck',tabsStuck); // shows the icon groups
-    if(tabsStuck&&window.syncMiniProfile) window.syncMiniProfile();
   }
   const req=()=>{if(!raf)raf=requestAnimationFrame(upd)};
   window.addEventListener('scroll',req,{passive:true});
@@ -3508,7 +3691,11 @@ let themeFading=false,themePending=null;
 function applyTheme(theme){
   if(themeFading){themePending=theme;return}
   const cover=document.getElementById('themeFade')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'themeFade'}));
-  if(reducedMotion()||!cover.animate) return applyThemeNow(theme);
+  if(reducedMotion()||!cover.animate){
+    applyThemeNow(theme);
+    document.dispatchEvent(new Event('themechangeend'));
+    return;
+  }
   themeFading=true;
   cover.style.background=THEME_BG[theme]||THEME_BG.dark;
   cover.style.opacity='1';          // resting state while covered; the animations run on top of it
@@ -3516,8 +3703,12 @@ function applyTheme(theme){
   fadeIn.onfinish=()=>{
     document.documentElement.classList.add('ste-preload');   // no transitions under the cover
     applyThemeNow(theme);
-    bgReady(theme).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const afterPaint=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    bgReady(theme).then(afterPaint).then(()=>{
       document.documentElement.classList.remove('ste-preload');
+      // Restoring transitions can restyle a large tab; keep it behind the cover.
+      return afterPaint();
+    }).then(()=>{
       const fadeOut=cover.animate([{opacity:1},{opacity:0}],{duration:280,easing:'ease-in-out'});
       fadeOut.onfinish=()=>{
         cover.style.opacity='0';
@@ -3525,8 +3716,9 @@ function applyTheme(theme){
         const now=document.body.classList.contains('theme-parchment')?'light':'dark';
         const next=themePending;themePending=null;
         if(next&&next!==now) applyTheme(next);
+        else document.dispatchEvent(new Event('themechangeend'));
       };
-    })));
+    });
   };
 }
 
@@ -3607,29 +3799,65 @@ window.TrackerData=(function(){
     if(!c||!MONTHS[c.month]||!(c.day>0)||!(c.daysPassed>=0)) return null;
     return WEEKDAYS[Math.floor(c.daysPassed)%7]+', '+ordinal(c.day)+' of '+MONTHS[c.month]+', 4E '+c.year;
   }
-  /* red "!" in the player panel: the save lacks USSEP, or USCCP while it has Anniversary Edition content */
-  const USSEP='unofficial skyrim special edition patch.esp',USCCP='unofficial skyrim creation club content patch.esl';
-  const CC=/^cc[a-z]{3}sse\d{3}/;   // Creation Club plugins: ccBGSSSE001-Fish.esm ...
-  // the four Creations every game has since 1.6: USSEP fixes them, USCCP is for the rest (Anniversary Edition)
-  const FREE=['ccbgssse001-fish.esm','ccqdrsse001-survivalmode.esl','ccbgssse037-curios.esl','ccbgssse025-advdsgs.esm'];
+  /* Warn only when this save uses USSEP without its active tracker compatibility add-on. */
+  const USSEP='unofficial skyrim special edition patch.esp';
+  const USSEP_COMPAT_ADDON='ussep-compatibility';
   const warnEl=document.querySelector('.player-info .ste-warn');
-  const warnTip=document.createElement('div');warnTip.className='x-tip wrap';document.body.appendChild(warnTip);
+  const warnTip=document.createElement('div');warnTip.className='x-tip wrap patch-warning';document.body.appendChild(warnTip);
+  // Installed files come from the app; active IDs come from this save's parsed add-on state.
+  const addonEl=document.createElement('button');
+  addonEl.type='button';addonEl.className='ste-addons';
+  addonEl.setAttribute('aria-label','Add-ons');addonEl.setAttribute('aria-describedby','steAddonsTip');
+  addonEl.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v7M14 17.5h7"/></svg>';
+  document.querySelector('.player-info').appendChild(addonEl);
+  const addonTip=document.createElement('div');addonTip.className='x-tip wrap addon-tooltip';addonTip.id='steAddonsTip';
+  addonTip.setAttribute('role','tooltip');document.body.appendChild(addonTip);
+  const addonEscape=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function addonSummary(d){
+    const installed=new Map();
+    (Array.isArray(window.__STE_ADDONS__)?window.__STE_ADDONS__:[]).forEach(a=>{
+      if(a&&a.id&&!installed.has(a.id))installed.set(a.id,a);
+    });
+    const active=d&&d.addons&&Array.isArray(d.addons.active)?d.addons.active:[];
+    return {
+      installed:[...installed.values()].map(a=>a.name||a.id),
+      active:[...new Set(active)].filter(id=>!installed.get(id)?.error).map(id=>installed.get(id)?.name||id),
+      loaded:!!d
+    };
+  }
+  function updateAddonTooltip(d){
+    const summary=addonSummary(d);
+    const list=names=>names.length?names.map(n=>'<b>'+addonEscape(n)+'</b>').join(', '):'<span class="none">None</span>';
+    addonTip.innerHTML='<div class="addon-tip-row">Installed add-ons: '+list(summary.installed)+'</div>'
+      +'<div class="addon-tip-row">Active add-ons: '+(summary.loaded?list(summary.active):'<span class="none">Load a save</span>')+'</div>';
+  }
+  function showAddonTooltip(){
+    warnTip.classList.remove('show');
+    const anchor=addonEl.getBoundingClientRect(),right=document.querySelector('.ste-st').getBoundingClientRect().right,z=addonTip.currentCSSZoom||1;
+    addonTip.style.left=(right-addonTip.getBoundingClientRect().width)/z+'px';addonTip.style.top=(anchor.bottom+8)/z+'px';
+    addonTip.classList.add('show');
+  }
+  const hideAddonTooltip=()=>addonTip.classList.remove('show');
+  addonEl.addEventListener('mouseenter',showAddonTooltip);addonEl.addEventListener('mouseleave',hideAddonTooltip);
+  addonEl.addEventListener('focus',showAddonTooltip);addonEl.addEventListener('blur',hideAddonTooltip);
+  updateAddonTooltip(null);
   // the text box opens under both buttons, its right edge on the Statistics button: the counters stay visible
   warnEl.addEventListener('mouseenter',()=>{
+    hideAddonTooltip();
     const b=document.querySelector('.ste-st').getBoundingClientRect(),z=warnTip.currentCSSZoom||1;
     warnTip.style.left=(b.right-warnTip.getBoundingClientRect().width)/z+'px';warnTip.style.top=(b.bottom+8)/z+'px';
     warnTip.classList.add('show');
   });
   warnEl.addEventListener('mouseleave',()=>warnTip.classList.remove('show'));
   function setPluginWarning(d){
-    const pl=d&&d.plugins?[...(d.plugins.full||[]),...(d.plugins.light||[])].map(p=>String(p).trim().toLowerCase()):null;
-    const miss=[];
-    if(pl&&!pl.includes(USSEP)) miss.push('<b>Unofficial Skyrim Special Edition Patch</b> is not in this save.');
-    if(pl&&pl.some(p=>CC.test(p)&&!FREE.includes(p))&&!pl.includes(USCCP))
-      miss.push('<b>Unofficial Skyrim Creation Club Content Patch</b> is not in this save, but it has Anniversary Edition content.');
-    warnTip.innerHTML=miss.join('<br>')+(miss.length?'<br>The tables are built for a game with '+(miss.length>1?'both patches':'this patch')+', so some entries may be counted wrong.':'');
-    warnEl.classList.toggle('on',miss.length>0);
-    if(!miss.length) warnTip.classList.remove('show');
+    const plugins=d&&d.plugins?[...(d.plugins.full||[]),...(d.plugins.light||[])]:[];
+    const hasUSSEP=plugins.some(p=>String(p).trim().toLowerCase()===USSEP);
+    // active is recomputed by the parser on initial load and every quiet add-on reload.
+    const compatible=!!(d&&d.addons&&Array.isArray(d.addons.active)&&d.addons.active.includes(USSEP_COMPAT_ADDON));
+    const show=hasUSSEP&&!compatible;
+    warnTip.innerHTML=show?'This save contains <b>Unofficial Skyrim Special Edition Patch</b>. Install <b>USSEP - Compatibility</b> for accurate tracking.':'';
+    warnEl.classList.toggle('on',show);
+    if(!show) warnTip.classList.remove('show');
   }
   function setPlayer(d){
     const p=(d&&d.player)||{},sv=(d&&d.save)||{},pl=(d&&d.plugins)||{};
@@ -3645,23 +3873,26 @@ window.TrackerData=(function(){
     setPV('','Save v:',sv.version);
     setPV('Save number','',sv.number);
     setPV('','Form v:',sv.formVersion);
+    for(const key of ['magicka','health','stamina']){
+      const value=document.querySelector('[data-vital="'+key+'"] .p-v');
+      if(!value)continue;
+      const format=n=>typeof n==='number'&&Number.isFinite(n)?String(Math.trunc(n)):'—';
+      const current=document.createElement('span');current.className='vital-current';current.textContent=format(p[key]);
+      const separator=document.createElement('span');separator.className='vital-separator';separator.textContent=':';
+      const maximum=document.createElement('span');maximum.className='vital-maximum';maximum.textContent=format(p[key+'Max']);
+      value.replaceChildren(current,separator,maximum);
+    }
     const lb=document.getElementById('levelBar');
     lb.dataset.level=p.level!=null?p.level:'';lb.dataset.xp=p.xp||0;lb.dataset.xpMax=p.xpMax||0;
     setPluginWarning(d);
+    updateAddonTooltip(d);
   }
   function clearAll(){
+    RULE_EFFECTS={};
     QUEST_DONE.clear();QUEST_FAILED.clear();DISCOVERED_LOCATIONS.clear();LEARNED_SPELLS.clear();LEARNED_SHOUT_WORDS.clear();
     LEARNED_ENCHANTMENTS.clear();OBTAINED_PERKS.clear();OBTAINED_ITEMS.clear();OBTAINED_BOOKS.clear();
     Object.keys(COLLECTIBLE_COUNTS).forEach(k=>delete COLLECTIBLE_COUNTS[k]);
     Object.keys(INGREDIENT_MASKS).forEach(k=>delete INGREDIENT_MASKS[k]);
-  }
-  /* Civil War side: from The Jagged Crown (CW02A / CW02B), or before it the join quest */
-  function resolveCivilWar(){
-    const side=civilWarSide();
-    if(!side) return;
-    const other=side==='imperial'?'stormcloak':'imperial';
-    QUEST_DONE.delete(side==='imperial'?'CW01B':'CW01A');
-    [...QUEST_DONE].forEach(k=>{if(k.endsWith('_'+other)) QUEST_DONE.delete(k)});
   }
   /* changes since the previous save of the same character (Mark rows are not in the save) */
   function rowState(cat,q){
@@ -3704,14 +3935,19 @@ window.TrackerData=(function(){
   function each(cat,list,fn){
     (list||[]).forEach(k=>{const q=ROW_BY_KEY[cat].get(k);if(q) fn(q,k)});
   }
-  function load(d){
+  // quiet: the same save read again (an add-on switched on or off); Progress Changed stays
+  function load(d,quiet){
+    SAVE_SHOWN=true;
     restorePluginNodes();   // rows hidden by the previous save's plugin filter come back first
     clearAll();
     const c=(d&&d.categories)||{};
     const done=k=>(c[k]&&c[k].done)||[];
+    const ad=d&&d.addons;
+    ADDON_ACTIVE=new Set(ad&&ad.active||[]);
+    ADDON_HIDDEN={};
+    Object.keys(ad&&ad.hidden||{}).forEach(k=>{ADDON_HIDDEN[k]=new Set(ad.hidden[k])});
     each('quests',done('quests'),q=>QUEST_DONE.add(questKey(q)));
     each('quests',(c.quests&&c.quests.failed)||[],q=>QUEST_FAILED.add(questKey(q)));
-    resolveCivilWar();
     // by the row's key, not its name: names can be translated
     each('locations',done('locations'),q=>DISCOVERED_LOCATIONS.add(q.dataset.key));
     each('spells',done('spells'),q=>LEARNED_SPELLS.add(q.dataset.key));
@@ -3730,12 +3966,14 @@ window.TrackerData=(function(){
     });
     setPlayer(d);
     loadMarks(d&&d.player&&d.player.name);   // Mark ticks of this character
-    compare(d);
+    applyRules(d);
+    if(quiet&&prev) prev.rows=snapshot(); else compare(d);
     renderQuestChips();
     const pl=d&&d.plugins?[...(d.plugins.full||[]),...(d.plugins.light||[])]:null;
     window.TrackerPlugins.set(pl);    // plugin filter, counters, filters and block heights
     rebuildFiltersKeep();             // Failed pill appears / disappears with the save
     if(window.syncMiniProfile) window.syncMiniProfile();
+    if(window.AdvancedBox) window.AdvancedBox.update(d);
     if(window.SettingsBox) window.SettingsBox.refresh();   // Mark ticks and Progress Changed of this save
   }
   function clear(){ load(null); }
@@ -4020,6 +4258,7 @@ window.TrackerLoader=TrackerLoader;
     const k=[...document.querySelectorAll('.player-info .p-k')].find(x=>x.textContent.trim().startsWith('Player'));
     mp.querySelector('.mnm b').textContent=k&&k.nextElementSibling?k.nextElementSibling.textContent:'';
     const c=window.completion?window.completion():{p:0};
+    mp.classList.toggle('full',c.p>=1);
     mp.querySelector('.mbar i').style.width=(c.p*100)+'%';
     let pc=mp.querySelector('.mpc');if(!pc){pc=document.createElement('span');pc.className='mpc';mp.querySelector('.mnm').appendChild(pc)}
     pc.textContent=Math.floor(c.p*100)+'%';
@@ -4073,7 +4312,7 @@ window.TrackerLoader=TrackerLoader;
   /* level circle on whole pixels, so the ring is equally sharp all round */
   function snap(){av.style.translate='';const r=av.getBoundingClientRect(),d=window.devicePixelRatio||1;
     const fy=(r.top*d)%1,fx=(r.left*d)%1;const z=av.currentCSSZoom||1;av.style.translate=(-(fx<.5?fx:fx-1)/d/z).toFixed(3)+'px '+(-(fy<.5?fy:fy-1)/d/z).toFixed(3)+'px';}
-  window.addEventListener('resize',snap);document.addEventListener('themechange',()=>requestAnimationFrame(snap));
+  window.addEventListener('resize',snap);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>setTimeout(snap,30));
   snap();
   const xpP=()=>{const m=+lb.dataset.xpMax||0;return m?Math.min((+lb.dataset.xp||0)/m,1):0};
@@ -4087,7 +4326,7 @@ window.TrackerLoader=TrackerLoader;
   lb.parentNode.insertBefore(prog,lb.nextSibling);
   function paintProg(){
     const c=window.completion();
-    prog.classList.toggle('full',c.p>=0.9999);
+    prog.classList.toggle('full',c.p>=1);
     prog.querySelector('.bar i').style.width=(c.p*100)+'%';
     prog.querySelector('.bd').textContent=Math.floor(c.p*100)+'%';
     if(window.syncMiniProfile) window.syncMiniProfile();
@@ -4101,14 +4340,6 @@ window.TrackerLoader=TrackerLoader;
     c.style.setProperty('--est',(62+rows*48+cats*60)+'px');
   });
 
-  /* theme switch: measure the Choose width and sticky header again */
-  function relayout(){
-    const run=()=>{try{lockChooseWidth()}catch(e){}if(window.refreshSticky)window.refreshSticky()};
-    requestAnimationFrame(run);
-    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>setTimeout(run,30));
-  }
-  document.addEventListener('themechange',relayout);
-  relayout();
 })();
 
 /* Mark chip: a click toggles Mark / Done; saved per character */
@@ -4134,12 +4365,13 @@ document.addEventListener('click',e=>{
   q.classList.remove('m-flash');void q.offsetWidth;q.classList.add('m-flash');
 });
 
-/* Townsfolk Requests and Hidden Bosses buttons: open the panel, again -> Skyrim */
+/* Townsfolk Requests, Hidden Bosses and Treasures buttons: open the panel, again -> Skyrim */
 (function(){
   const IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.6-.2 4.5 1.3 5 4.3"/></svg>';
   const IC_BOSS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5a8 8 0 0 1 16 0v3.6c0 .9-.6 1.6-1.4 2l-1.4.7v4.7H6.8v-4.7l-1.4-.7C4.6 15.7 4 15 4 14.1z"/><path d="M10.4 21.5v-2.4M13.6 21.5v-2.4"/><circle cx="8.8" cy="11.3" r="1.9" fill="currentColor" stroke="none"/><circle cx="15.2" cy="11.3" r="1.9" fill="currentColor" stroke="none"/></svg>';
-  const PILLS=[['subquests','Townsfolk Requests',IC],['bosses','Hidden Bosses',IC_BOSS]];
-  ['skyrim','subquests','bosses'].forEach(p=>{
+  const IC_TREASURE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v11H3ZM3 9V5h18v4M7 5v15m10-15v15"/><path d="M10 9h4v5h-4z"/></svg>';
+  const PILLS=[['subquests','Townsfolk Requests',IC],['bosses','Hidden Bosses',IC_BOSS],['treasures','Treasures',IC_TREASURE]];
+  ['skyrim','subquests','bosses','treasures'].forEach(p=>{
     const tools=document.querySelector('.panel[data-panel="'+p+'"] > .sec > .sec-tools');
     if(!tools) return;
     PILLS.slice().reverse().forEach(([target,name,ic])=>{
@@ -4230,6 +4462,7 @@ window.ProgressBox=(function(){
     +'<div class="pg-foot"><span class="vs"></span><button class="pg-hide" type="button">Hide</button></div>';
   document.body.appendChild(box);
   const list=box.querySelector('.pg-list'),vs=box.querySelector('.vs');
+  list.tabIndex=0;
   // the same magnifier as the page's "Nothing found"
   box.querySelector('.pg-empty').prepend(document.querySelector('#emptyState .ic').cloneNode(true));
   const tabName=q=>{const p=q.closest('.panel').dataset.panel,t=document.querySelector('.tab[data-tab="'+p+'"],.pill[data-tab="'+p+'"]');return t?t.textContent.trim():p};
@@ -4274,13 +4507,192 @@ window.ProgressBox=(function(){
   window.addEventListener('resize',()=>{if(last) fit()});
   // F5 shows and hides the box, Esc closes it
   document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'){box.classList.remove('on');return}
+    if(e.key==='Escape'){if(box.classList.contains('on')){e.preventDefault();hide();}return}
     if(e.key!=='F5') return;
     e.preventDefault();
-    if(last&&!e.repeat){fit();if(box.classList.toggle('on')) window.SettingsBox.hide()}
+    if(last&&!e.repeat){fit();if(box.classList.toggle('on')){window.SettingsBox.hide();list.focus({preventScroll:true})}}
   });
   return {show,clear,render,hide,has:()=>!!last};
 })();
+
+/* Progress Details (F7) */
+window.AdvancedBox=(function(){
+  let questOrder=new Intl.Collator('en',{sensitivity:'base',numeric:true});
+  const rows=(window.__STE_QUEST_ROWS__||[]).filter(r=>String(r.Category).trim().toLowerCase()!=='handle')
+    .sort((a,b)=>questOrder.compare(a.Name||'',b.Name||'')
+      ||questOrder.compare(a.EditorIDs||'',b.EditorIDs||'')
+      ||questOrder.compare(a._Key||a.Key||'',b._Key||b.Key||''));
+  const rules=window.__STE_RULE_ROWS__||[];
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const box=document.createElement('section');box.className='adv-box';box.tabIndex=-1;
+  box.setAttribute('role','dialog');box.setAttribute('aria-modal','false');box.setAttribute('aria-labelledby','advHeading');box.setAttribute('aria-keyshortcuts','F7');box.setAttribute('aria-hidden','true');box.inert=true;
+  box.innerHTML='<div class="tip-head"><span class="tip-title" id="advHeading">Progress Details</span></div>'
+    +'<div class="adv-body"><aside class="adv-side"><div class="adv-side-head"><h2>QUESTS</h2><span class="adv-count"></span></div>'
+    +'<div class="adv-search-wrap"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l4 4"/></svg><input class="adv-search" type="text" placeholder="Search name or FormID..." aria-label="Search quests"><span class="adv-placeholder" aria-hidden="true">Search name or FormID<span class="adv-search-dots">...</span></span></div>'
+    +'<div class="adv-list" role="group" aria-label="Quests"></div>'
+    +'</aside>'
+    +'<div class="adv-main"></div></div><div class="adv-foot"><span>Nexus Mod Page: <a class="adv-mod-name" href="https://www.nexusmods.com/skyrimspecialedition/mods/193801" target="_blank" rel="noopener noreferrer">Skyrim Tracker Extreme</a></span><button class="pg-hide" type="button">Hide</button></div>';
+  document.body.append(box);
+  const list=box.querySelector('.adv-list'),main=box.querySelector('.adv-main'),search=box.querySelector('.adv-search');
+  let selected=0,data=null,returnFocus=null,lockedScroll=null;
+  let filtered=rows.map((r,i)=>i);
+  const key=r=>r._Key||r.Key;
+  let questNames={},nameLang='';
+  const questName=r=>translatedRowName(questNames,key(r),r.Name,r._TranslationKey);
+  const nameLangAttr=r=>nameLang&&questName(r)!==r.Name?' lang="'+esc(nameLang)+'"':'';
+  const ruleId=r=>r._Addon?r._Addon+':'+r.RuleID:r.RuleID;
+  const activeRule=r=>(!r._Addon||(data?.addons?.active||[]).includes(r._Addon))&&!(data?.addons?.hidden?.rules||[]).includes(ruleId(r));
+  const fallbackFor=r=>rules.filter(f=>f.TypeRL==='QUEST'&&['done','failed'].includes(f.StatusRL)&&activeRule(f)&&String(f.KeyRL).split('~').some(t=>t===key(r)||t===r.Key));
+  function stageData(r){
+    const candidates=String(r.FormIDCandidates||'').split('|').map(s=>{
+      const m=/^(.+):([a-f0-9]+)=/i.exec(s);return m?m[1].toLowerCase()+':'+parseInt(m[2],16).toString(16).toUpperCase().padStart(6,'0'):null;
+    }).filter(Boolean);
+    if(!data)return {stages:[],note:'Load a save to view stages'};
+    if(!data.questStages)return {stages:[],note:'Stage history is unavailable in this export'};
+    const found=candidates.filter(k=>Object.hasOwn(data.questStages,k));
+    if(!found.length){
+      const unknown=(data.categories?.quests?.unknown||[]).includes(key(r));
+      return {stages:[],note:unknown?'Stage data unavailable':'No stages recorded'};
+    }
+    const states=found.flatMap(k=>data.questStageStates?.[k]||[]);
+    const stages=[...new Set(found.flatMap(k=>data.questStages[k]).filter(Number.isInteger))].sort((a,b)=>a-b).map(stage=>{
+      const entries=states.filter(s=>s.stage===stage);
+      return {stage,done:entries.length?entries.some(s=>s.status===1):null};
+    });
+    return {stages,note:'No stages recorded'};
+  }
+  function renderList(){
+    list.innerHTML=filtered.map(i=>{
+      const r=rows[i],name=questName(r);return '<button class="adv-quest'+(i===selected?' on':'')+'" type="button" data-index="'+i+'" aria-pressed="'+(i===selected)+'" title="'+esc(name+' · '+r.EditorIDs+' · '+r.Block)+'"><span'+nameLangAttr(r)+'>'+esc(name)+'</span><small>'+esc(r.EditorIDs)+'</small></button>';
+    }).join('');
+    box.querySelector('.adv-count').textContent=rows.length;
+
+  }
+  function renderDetails(){
+    const r=rows[selected];
+    if(!filtered.length){
+      // Same empty state as the main search.
+      const template=document.getElementById('emptyState');
+      if(template){
+        const empty=template.cloneNode(true);empty.removeAttribute('id');empty.classList.add('show','adv-search-empty');
+        empty.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+        const message=empty.querySelector('.s');message.textContent='No entries match ';
+        const query=document.createElement('b');query.textContent='\u201c'+search.value.trim()+'\u201d';message.append(query);
+        const clear=empty.querySelector('button');clear.removeAttribute('data-filter');clear.dataset.action='clear-search';clear.style.display='';
+        main.replaceChildren(empty);
+      }else main.innerHTML='<div class="adv-empty">Nothing found</div>';
+      return;
+    }
+    if(!r){main.innerHTML='';return;}
+    const f=stageData(r),overrides=String(r.OverrideMap||'').split('|').filter(Boolean);
+    const completion=String(r.Category).trim().toLowerCase()==='override'
+      ?overrides.map(s=>{const m=/^(.*):(\d+)$/.exec(s);return m?'<p class="adv-value">Stage '+esc(m[2])+'</p>':'<p class="adv-value">'+esc(s)+'</p>'}).join('')
+      :'<p class="adv-value">Flag</p>';
+    const fb=[...new Set(fallbackFor(r).map(f=>String(f.EditorIDFB||f.KeyFB).trim()).filter(Boolean))];
+    const fallback=fb.length?fb.map(id=>'<p class="adv-value">'+esc(id)+'</p>').join(''):'<p class="adv-muted">No fallback</p>';
+    // Stage labels do not change saved states.
+    const isOverride=String(r.Category).trim().toLowerCase()==='override'||overrides.length>0;
+    const markerStages=field=>new Set(isOverride?[]:String(r[field]||'').split('|')
+      .map(value=>value.trim()).filter(value=>/^\d+$/.test(value)).map(Number));
+    const completeStages=markerStages('StageComplete'),failedStages=markerStages('StageFailed');
+    const stages=f.stages.map(s=>{
+      const labels=[];
+      if(completeStages.has(s.stage))labels.push('<span class="adv-stage-label complete">StageComplete:</span>');
+      if(failedStages.has(s.stage))labels.push('<span class="adv-stage-label failed">StageFailed:</span>');
+      const label=labels.length?labels.join(' '):'Stage:';
+      return '<div class="adv-stage"><span>'+label+' <span class="adv-stage-number">'+s.stage+'</span></span><span class="adv-stage-state '+(s.done===true?'done':s.done===false?'not':'unknown')+'">'+(s.done===true?'Done':s.done===false?'Not done':'Unknown')+'</span></div>';
+    }).join('')||'<p class="adv-muted">'+esc(f.note)+'</p>';
+    main.innerHTML='<header class="adv-identity"><h2 class="adv-title"'+nameLangAttr(r)+' title="'+esc(questName(r))+'">'+esc(questName(r))+'</h2><p class="adv-id" title="'+esc(r.EditorIDs)+'">'+esc(r.EditorIDs)+'</p></header>'
+      +'<div class="adv-columns"><section class="adv-column"><h3>Stages in Save</h3><div class="adv-stage-list">'+stages+'</div>'
+      +'</section>'
+      +'<section class="adv-column"><h3>Tracking Conditions</h3><div class="adv-condition"><p class="adv-condition-label">Completion</p>'+completion+'</div></section>'
+      +'<section class="adv-column"><h3>Fallback</h3>'+fallback+'</section></div>';
+  }
+  function fit(){
+    const rect=document.getElementById('playerPanel').getBoundingClientRect(),zoom=box.currentCSSZoom||1;
+    const vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight;
+    // Full viewport height, including compact-header mode.
+    const sideExpansion=96/2.54; // One CSS centimetre (about 38px) on each side.
+    const width=Math.max(0,Math.min(rect.width+2*sideExpansion*zoom,vw-28));
+    const left=Math.max(14,Math.min(rect.left+(rect.width-width)/2,vw-width-14));
+    box.style.width=width/zoom+'px';box.style.height=vh/zoom+'px';
+    box.style.left=left/zoom+'px';box.style.top='0';
+    box.style.bottom='0';
+    renderList();renderDetails();
+  }
+  function show(){
+    returnFocus=document.activeElement;window.SettingsBox?.hide();window.ProgressBox?.hide();
+    if(!lockedScroll)lockedScroll={x:scrollX,y:scrollY};
+    document.documentElement.classList.add('adv-page-locked');
+    box.inert=false;box.setAttribute('aria-hidden','false');fit();box.classList.add('on');box.focus({preventScroll:true});
+  }
+  function hide(){
+    if(!box.classList.contains('on'))return;
+    box.classList.remove('on');box.inert=true;box.setAttribute('aria-hidden','true');
+    document.documentElement.classList.remove('adv-page-locked');
+    const restore=lockedScroll;lockedScroll=null;
+    if(restore&&(scrollX!==restore.x||scrollY!==restore.y))window.scrollTo({left:restore.x,top:restore.y,behavior:'instant'});
+    if(returnFocus?.isConnected){if(returnFocus.closest('.st-box'))document.querySelector('.set-btn')?.focus({preventScroll:true});else returnFocus.focus({preventScroll:true})}
+  }
+  box.querySelector('.pg-hide').addEventListener('click',hide);
+  box.addEventListener('click',e=>{
+    if(e.target.closest('.adv-mod-name')&&window.__TAURI__){
+      e.preventDefault();window.SteApp?.openNexus?.();return;
+    }
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.action==='clear-search'){search.value='';filterQuests();search.focus();return;}
+    if(b.dataset.index!=null){selected=+b.dataset.index;
+      list.querySelectorAll('button').forEach(x=>{const on=+x.dataset.index===selected;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))});renderDetails();
+    }
+
+  });
+  function filterQuests(resetScroll=true){
+    const top=resetScroll?0:list.scrollTop,q=search.value.trim().toLowerCase();
+    filtered=rows.map((r,i)=>i).filter(i=>(questName(rows[i])+' '+rows[i].Name+' '+rows[i].EditorIDs+' '+rows[i].Key).toLowerCase().includes(q))
+      .sort((a,b)=>questOrder.compare(questName(rows[a]),questName(rows[b]))
+        ||questOrder.compare(rows[a].EditorIDs||'',rows[b].EditorIDs||'')
+        ||questOrder.compare(key(rows[a]),key(rows[b])));
+    if(!filtered.includes(selected)&&filtered.length)selected=filtered[0];
+    renderList();renderDetails();list.scrollTop=top;
+  }
+  search.addEventListener('input',()=>filterQuests());
+  // Do not scroll the page at column edges.
+  box.addEventListener('wheel',e=>{
+    if(e.ctrlKey)return;
+    const area=e.target.closest('.adv-list,.adv-column');
+    if(!area||(e.deltaY<0&&area.scrollTop<=0)||(e.deltaY>0&&area.scrollTop+area.clientHeight>=area.scrollHeight-1))e.preventDefault();
+  },{passive:false});
+  document.addEventListener('keydown',e=>{
+    if(e.defaultPrevented)return;
+    if(e.key==='F7'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey){
+      e.preventDefault();
+      if(!e.repeat)box.classList.contains('on')?hide():show();
+      return;
+    }
+    if(e.key==='Escape'){hide();return;}
+  });
+  const scrollArea=target=>target.closest('.adv-list,.adv-column,.adv-search-empty,.pg-box.on .pg-list');
+  document.addEventListener('wheel',e=>{
+    if(box.classList.contains('on')&&!e.ctrlKey&&!scrollArea(e.target))e.preventDefault();
+  },{passive:false,capture:true});
+  document.addEventListener('touchmove',e=>{
+    if(box.classList.contains('on')&&!scrollArea(e.target))e.preventDefault();
+  },{passive:false,capture:true});
+  addEventListener('resize',()=>{if(box.classList.contains('on'))fit()});
+  addEventListener('scroll',()=>{
+    if(lockedScroll&&(scrollX!==lockedScroll.x||scrollY!==lockedScroll.y))
+      window.scrollTo({left:lockedScroll.x,top:lockedScroll.y,behavior:'instant'});
+  },{passive:true});
+  new ResizeObserver(()=>{if(box.classList.contains('on'))fit()}).observe(document.getElementById('playerPanel'));
+  document.fonts?.ready.then(()=>{if(box.classList.contains('on'))fit()});
+  return {show,hide,update(d){data=d;if(box.classList.contains('on'))renderDetails()},
+    setLanguage(names,lang){
+      questNames=names||{};nameLang=lang||'';
+      questOrder=new Intl.Collator(nameLang||'en',{sensitivity:'base',numeric:true});
+      filterQuests(false);
+    }};
+})();
+
 
 /* Settings box (F6, gear button); the mirror of Progress Changed on the right */
 window.SettingsBox=(function(){
@@ -4290,12 +4702,28 @@ window.SettingsBox=(function(){
   const btn=(a,l)=>'<button class="st-btn" type="button" data-a="'+a+'">'+l+'</button>';
   const CHECK='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>';
   const cb=a=>'<button class="st-cb" type="button" data-a="'+a+'">'+CHECK+'</button>';
+  // Add-ons: one row each; a broken one is red with the reason
+  const ADDONS=Array.isArray(window.__STE_ADDONS__)?window.__STE_ADDONS__:[];
+  const OFF_KEY='skyrim-tracker-addons-off';
+  const addonsOff=()=>{try{const v=JSON.parse(localStorage.getItem(OFF_KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}};
+  function addonAvailable(id){
+    const a=ADDONS.find(a=>a.id===id);
+    return !!(a&&!a.error&&SAVE_SHOWN&&LOADED_PLUGINS?.has(String(a.plugin).trim().toLowerCase()));
+  }
+  const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const addonRows=ADDONS.map(a=>a.error
+    ?'<div class="st-row bad" title="'+esc(a.name)+'"><span class="t"><span class="n">'+esc(a.name)+'</span><span class="d">Damaged - details in data\\error.log</span></span>'
+      +'<button class="st-cb" type="button" disabled>'+CHECK+'</button></div>'
+    :'<div class="st-row" title="'+esc(a.name)+'"><span class="t"><span class="n">'+esc(a.name)+'</span><span class="d">v'+esc(a.version)+' - '+esc(a.author)+'</span></span>'
+      +'<button class="st-cb" type="button" data-a="addon" data-id="'+esc(a.id)+'" disabled>'+CHECK+'</button></div>').join('');
   const box=document.createElement('div');box.className='st-box';
   box.innerHTML='<div class="tip-head"><span class="tip-title">Settings</span></div><div class="st-body">'
     +'<div class="st-sec"><div class="st-h">Language</div><ul class="st-lang"></ul></div>'
+    +(ADDONS.length?'<div class="st-sec"><div class="st-h">Add-ons</div><div class="st-addon-list" role="group" aria-label="Installed add-ons">'+addonRows+'</div></div>':'')
     +'<div class="st-sec"><div class="st-h">Mark</div>'+row('mark','Reset Mark ticks','',btn('mark','Reset'))+'</div>'
     +'<div class="st-sec"><div class="st-h">View</div>'+row('eid','Show Editor IDs',null,cb('eid'))+'</div>'
     +'<div class="st-sec"><div class="st-h">Tools</div>'
+      +row('advanced','Progress Details','Saved stages, tracking conditions',btn('advanced','Open'))
       +row('data','Open data folder','Settings, error log',btn('data','Open'))
       +row('pc','Reset Progress Changed','Clears the list of changes',btn('pc','Reset'))
       +row('reset','Reset all settings','Except Mark ticks',btn('reset','Reset'))
@@ -4303,6 +4731,7 @@ window.SettingsBox=(function(){
     +'</div><div class="st-foot"><span class="vs"><b></b><span></span></span><button class="pg-hide" type="button">Hide</button></div>';
   document.body.appendChild(box);
   const R=id=>box.querySelector('.st-row[data-r="'+id+'"]'),A=a=>box.querySelector('[data-a="'+a+'"]');
+  R('advanced').querySelector('button').title='Progress Details (F7)';
   const vb=box.querySelector('.vs b'),vs=box.querySelector('.vs span');
   vb.textContent='STE'+(window.__STE_VERSION__?' v'+window.__STE_VERSION__:'');
   const NOTE='Skyrim Tracker Extreme';vs.textContent=NOTE;
@@ -4338,15 +4767,32 @@ window.SettingsBox=(function(){
     A('mark').disabled=!n;
     A('pc').disabled=!window.ProgressBox.has();
     A('eid').classList.toggle('on',showEid());
+    const off=addonsOff();
+    box.querySelectorAll('[data-a="addon"]').forEach(b=>{
+      const available=addonAvailable(b.dataset.id);
+      b.disabled=!available;
+      b.classList.toggle('on',available&&!off.includes(b.dataset.id));
+    });
   }
-  function show(){refresh();fit();box.classList.add('on');window.ProgressBox.hide()}
+  function show(){window.AdvancedBox.hide();refresh();fit();box.classList.add('on');window.ProgressBox.hide()}
   function hide(){box.classList.remove('on')}
   gear.addEventListener('click',()=>{box.classList.contains('on')?hide():show();gear.blur()});
   box.querySelector('.pg-hide').addEventListener('click',hide);
   box.addEventListener('click',e=>{
     const b=e.target.closest('[data-a]');if(!b) return;
     switch(b.dataset.a){
+      case 'advanced':window.AdvancedBox.show();break;
       case 'eid':setEid(!showEid());refresh();break;
+      case 'addon':{
+        // the save is read again with or without the add-on
+        if(reloading||!addonAvailable(b.dataset.id)) break;
+        const off=addonsOff(),id=b.dataset.id,i=off.indexOf(id);
+        if(i<0) off.push(id); else off.splice(i,1);
+        try{if(off.length)localStorage.setItem(OFF_KEY,JSON.stringify(off));else localStorage.removeItem(OFF_KEY)}catch(e){}
+        refresh();
+        reloadCovered();
+        break;
+      }
       case 'mark':confirmClick(b,()=>{
         MARK_DONE.clear();saveMarks();renderQuestChips();refreshAll();applyAllFilters();
         if(window.syncMiniProfile) window.syncMiniProfile();
@@ -4358,6 +4804,28 @@ window.SettingsBox=(function(){
       case 'reset':confirmClick(b,()=>{resetSettings();refresh();note('Settings reset')});break;
     }
   });
+  // the save is read again under the theme-switch cover, so the lists change out of sight
+  let reloading=false;
+  function reloadCovered(){
+    if(!app.reloadSave||!SAVE_SHOWN) return;
+    reloading=true;
+    const cover=document.getElementById('themeFade')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'themeFade'}));
+    if(reducedMotion()||!cover.animate){window.onSteReloaded=()=>{reloading=false;window.onSteReloaded=null};app.reloadSave();return}
+    const theme=document.body.classList.contains('theme-parchment')?'light':'dark';
+    cover.style.background=THEME_BG[theme]||THEME_BG.dark;
+    cover.style.opacity='1';
+    let out=false;
+    const uncover=()=>{
+      if(out) return;out=true;reloading=false;window.onSteReloaded=null;
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        const f=cover.animate([{opacity:1},{opacity:0}],{duration:280,easing:'ease-in-out'});
+        f.onfinish=()=>{cover.style.opacity='0'};
+      }));
+    };
+    window.onSteReloaded=uncover;
+    setTimeout(uncover,8000);   // in case the app never answers
+    cover.animate([{opacity:0},{opacity:1}],{duration:180,easing:'ease-out'}).onfinish=()=>app.reloadSave();
+  }
   // the rows of the global "Not done" filter, one line per row, in tab order
   function exportNotDone(){
     const csv=v=>/[;"\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
@@ -4389,7 +4857,8 @@ window.SettingsBox=(function(){
   addEventListener('resize',()=>{if(box.classList.contains('on')) fit()});
   box.addEventListener('wheel',e=>{
     if(e.ctrlKey) return;
-    const b=box.querySelector('.st-body');
+    const list=e.target.closest('.st-addon-list');
+    const b=list&&list.scrollHeight>list.clientHeight?list:box.querySelector('.st-body');
     if(!b.contains(e.target)||b.scrollHeight<=b.clientHeight) e.preventDefault();
   },{passive:false});
   document.addEventListener('keydown',e=>{
@@ -4445,13 +4914,26 @@ window.SettingsBox=(function(){
     if(!busy){busy=true;setTimeout(()=>idle(step),delay||0)}
   }
   const openPanels=()=>[...document.querySelectorAll('.panel.active,.panel.search-hit')];
+  // Theme changes need no block measurements.
+  let pendingAll=false,pendingActive=false;
   // the open tab now, hidden tabs in idle time
   function all(){
+    if(fading()){pendingAll=true;return;}
+    pendingAll=false;pendingActive=false;
     const open=openPanels();measure(blocksOf(open));
     queue=[];enqueue([...document.querySelectorAll('.panel')].filter(p=>!open.includes(p)),700);
   }
-  function active(){measure(blocksOf(openPanels()))}
+  function active(){
+    if(fading()){pendingActive=true;return;}
+    pendingActive=false;
+    measure(blocksOf(openPanels()));
+  }
   const T={};const later=(fn,ms)=>{clearTimeout(T[fn.name]);T[fn.name]=setTimeout(fn,ms)};
+  document.addEventListener('themechangeend',()=>{
+    if(!pendingAll&&!pendingActive)return;
+    clearTimeout(T.all);clearTimeout(T.active);
+    later(pendingAll?all:active,150);
+  });
   // filters and search change the rows shown: measure the open tab again
   if(typeof applyAllFilters==='function'){const f=applyAllFilters;applyAllFilters=function(){const r=f.apply(this,arguments);later(active,150);return r}}
   // after a save loads: all tabs at once, still behind the loader
@@ -4468,7 +4950,7 @@ window.SettingsBox=(function(){
   let base=0,h0=null;
   const hh=()=>tr.getBoundingClientRect().height/(tr.currentCSSZoom||1);
   function fix(){
-    if(!document.body.classList.contains('tabs-stuck')){
+    if(!document.getElementById('stickyShell').classList.contains('stuck')){
       if(tr.style.marginBottom) tr.style.marginBottom='';
       base=parseFloat(getComputedStyle(tr).marginBottom)||0;h0=hh();return;
     }
@@ -4477,7 +4959,11 @@ window.SettingsBox=(function(){
     if(tr.style.marginBottom!==m) tr.style.marginBottom=m;
   }
   new ResizeObserver(fix).observe(tr);
-  new MutationObserver(fix).observe(document.body,{attributes:true,attributeFilter:['class']});
+  let stuck=document.getElementById('stickyShell').classList.contains('stuck');
+  new MutationObserver(()=>{
+    const next=document.getElementById('stickyShell').classList.contains('stuck');
+    if(next!==stuck){stuck=next;fix();}
+  }).observe(document.getElementById('stickyShell'),{attributes:true,attributeFilter:['class']});
   fix();
 })();
 </script>
@@ -4524,7 +5010,7 @@ window.SettingsBox=(function(){
     Weapon:S16+'<path d="M4.93 9.58 11.44 3.08 13.74 2.26 12.92 4.56 6.42 11.07z"/><path d="M3.2 8.7 7.3 12.8"/><path d="M3.13 12.87 5.11 10.89"/><circle cx="2.49" cy="13.51" r=".7" fill="currentColor" stroke="none"/></svg>',
     Spell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8L3 12l7.1 3.2L12 21l1.9-5.8L21 12l-7.1-3.2z"/></svg>',
     School:S16+'<circle cx="8" cy="7" r="4.6"/><path d="M5 14.5h6M6.1 11.4l-.5 3.1M9.9 11.4l.5 3.1"/><path d="M6 5.6a2.4 2.4 0 0 1 2-1.4"/></svg>',
-    Shout:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 8 12l-5 2.5z" fill="currentColor"/><path d="M11 8.5a5 5 0 0 1 0 7"/><path d="M14.5 5.5a9.5 9.5 0 0 1 0 13"/><path d="M18 2.5a13.5 13.5 0 0 1 0 19"/></svg>'
+    Shout:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 8 12l-5 2.5z" fill="currentColor"/><path d="M11 8.5a5 5 0 0 1 0 7"/><path d="M14.5 5.5a9.5 9.5 0 0 1 0 13"/><path d="M18 2.5a13.5 13.5 0 0 1 0 19M21.5 15h.5"/></svg>'
   };
   const CATS=['General','Quest','Combat','Magic','Crafting','Crime','Other'];
   // names the page shows differently from the game
@@ -4579,7 +5065,7 @@ window.SettingsBox=(function(){
   /* languages */
   // the app passes the files from lang\ (main.rs); English is built in
   const LANG_KEY='skyrim-tracker-lang';
-  const SECTION={skyrim:'quests',dawnguard:'quests',dragonborn:'quests',subquests:'quests',bosses:'quests',locations:'locations',
+  const SECTION={skyrim:'quests',dawnguard:'quests',dragonborn:'quests',subquests:'quests',bosses:'quests',treasures:'quests',locations:'locations',
     spells:'spells',shouts:'shouts',enchanting:'enchanting',reagents:'ingredients',perks:'perks',books:'books',collectibles:'collectibles'};
   // lang only on translated names: JA / ZH get their system font
   const HTML_LANG={JA:'ja',ZH:'zh-Hant',RU:'ru',PL:'pl',DE:'de',ES:'es',IT:'it',FR:'fr'};
@@ -4602,7 +5088,7 @@ window.SettingsBox=(function(){
       const n=q.querySelector('.q-n'),sec=SECTION[q.closest('.panel').dataset.panel];
       if(!n||!sec) return;
       if(q.dataset.en===undefined) q.dataset.en=n.textContent;
-      const t=(rows[sec]&&rows[sec][q.dataset.key])||q.dataset.en;
+      const t=translatedRowName(rows[sec],q.dataset.key,q.dataset.en,q.dataset.translationKey);
       // a search highlight keeps the old text: drop it, the filters draw it again
       delete n.dataset.raw;
       if(n.textContent!==t) n.textContent=t;
@@ -4612,6 +5098,7 @@ window.SettingsBox=(function(){
     applyPluginFilter();
     if(typeof applyAllFilters==='function') applyAllFilters();
     if(window.ProgressBox) window.ProgressBox.render();
+    if(window.AdvancedBox) window.AdvancedBox.setLanguage(rows.quests,HTML_LANG[cur]||'');
   }
 
   // the list lives in the Settings box
@@ -4628,8 +5115,11 @@ window.SettingsBox=(function(){
   window.setLanguage=setLanguage;   // also Settings - Reset all settings
   list.addEventListener('click',e=>{const li=e.target.closest('li');if(li) setLanguage(li.dataset.c)});
   draw();
-  if(cur!=='EN') applyLang();
   document.querySelectorAll('.panel[data-panel="shouts"] .q .q-n').forEach(shoutWord);
+  if(cur!=='EN') applyLang();
+  // add-on rows stay hidden until a save is loaded: only now, so that every start-up step
+  // (block bars, Collapse / Expand all, Townsfolk blocks) has seen their blocks and sections
+  if(document.querySelector('.q[data-addon]')){applyPluginFilter();refreshAll();applyAllFilters()}
 })();
 </script>
 

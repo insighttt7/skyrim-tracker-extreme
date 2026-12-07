@@ -1,6 +1,6 @@
 ==============================================================================
                           SKYRIM TRACKER EXTREME
-                                  v2.1.1
+                                  v2.2.0
                A 100% completion tracker for Skyrim SE / AE
 ==============================================================================
 
@@ -15,15 +15,18 @@ READ THIS FIRST
   the base game, Dawnguard, Hearthfire, Dragonborn and the Creation Club
   content of the Anniversary Edition.
 
-* USSEP (Unofficial Skyrim Special Edition Patch) and USCCP (Unofficial
-  Skyrim Creation Club Content Patch) are REQUIRED. All tables of the
-  tracker were built and checked with both patches installed. Without them
-  some quests, items or statuses may not be recognised correctly.
+* The tracker uses vanilla SE / AE tables. USSEP (Unofficial Skyrim Special
+  Edition Patch) and USCCP (Unofficial Skyrim Creation Club Content Patch)
+  are not required. For a save with USSEP, install and enable the separate
+  USSEP - Compatibility add-on. It supplies the tracking changes for a
+  patched game, including the USCCP changes; no separate USCCP add-on is
+  needed (see chapter 12).
 
-* Content added by mods is NOT tracked. Mods that add new quests, locations,
-  spells, perks, items, books or anything else to collect will not show up
-  in the tracker, and mods that change vanilla quests or records can make
-  their status wrong. The tracker knows only what exists in SE / AE itself.
+* Content added by mods is tracked ONLY through add-ons (see chapter 12).
+  Without an add-on, mods that add new quests, locations, spells, perks,
+  items, books or anything else to collect will not show up in the tracker,
+  and mods that change vanilla quests or records can make their status
+  wrong. Out of the box the tracker knows only what exists in SE / AE.
 
 * The tracker only READS save files. It never changes, moves or deletes a
   save. Your game is never touched.
@@ -50,9 +53,10 @@ CONTENTS
    9. Mark - why some quests are ticked by hand
   10. Creation Club content
   11. Languages
-  12. Settings and files
-  13. Troubleshooting
-  14. Credits, license and contact
+  12. Add-ons
+  13. Settings and files
+  14. Troubleshooting
+  15. Credits, license and contact
 
 
 ==============================================================================
@@ -61,12 +65,14 @@ CONTENTS
 
 Skyrim Tracker Extreme reads your save file (.ess) and shows how far you are
 from 100% completion of Skyrim: quests, locations, spells, shouts,
-enchantments, ingredients, perks, collectibles and books - 2281 entries in
-total, each one with its status taken straight from the save.
+enchantments, ingredients, perks, collectibles and books. Most statuses are
+read from the save; entries with a Mark chip are ticked by hand.
 
 You pick a save, the tracker reads it in a couple of seconds and fills every
 list. After you play more, save in the game and load the new save in the
 tracker.
+
+Content from mods can be added with add-ons (see chapter 12).
 
 
 ==============================================================================
@@ -80,7 +86,6 @@ tracker.
   https://developer.microsoft.com/microsoft-edge/webview2/
 * Skyrim Special Edition or Anniversary Edition (Steam or GOG), any game
   language.
-* USSEP and USCCP installed in the game (see "Read this first").
 * Nothing else. Everything the tracker needs is inside the program.
 
 
@@ -97,6 +102,7 @@ tracker.
         Skyrim Tracker Extreme.exe   - start the program with this
         data\                        - your settings (created on first start)
         lang\                        - language files (see chapter 11)
+        addons\                      - add-ons for mods (see chapter 12)
         README.txt, LICENSE.txt, THIRD_PARTY_NOTICES.txt
 
    The settings are kept in the "data" folder next to the .exe. To start it
@@ -166,19 +172,20 @@ Player panel
   - Location, playtime, character name, race, in-game date, number of
     plugins and light plugins, save version, form version and save number,
     taken from the save. The location is shown in the language of your game.
+  - Health, Magicka and Stamina, each shown as current : maximum values
+    from the save.
   - COMPLETION: your overall progress in percent. It is calculated over 8
     categories: Quests, Locations, Spells, Shouts, Enchanting, Ingredients,
     Perks and Collectibles. Books are shown separately and are not part of
     the percentage.
   - On the right: a small bar for each of those 8 categories.
+  - The add-on indicator lists installed and active add-ons on hover.
   - The chart button in the top right corner of the panel opens the
     Statistics page; a second click returns to the tab you were on.
-  - A red "!" next to it: the save was made without USSEP, or without
-    USCCP while it has Anniversary Edition content (Creation Club beyond
-    Fishing, Survival Mode, Rare Curios and Saints & Seducers, which
-    USSEP fixes). Point at it to see which patch is missing. The tables
-    are built for a game with these patches, so some entries may be
-    counted wrong without them (see chapter 2).
+  - A red "!" next to it: the loaded save contains USSEP, but the
+    USSEP - Compatibility add-on is not active. Point at it for details.
+    Install and enable the add-on for accurate tracking of patched records.
+    Saves without USSEP do not need this add-on.
 
 Tabs
   - DAWNGUARD, SKYRIM, DRAGONBORN: the quest lists.
@@ -196,14 +203,16 @@ Filter pills (under the tabs)
 Section tools (right side of each section title)
   - Collapse all / expand all blocks.
   - Compact rows: shows more rows on the screen.
-  - In the Skyrim tab: the TOWNSFOLK REQUESTS and HIDDEN BOSSES buttons
-    (see chapter 8).
+  - In the Skyrim tab: the Townsfolk Requests, Hidden Bosses and Treasures
+    buttons (see chapter 8).
 
 Each block shows a progress bar and a "done / total" counter. The counter is
 in the theme colour at 0, yellow while in progress and green when complete.
 
-When you scroll down, a small profile with your level and percentage stays
-at the top of the window. Click it to jump back up.
+When you scroll down, a compact header keeps your level, completion and
+category icons within reach. Use the icons to switch tabs and the arrow
+buttons to jump to the top or bottom. Click the small profile to return to
+the top. Its completion bar and percentage turn green at 100%.
 
 Click one of the 8 small bars in the player panel to open that category.
 
@@ -214,12 +223,19 @@ Settings box (gear button or F6)
   It opens on the right side of the window, the mirror of Progress Changed;
   only one of the two boxes is open at a time. F6, Hide or Esc closes it.
   - LANGUAGE: the language of the entry names (see chapter 11).
+  - ADD-ONS: one row per installed add-on, with its name, version and
+    author and a box to switch it on or off (see chapter 12). The section
+    is shown only when an add-on is installed. The list shows up to five
+    rows before scrolling. Hover over a shortened name to see it in full.
+    Languages also scroll when the list does not fit.
   - MARK - Reset Mark ticks: removes all Mark ticks of the character whose
     save is loaded. The button asks "Sure?" first: click it again within
     3 seconds.
   - VIEW - Show Editor IDs: shows or hides the Editor ID / FormID on the
     right of every row. The search still finds them when they are hidden.
   - TOOLS
+      Progress Details (F7)   saved quest stages, tracking conditions and
+                              fallback records; see below.
       Open data folder        settings.json and error.log in Explorer.
       Reset Progress Changed  clears the list of changes.
       Reset all settings      theme, compact rows, language, the filter of
@@ -229,6 +245,20 @@ Settings box (gear button or F6)
                               CSV file (Tab;Block;Name;ID) that Excel opens;
                               the names are in the chosen language.
   The program version is shown at the bottom of the box.
+
+Progress Details (Settings - Tools, or F7)
+  A searchable, alphabetical list of automatically tracked quests. Manual
+  Mark rows are not included. Select a quest to see:
+  - Stages in Save: the stages recorded in the save, with Done / Not done
+    states. Known completion and failure stages are labelled in the list.
+  - Tracking Conditions: whether completion uses a saved flag or a stage
+    threshold.
+  - Fallback: other quest records used to confirm progress, if any.
+  The list uses your chosen language and can be searched by name or ID.
+  The window fills the screen height. Its list and detail columns scroll
+  independently while the tracker page stays in place. F7, Hide or Esc
+  closes it. Ctrl + F focuses its search while it is open.
+  This is a read-only view; it does not change your save or quest states.
 
 Statistics page
   - Your favourite weapon, spell, school of magic and shout, each with how
@@ -243,27 +273,23 @@ Statistics page
 6. KEYBOARD SHORTCUTS
 ==============================================================================
 
-  Ctrl + F                Jump to the search field.
+  Ctrl + F                Focus the search; in Progress Details, focus
+                          that window's search.
   F4                      Choose a save (the same as "Choose .ess file").
   F5                      Show / hide Progress Changed (see chapter 4).
-  F6                      Show / hide the Settings box (see chapter 5).
+  F6                      Show / hide Settings (see chapter 5).
+  F7                      Show / hide Progress Details (see chapter 5).
   F11                     Full screen on / off.
-  Esc                     Closes Progress Changed and the Settings box.
-                          While typing in the search field: clears the
-                          search and leaves the field.
-  Page Up / Page Down     Scroll the page one screen up / down.
-  Home / End              Jump to the top / bottom of the page.
-  Arrow Up / Arrow Down   Scroll the page a little.
+  Esc                     Close an open panel. In the main search field,
+                          clear the search and leave the field.
   Ctrl + mouse wheel      Zoom in / out. Ctrl + plus / Ctrl + minus do the
                           same. The zoom is remembered.
   Ctrl + 0                Reset the zoom.
 
-Page Up, Page Down, Home, End and the arrows scroll the page when the search
-field is not active - press Esc first if you were typing in it.
-
-The usual browser keys (reload, print, find bar and so on) do nothing in the
-tracker.
-
+Only the tracker's hotkeys and normal text editing in search fields use the
+keyboard. Tab does not move focus or switch tabs. Page Up, Page Down, Home,
+End and the arrow keys do not scroll the page; use the mouse wheel or the
+scroll controls. Browser actions such as reload and print are disabled.
 
 ==============================================================================
 7. STATUSES AND CHIPS
@@ -290,6 +316,8 @@ Content chips
   AE - the entry comes from Anniversary Edition / Creation Club content.
   Rare Curios - the ingredient comes from the Rare Curios Creation.
   Other chips name the Creation the entry belongs to.
+  A teal chip with a short name - the entry comes from an add-on (see
+  chapter 12).
 
 Every row also shows its Editor ID or FormID on the right, so you can look it
 up on UESP or in the game console.
@@ -300,39 +328,52 @@ up on UESP or in the game console.
 ==============================================================================
 
 ------------------------------------------------------------------------------
-QUESTS - 617 rows
+QUESTS - 629 rows
 ------------------------------------------------------------------------------
 
-  Skyrim tab            408 rows  (Main, Daedric, Divine, Dungeon and other
-                                   global quests, Civil War, Factions,
-                                   Regions, Anniversary Edition content)
+  Skyrim tab            409 rows  (main and other quests, Civil War,
+                                   Factions, Regions, Creation Club and
+                                   Anniversary Edition content)
   Dawnguard tab          39 rows
   Dragonborn tab         60 rows
   Townsfolk Requests    108 rows  (opened from the Skyrim tab)
   Hidden Bosses           2 rows  (opened from the Skyrim tab)
+  Treasures              11 rows  (opened from the Skyrim tab)
+
+These are the full vanilla table counts. Missing content hides its rows;
+active add-ons can change the lists. Ancient Ice, Over the Edge and
+Smith 'N Slash are included in the Anniversary Edition quests. The Blades
+and Dark Brotherhood blocks have been reorganized, and the two Compelling
+Tribute rows are no longer listed.
 
 Most quests are read from the save: a quest counts as Done when the game
 marks it completed, or, for quests the game never marks as completed, when
 the save shows that its final stage was reached. Each rule was checked
 against the quest data and in the game.
 
-Optional quests (10) - not needed for 100%:
-  Paarthurnax, Season Unending, Rejoining the College, Rebuilding the
-  Blades, Dragon Hunting, Dragon Research, Reparations, Honor Thy Family,
-  Vald's Debt, Surgery.
+Optional quests (12) - not needed for 100%:
+  Paarthurnax, Season Unending, The Forgemaster's Fingers, Rejoining the
+  College, Rebuilding the Blades, Dragon Hunting, Dragon Research,
+  Reparations, Honor Thy Family, Vald's Debt, Surgery and Black Book.
 
 Alternative lines - mutually exclusive paths:
   - Civil War: the Imperial Legion or the Stormcloaks.
-  - Dark Brotherhood: "Where You Hang Your Enemy's Head..." or "Destroy the
-    Dark Brotherhood!".
+  - Dark Brotherhood: joining the Brotherhood or "Destroy the Dark
+    Brotherhood!".
   - Dawnguard: the Dawnguard path or the vampire path.
   - Dragonborn, Thirsk: "The Chief of Thirsk Hall" or "Retaking Thirsk" with
     Hilund, Elmus and Halbarn.
   - A Dying Wish: "Fortunate Son" or "The Pit".
-  While you have not started either path, both show "Alternative line" and
-  both count. As soon as you complete the first quest of one path, that path
-  becomes the one that counts; the other path stays "Alternative line" and
-  leaves the counter.
+  Before the choice is confirmed, both paths show Alternative line and
+  both count. Once the relevant quest or stage confirms a path, that path
+  is tracked normally; the other remains Alternative line and leaves the
+  counter. Civil War uses the completed version of The Jagged Crown,
+  rather than joining a faction alone. A Dying Wish follows its saved
+  choice stage.
+
+Fallback tracking can confirm a quest when its own completion record is
+missing. Dragon Research can confirm Dragon Hunting, and Unseen Visions
+can confirm Scroll Scouting. Progress Details shows the fallback records.
 
 Failed quests: a quest that is failed in your save is shown as Failed and
 still counts in the total, so 100% is not possible while any quest is
@@ -344,9 +385,9 @@ Black Books: "Waking Dreams" and "Epistolary Acumen" are the same quests as
 story. They are shown in both places: the Black Books block counts all 7
 books, while the overall progress counts each of these quests only once.
 
-Rows with the Mark chip (59 in the quest tabs) and the whole Townsfolk
-Requests (108 rows) and Hidden Bosses (2 rows) panels are ticked by hand -
-see chapter 9.
+There are 180 manual rows: 59 in the three main quest tabs, 108 Townsfolk
+Requests, 2 Hidden Bosses and 11 Treasures. They carry the Mark chip and
+are ticked by hand - see chapter 9.
 
 TOWNSFOLK REQUESTS
   Opened with the TOWNSFOLK REQUESTS button in the Skyrim tab (next to the
@@ -366,8 +407,13 @@ HIDDEN BOSSES
   Soul Cairn. They are Mark rows and count in Quests and in the overall
   progress.
 
+TREASURES
+  Opened with the Treasures button in the Skyrim tab. Its All Treasure Maps
+  block contains Treasure Map I-X and Fort Neugrad Treasure Map. All 11
+  rows are ticked by hand and count in Quests and overall completion.
+
 ------------------------------------------------------------------------------
-LOCATIONS - 436 map locations in 37 blocks
+LOCATIONS - 435 map locations in 37 blocks
 ------------------------------------------------------------------------------
 
   A location counts as Discovered when you have found it in the game - when
@@ -380,18 +426,16 @@ LOCATIONS - 436 map locations in 37 blocks
   is over it removes all the camps of the winning side from the map - only
   the camps of the losing side stay open for fast travel. So the camps
   follow your side:
-    - Before you join a side, all 16 camps show "Alternative line" and all
-      count as not discovered, even the ones you have already found.
-    - Once you join the Imperial Legion or the Stormcloaks, your side's
-      camps stay "Alternative line" and leave the counter; the 8 camps of
-      the other side count as usual, and the ones you have already found
-      show Discovered at once.
-  The counter is 436 before you join a side and 428 after.
-
-  IMPORTANT: when the Civil War and all other quests are completed, the map
-  has exactly 428 locations you can fast travel to - with USSEP (it adds the
-  map marker of The Chill) and all Anniversary Edition content. Without the
-  Anniversary Edition content it is 412. Not more, not less.
+    - Until The Jagged Crown confirms a side, all 16 camps show
+      Alternative line and count as not discovered, even if visited.
+    - After completing the Imperial or Stormcloak version of The Jagged
+      Crown, your side's camps remain Alternative line and leave the
+      counter. The other side's camps count normally, including any
+      already discovered.
+  With all Anniversary Edition content, the vanilla counter is 435 before
+  a side is confirmed and 427 after. The USSEP - Compatibility add-on adds
+  The Chill, bringing these totals to 436 and 428. Totals are lower when
+  optional content is absent.
   The "Locations Discovered" line in the game's General Stats can be higher
   than the tracker. The game counts every location you have ever discovered
   over the whole playthrough and never takes one back: once discovered, a
@@ -400,6 +444,8 @@ LOCATIONS - 436 map locations in 37 blocks
   that disappear when the war ends are the usual example.
   The tracker shows your real, current progress: the locations you can fast
   travel to right now.
+  Fort Dawnguard counts only when fast travel is available. A visible map
+  marker by itself does not count as discovery.
 
 ------------------------------------------------------------------------------
 SPELLS - 167 spells
@@ -407,8 +453,10 @@ SPELLS - 167 spells
 
   Grouped by school. Includes the spells of Dawnguard, Dragonborn and the
   Creation Club (for example Necromantic Grimoire, Saints & Seducers, The
-  Cause). Optional (always last in their block): Master Transmute and
-  Conjure Staada.
+  Cause). Conjure Staada is Optional. Master Transmute is an Alternative
+  line controlled by the Bittercup choice: it is required on the path
+  where it remains available, and excluded on the other path. If already
+  learned, an alternative spell still counts as learned.
   Restoration ends with two blocks of spells that only one side of
   Dawnguard can buy: Dawnguard (Stendarr's Aura, Sun Fire, Vampire's Bane)
   and Vampire (Heal Undead). They follow the side you pick in the Dawnguard
@@ -431,11 +479,13 @@ SHOUTS - 27 shouts, 81 Words of Power
   already counted do not need to be used.
 
 ------------------------------------------------------------------------------
-ENCHANTING - 57 enchantment effects
+ENCHANTING - 58 enchantment effects
 ------------------------------------------------------------------------------
 
   Annotation: an effect counts only after you disenchant an item bearing it
   at an Arcane Enchanter. Finding or wearing the item is not enough.
+  The vanilla list includes Smithing Expertise from the Notched Pickaxe.
+  USSEP - Compatibility removes this effect, leaving 57 effects.
 
 ------------------------------------------------------------------------------
 INGREDIENTS - 183 ingredients
@@ -445,6 +495,11 @@ INGREDIENTS - 183 ingredients
   A lit flask is a learned effect.
   Annotation: an ingredient counts as Discovered only when ALL 4 effects are
   learned - by eating it or by brewing potions with it.
+  Flame Stalk and Nightshade share a row with their equivalent Creation
+  Club versions. The row shows the version with more learned effects; on
+  a tie, it shows the primary version. All 4 effects must be learned on
+  one version to complete the row. Effects from two partial versions are
+  not combined.
 
 ------------------------------------------------------------------------------
 PERKS - 282 rows
@@ -459,18 +514,22 @@ PERKS - 282 rows
   finishing their quest.
 
 ------------------------------------------------------------------------------
-COLLECTIBLES - 42 rows in 5 blocks, 46 entries
+COLLECTIBLES - 41 rows in 5 blocks, 45 entries
 ------------------------------------------------------------------------------
 
   Paragons (5), Dragon Claws (12), Dragon Priest Masks (14), Bugs in a
-  Jar (8), Other Collectible Items: Diadem of the Savant, Notched Pickaxe
-  and the Kagrumez Resonance Gems (5 gems in one row, shown as 5 gem icons;
-  every gem counts on its own in Collectibles and in the overall progress,
-  so the category has 46 entries).
-  Annotation - IMPORTANT: an item counts only when it is placed in one of
-  the 8 tracked homes - on a display, in a container or on a mannequin:
+  Jar (8), Other Collectible Items: Diadem of the Savant and the Kagrumez
+  Resonance Gems (5 gems in one row, shown as 5 gem icons; every gem counts
+  on its own in Collectibles and in the overall progress).
+  USSEP - Compatibility adds the Notched Pickaxe, bringing the category to
+  42 rows and 46 entries.
+  Annotation - IMPORTANT: an item counts only when it is placed in a
+  supported cell, container or mannequin of one of the 18 tracked homes:
       Breezehome, Proudspire Manor, Honeyside, Vlindrel Hall, Hjerim,
-      Severin Manor, Bloodchill Manor, Hendraheim
+      Severin Manor, Lakeview Manor, Windstad Manor, Heljarchen Hall,
+      Bloodchill Cavern, Hendraheim, Tundra Homestead, Myrwatch,
+      Shadowfoot Sanctum, Dead Man's Dread, Gallows Hall,
+      Nchuanthumz and Goldenhills Plantation.
   Items you only carry in your inventory do not count.
 
 ------------------------------------------------------------------------------
@@ -481,8 +540,8 @@ BOOKS - 412 books (90 skill books + 322 other books)
   tomes, Black Books, the Elder Scrolls, Oghma Infinium and other quest
   copies are not part of the list.
   Annotation - IMPORTANT: like collectibles, a book counts only when it is
-  placed in one of the 8 tracked homes (a bookshelf, a container, a display
-  or a mannequin). Reading a book does not count.
+  stored in a supported place in one of the 18 tracked homes listed above.
+  Reading a book does not count.
   Books are not part of the COMPLETION percentage.
 
 
@@ -514,6 +573,8 @@ Why they cannot be read:
   * Hidden bosses - Vulthuryol and The Reaper. No quest leads to them,
     so there is no quest record to read.
 
+  * Treasure maps - the All Treasure Maps checklist is tracked manually.
+
   * A few single cases, such as Pain in the Necklace, which never ends, and
     Hrodulf's Madness, which has only one stage.
 
@@ -539,7 +600,9 @@ Creation that is not in your save are hidden, and the counters and the
 percentage count only what your game actually has. With the full
 Anniversary Edition everything is shown; with Skyrim SE without Creation
 Club content, all AE entries (and the AE section of the Skyrim tab) disappear
-on their own.
+on their own. Fishing and Saints and Seducers have their own Creation Club
+section, separate from the Anniversary Edition section. The AE chip remains
+on those entries.
 The same goes for Aloe Vera Leaves: they came with _ResourcePack.esl in game
 update 1.6.1130 and are hidden on older versions of the game.
 
@@ -555,17 +618,21 @@ of your game:
   German, Spanish, French, Italian, Japanese, Polish, Russian and
   Traditional Chinese.
 
-Each language is a separate download on the Nexus page, "STE - DE.zip",
-"STE - RU.zip" and so on. To install one:
+Download the language pack you want from the Nexus page. To install it:
 
-  1. Unpack the archive into the tracker folder, next to
-     Skyrim Tracker Extreme.exe. It holds a "lang" folder with one .json
-     file, which goes into the "lang" folder of the tracker.
-  2. Restart the tracker.
-  3. Open Settings (the gear next to the search box, or F6) and pick the
+  1. Extract the downloaded archive to a temporary folder. If it contains
+     several packs or more archives, extract the pack you want as well.
+  2. Manually move its language file (xx.json) into the tracker's "lang"
+     folder. Create the folder if needed. The full path must be:
+       \Skyrim Tracker Extreme\lang\xx.json
+     For example, the Russian file is lang\ru.json. Put the .json file
+     directly in "lang", without another folder around it.
+  3. Restart the tracker.
+  4. Open Settings (the gear next to the search box, or F6) and pick the
      language under LANGUAGE. Your choice is remembered.
 
 Only the entry names change; the rest of the interface stays in English.
+The chosen language also applies to quest names in Progress Details.
 Names a language file does not translate stay in English. The search finds
 an entry by its translated name and by its English name, and by FormID /
 Editor ID as always. English is built in and needs no file.
@@ -575,14 +642,65 @@ to data\error.log.
 
 
 ==============================================================================
-12. SETTINGS AND FILES
+12. ADD-ONS
+==============================================================================
+
+An add-on adds support for a mod's content or adjusts tracking for records
+that the mod changes. Its entries join the tracker's lists and count in
+progress like other rows. An add-on's entries show a chip with its short
+name.
+
+USSEP - Compatibility adjusts the vanilla tables for saves with USSEP and
+includes the USCCP tracking changes. It activates only when USSEP is in the
+loaded save. A game without these patches uses the vanilla tables directly.
+
+To install an add-on:
+
+  1. Extract the downloaded archive to a temporary folder. If it contains
+     several add-ons or more archives, extract the one you want as well.
+  2. Manually move the add-on's own folder into the tracker's "addons"
+     folder. Create "addons" if needed. The full path must be:
+       \Skyrim Tracker Extreme\addons\xx-addon
+     The folder must contain addon.json directly:
+       \Skyrim Tracker Extreme\addons\xx-addon\addon.json
+     For USSEP - Compatibility, the folder is "ussep-compatibility".
+  3. Restart the tracker. New add-ons are switched on.
+
+How add-ons work
+  - An add-on shows its rows only while its mod's plugin is in the loaded
+    save. Load a save without that mod and the add-on stays inactive; its
+    checkbox is unavailable, and your remembered on/off choice is kept.
+  - An add-on can also replace or remove vanilla rows that its mod
+    changes. They come back as soon as the add-on is off. When several
+    add-ons change the same entry, the one whose plugin loads later wins.
+  - Settings (F6) - ADD-ONS switches each add-on on or off. The save is
+    read again at once; the choice is remembered. Reset all settings does
+    not change it.
+  - Manual Mark ticks are kept when an add-on is disabled. They return
+    with its rows when it is enabled again for the same character.
+  - Base language packs cover standard entries. Add-on-specific names
+    need translations supplied for that add-on.
+  - A damaged add-on is shown in red with "Damaged - details in
+    data\error.log" and is not loaded. The reason is written to
+    data\error.log.
+
+Questions about an add-on - an entry tracked wrong, a missing entry - go to
+the page of that add-on, not to the tracker's page.
+
+Anyone can make an add-on. The guide and all the tools are in the
+STE Add-on Kit: https://github.com/insighttt7/ste-addons-kit
+
+
+==============================================================================
+13. SETTINGS AND FILES
 ==============================================================================
 
 Everything is stored in the "data" folder next to the program:
 
   data\settings.json   theme, language, last opened tab, the filter of each
-                       tab, compact rows, Show Editor IDs, the last save
-                       folder, the window size, the zoom and your Mark ticks
+                       tab, compact rows, Show Editor IDs, the add-ons you
+                       switched off, the last save folder, the window size,
+                       the zoom and your Mark ticks
   data\error.log       appears only if something went wrong
 
 The window always opens maximized. If you restore it to a smaller size, that
@@ -592,11 +710,12 @@ Settings - Open data folder opens this folder. Settings - Reset all settings
 goes back to the start without touching your Mark ticks.
 To start from scratch, close the program and delete the "data" folder.
 To keep your Mark ticks when you update the program, copy the "data" folder
-into the new version.
+into the new version. Also copy your "addons" and "lang" folders if you
+use add-ons or language packs.
 
 
 ==============================================================================
-13. TROUBLESHOOTING
+14. TROUBLESHOOTING
 ==============================================================================
 
 "Windows protected your PC"
@@ -616,14 +735,24 @@ A quest, word or item I have is not counted
   - A learned and unlocked word that is not counted: use that shout once
     and save again.
   - Make sure you loaded the newest save.
-  - Check that USSEP and USCCP are installed and that no mod changes that
-    content.
+  - If the save contains USSEP, check that USSEP - Compatibility is
+    installed and enabled. Without USSEP, use the vanilla tables.
+  - Check whether another mod changes the affected content and needs its
+    own tracking add-on.
   - If it still looks wrong, contact the author and add data\error.log if
     it exists, together with the save.
 
+An add-on's rows do not show up
+  - The mod's plugin must be in the loaded save, and the add-on must be on
+    in Settings (F6) - ADD-ONS.
+  - The add-on must sit in its own folder:
+      \Skyrim Tracker Extreme\addons\xx-addon\addon.json
+  - Restart the tracker after adding an add-on.
+  - A red add-on is damaged: the reason is in data\error.log.
+
 
 ==============================================================================
-14. CREDITS, LICENSE AND CONTACT
+15. CREDITS, LICENSE AND CONTACT
 ==============================================================================
 
 Skyrim Tracker Extreme - Copyright (c) 2026 Alexey Insight. All rights
@@ -643,14 +772,9 @@ Credits
   - Built with Tauri, Rust and other open-source libraries.
   Full details and license texts: THIRD_PARTY_NOTICES.txt
 
-AI in this project
-  1. The code, written together with Claude (Anthropic).
-  2. The background art for both themes.
-
 Skyrim Tracker Extreme is an unofficial fan project and is not affiliated
 with or endorsed by Bethesda Softworks or ZeniMax Media. The Elder Scrolls
 and Skyrim are trademarks of their respective owners.
 
-Questions, bug reports or permission requests:
-  the comments on the Skyrim Tracker Extreme page on Nexus Mods, or a private
-  message to the author there.
+Questions, bug reports or permission requests: see the Skyrim Tracker Extreme
+page on Nexus Mods and the author's profile there.

@@ -27,7 +27,8 @@ fn theme_background(theme: Option<&str>) -> &'static str {
 }
 
 /// the tracker tables, built into the exe
-const TABLES: [(&str, &[u8]); 12] = [
+const TABLES: [(&str, &[u8]); 13] = [
+    ("rules.csv", include_bytes!("../../tables/rules.csv")),
     ("locations_tracker.csv", include_bytes!("../../tables/locations_tracker.csv")),
     ("MapMarkerExport.csv", include_bytes!("../../tables/MapMarkerExport.csv")),
     ("quests_tracker.csv", include_bytes!("../../tables/quests_tracker.csv")),
@@ -44,6 +45,41 @@ const TABLES: [(&str, &[u8]); 12] = [
 
 fn tables() -> ste_core::Tables {
     TABLES.iter().map(|(n, b)| (n.to_string(), b.to_vec())).collect()
+}
+
+/// the add-ons in addons\ next to the exe; problems go to error.log
+fn load_addons(log: &Path) -> Vec<ste_core::addons::Addon> {
+    let dir = app_dir().join("addons");
+    let _ = std::fs::create_dir_all(&dir);
+    let addons = ste_core::addons::read_addons(&dir, APP_VERSION, &tables());
+    for a in &addons {
+        if !a.problems.is_empty() {
+            log_error(log, &format!("addons\\{} not loaded", a.folder), &a.problems.join("\n"));
+        }
+    }
+    addons
+}
+
+/// what the page shows in Settings - Add-ons
+fn addons_json(addons: &[ste_core::addons::Addon]) -> Value {
+    Value::Array(
+        addons
+            .iter()
+            .map(|a| {
+                let mut m = Map::new();
+                m.insert("id".into(), Value::from(if a.id.is_empty() { a.folder.clone() } else { a.id.clone() }));
+                m.insert("name".into(), Value::from(a.name.clone()));
+                m.insert("version".into(), Value::from(a.version.clone()));
+                m.insert("author".into(), Value::from(a.author.clone()));
+                m.insert("tag".into(), Value::from(a.tag.clone()));
+                m.insert("plugin".into(), Value::from(a.plugin.clone()));
+                if let Some(e) = &a.error {
+                    m.insert("error".into(), Value::from(e.clone()));
+                }
+                Value::Object(m)
+            })
+            .collect(),
+    )
 }
 
 // folders and error log
@@ -190,6 +226,9 @@ fn load_langs(log: &Path) -> Vec<Value> {
 
 struct AppState {
     settings: Mutex<Map<String, Value>>,
+    addons: Vec<ste_core::addons::Addon>,
+    /// the save shown now: read again when an add-on is switched on or off
+    last_save: Mutex<Option<PathBuf>>,
     settings_path: PathBuf,
     error_log: PathBuf,
     busy: AtomicBool,
@@ -222,7 +261,16 @@ impl AppState {
         if settings.get("version").and_then(Value::as_i64).unwrap_or(1) < 2 {
             settings.remove("marks");
         }
-        AppState { settings: Mutex::new(settings), settings_path, error_log, busy: AtomicBool::new(false), shown: AtomicBool::new(false) }
+        let addons = load_addons(&error_log);
+        AppState {
+            settings: Mutex::new(settings),
+            addons,
+            last_save: Mutex::new(None),
+            settings_path,
+            error_log,
+            busy: AtomicBool::new(false),
+            shown: AtomicBool::new(false),
+        }
     }
 
     fn save(&self) {
@@ -245,7 +293,14 @@ impl AppState {
 // commands called from the page (shim.js)
 
 /// settings the page reads and writes
-const PAGE_KEYS: [&str; 7] = ["theme", "tab", "dense", "marks", "lang", "filters", "eid"];
+const PAGE_KEYS: [&str; 8] = ["theme", "tab", "dense", "marks", "lang", "filters", "eid", "addons_off"];
+
+#[tauri::command]
+fn log_rule_errors(state: tauri::State<'_, AppState>, messages: Vec<String>) {
+    for message in messages.into_iter().take(100) {
+        log_error(&state.error_log, "table rules", &message);
+    }
+}
 
 #[tauri::command]
 fn set_setting(window: WebviewWindow, state: tauri::State<'_, AppState>, key: String, value: Value) -> bool {
@@ -396,6 +451,29 @@ fn choose_save(window: WebviewWindow) -> bool {
     true
 }
 
+/// an add-on switched on or off: the shown save again, with the new choice
+#[tauri::command]
+fn reload_save(window: WebviewWindow) -> bool {
+    std::thread::spawn(move || {
+        let state = window.state::<AppState>();
+        // nothing to read again, or a read is running: the page drops its cover
+        let Some(path) = state.last_save.lock().unwrap().clone() else {
+            js(&window, "SteApp.reloaded(false)");
+            return;
+        };
+        if state.busy.swap(true, Ordering::SeqCst) {
+            js(&window, "SteApp.reloaded(false)");
+            return;
+        }
+        let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| load(&window, &path, true)));
+        if result.is_err() {
+            js(&window, "SteApp.reloaded(false);TrackerLoader.fail('unknown', 0)");
+        }
+        state.busy.store(false, Ordering::SeqCst);
+    });
+    true
+}
+
 fn js(window: &WebviewWindow, code: &str) {
     if let Err(e) = window.eval(code) {
         let state = window.state::<AppState>();
@@ -437,7 +515,7 @@ fn pick_and_load(window: &WebviewWindow) {
         state.settings.lock().unwrap().insert("saves_folder".into(), Value::from(parent.to_string_lossy().into_owned()));
         state.save();
     }
-    load(window, &path);
+    load(window, &path, false);
 }
 
 // Settings - Tools
@@ -456,6 +534,27 @@ fn open_data_folder(state: tauri::State<'_, AppState>) -> bool {
     #[cfg(not(windows))]
     let _ = dir;
     true
+}
+
+/// Opens the fixed project page in the user's default external browser.
+#[tauri::command]
+fn open_nexus_page(state: tauri::State<'_, AppState>) -> bool {
+    #[cfg(windows)]
+    {
+        if let Err(e) = std::process::Command::new("explorer.exe")
+            .arg("https://www.nexusmods.com/skyrimspecialedition/mods/193801")
+            .spawn()
+        {
+            log_error(&state.error_log, "Nexus page could not be opened", &e.to_string());
+            return false;
+        }
+        true
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = state;
+        false
+    }
 }
 
 /// "Export not done": the page's CSV, saved where the user picks; the page hears the result
@@ -501,22 +600,29 @@ fn looks_like_save(path: &Path) -> bool {
     std::fs::File::open(path).and_then(|mut f| f.read_exact(&mut magic)).is_ok() && &magic == b"TESV_SAVEGAME"
 }
 
-fn load(window: &WebviewWindow, path: &Path) {
+/// `quiet`: the shown save read again (an add-on switched on or off) - no loader, the page
+/// keeps its Progress Changed and lifts its cover through SteApp.reloaded()
+fn load(window: &WebviewWindow, path: &Path, quiet: bool) {
     let state = window.state::<AppState>();
     let name = path.file_name().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
-    js(window, &format!("TrackerLoader.start({})", Value::from(name.clone())));
+    let start = format!("TrackerLoader.start({})", Value::from(name.clone()));
+    if !quiet {
+        js(window, &start);
+    }
+    // a quiet reload that fails shows the loader with the error after all
+    let failed = if quiet { format!("SteApp.reloaded(false);{start};") } else { String::new() };
     if !looks_like_save(path) {
-        js(window, "TrackerLoader.fail('not_save')");
+        js(window, &format!("{failed}TrackerLoader.fail('not_save')"));
         return;
     }
     let stage = Arc::new(AtomicUsize::new(0));
     let fail = |i: usize| {
-        if i <= 1 {
-            format!("TrackerLoader.fail('corrupt', {i})")
+        if i <= 3 {
+            format!("{failed}TrackerLoader.fail('corrupt', {i})")
         } else if (4..=12).contains(&i) {
-            format!("TrackerLoader.fail('category', {i})")
+            format!("{failed}TrackerLoader.fail('category', {i})")
         } else {
-            format!("TrackerLoader.fail('unknown', {i})")
+            format!("{failed}TrackerLoader.fail('unknown', {i})")
         }
     };
     let raw = match std::fs::read(path) {
@@ -530,14 +636,31 @@ fn load(window: &WebviewWindow, path: &Path) {
     let st = stage.clone();
     let mut progress = |i: usize| {
         st.store(i, Ordering::SeqCst);
-        js(window, &format!("TrackerLoader.stage({i})"));
+        if !quiet {
+            js(window, &format!("TrackerLoader.stage({i})"));
+        }
     };
     let tables = tables();
+    let off: std::collections::HashSet<String> = state
+        .settings
+        .lock()
+        .unwrap()
+        .get("addons_off")
+        .and_then(Value::as_array)
+        .map(|a| a.iter().filter_map(Value::as_str).map(str::to_string).collect())
+        .unwrap_or_default();
     let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        ste_core::parse_save(&raw, &name, &tables, &mut progress)
+        ste_core::parse_save_with_addons(&raw, &name, &tables, &state.addons, &off, &mut progress)
     }));
     match result {
-        Ok(Ok(json)) => js(window, &format!("TrackerData.load({json});TrackerLoader.done();")),
+        Ok(Ok(json)) => {
+            *state.last_save.lock().unwrap() = Some(path.to_path_buf());
+            if quiet {
+                js(window, &format!("TrackerData.load({json},true);SteApp.reloaded(true);"));
+            } else {
+                js(window, &format!("TrackerData.load({json});TrackerLoader.done();"));
+            }
+        }
         Ok(Err(e)) => {
             let place = format!(
                 "parsing {} failed at stage {} ({})",
@@ -601,7 +724,8 @@ fn main() {
         .plugin(tauri_plugin_dialog::init())
         .manage(state)
         .invoke_handler(tauri::generate_handler![
-            set_setting, choose_save, zoom_changed, set_zoom, page_ready, toggle_fullscreen, open_data_folder, export_csv
+            set_setting, choose_save, zoom_changed, set_zoom, page_ready, toggle_fullscreen, open_data_folder, open_nexus_page, export_csv,
+            reload_save, log_rule_errors
         ])
         .setup(move |app| {
             let state = app.state::<AppState>();
@@ -618,17 +742,19 @@ fn main() {
                 let zoom = s.get("zoom").and_then(Value::as_f64).filter(|z| (0.25..=5.0).contains(z));
                 (Value::Object(page).to_string(), (w.max(MIN_SIZE.0), h.max(MIN_SIZE.1)), zoom)
             };
-            // the page builds its rows from the same tables
+            // the page builds its rows from the same tables, with the rows of every loaded add-on
             let mut page_tables = Map::new();
-            for (name, bytes) in TABLES.iter() {
-                if name.ends_with("_tracker.csv") {
-                    page_tables.insert(name.to_string(), Value::from(String::from_utf8_lossy(bytes).into_owned()));
+            for (name, bytes) in ste_core::merge::page_tables(&tables(), &state.addons) {
+                if name.ends_with("_tracker.csv") || name == "rules.csv" {
+                    page_tables.insert(name, Value::from(String::from_utf8_lossy(&bytes).into_owned()));
                 }
             }
+            let addons = addons_json(&state.addons);
             let langs = load_langs(&state.error_log);
             let scale = app.primary_monitor().ok().flatten().map(|m| m.scale_factor()).unwrap_or(1.0);
             let init = format!(
                 "window.__STE_SETTINGS__={settings_js};window.__STE_TABLES__={};window.__STE_LANGS__={};\
+                 window.__STE_ADDONS__={addons};\
                  window.__STE_SCALE__={scale};window.__STE_ZOOM__={};window.__STE_VERSION__=\"{APP_VERSION}\";\n{SHIM_JS}",
                 Value::Object(page_tables),
                 Value::Array(langs),

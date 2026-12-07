@@ -160,7 +160,7 @@ WEAP;Skyrim.esm;01A13E;FXdustDropSmWEP;FXdustDropWEP;
 WEAP;Skyrim.esm;01A141;FXdustDropTinyWEP;FXdustDropWEP;
 WEAP;Skyrim.esm;01CB30;DA14BrokenRose;Broken Staff;
 WEAP;Skyrim.esm;01CB36;DA14SanguineRose;Sanguine Rose;
-WEAP;Skyrim.esm;01CB64;DraugrBattleAxe;Ancient Nord Battleaxe;
+WEAP;Skyrim.esm;01CB64;DraugrBattleAxe;Ancient Nord Battle Axe;
 WEAP;Skyrim.esm;020E21;FXprojectileWorkingExampleWEP;FXdustDropWEP;
 WEAP;Skyrim.esm;0236A5;DraugrGreatsword;Ancient Nord Greatsword;
 WEAP;Skyrim.esm;02E6D1;FalmerSword;Falmer Sword;
@@ -186,7 +186,7 @@ WEAP;Skyrim.esm;04A38F;DA08EbonyBlade;Ebony Blade;
 WEAP;Skyrim.esm;022265;dunPinewoodGroveWoodsmansFriend;The Woodsman's Friend;
 WEAP;Skyrim.esm;046004;EnchIronSwordFire02;Iron Sword of Burning;
 WEAP;Skyrim.esm;046017;EnchIronSwordFire03;Iron Sword of Scorching;
-WEAP;Skyrim.esm;046018;EnchIronSwordFrost01;Iron Sword of Chills;
+WEAP;Skyrim.esm;046018;EnchIronSwordFrost01;Iron Sword of Cold;
 WEAP;Skyrim.esm;04602A;EnchIronSwordFrost02;Iron Sword of Frost;
 WEAP;Skyrim.esm;04602B;EnchIronSwordFrost03;Iron Sword of Ice;
 WEAP;Skyrim.esm;04602C;EnchIronSwordShock01;Iron Sword of Sparks;
@@ -204,7 +204,7 @@ WEAP;Skyrim.esm;04B154;EnchIronMaceShock3;Iron Mace of Shocks;
 WEAP;Skyrim.esm;04B155;EnchIronWarAxeFire01;Iron War Axe of Embers;
 WEAP;Skyrim.esm;04B156;EnchIronWarAxeFire02;Iron War Axe of Burning;
 WEAP;Skyrim.esm;04B157;EnchIronWarAxeFire03;Iron War Axe of Scorching;
-WEAP;Skyrim.esm;04B158;EnchIronWarAxeFrost01;Iron War Axe of Chills;
+WEAP;Skyrim.esm;04B158;EnchIronWarAxeFrost01;Iron War Axe of Cold;
 WEAP;Skyrim.esm;04B159;EnchIronWarAxeFrost02;Iron War Axe of Frost;
 WEAP;Skyrim.esm;04B15A;EnchIronWarAxeFrost03;Iron War Axe of Ice;
 WEAP;Skyrim.esm;04B15B;EnchIronWarAxeShock01;Iron War Axe of Sparks;
@@ -219,13 +219,13 @@ WEAP;Skyrim.esm;04B456;EnchSteelMaceFire3;Steel Mace of Scorching;
 WEAP;Skyrim.esm;04B457;EnchSteelWarAxeFire1;Steel War Axe of Embers;
 WEAP;Skyrim.esm;04B458;EnchSteelWarAxeFire2;Steel War Axe of Burning;
 WEAP;Skyrim.esm;04B459;EnchSteelWarAxeFire3;Steel War Axe of Scorching;
-WEAP;Skyrim.esm;04B45A;EnchSteelMaceFrost1;Steel Mace of Chills;
+WEAP;Skyrim.esm;04B45A;EnchSteelMaceFrost1;Steel Mace of Cold;
 WEAP;Skyrim.esm;04B45B;EnchSteelMaceFrost2;Steel Mace of Frost;
 WEAP;Skyrim.esm;04B45C;EnchSteelMaceFrost3;Steel Mace of Ice;
-WEAP;Skyrim.esm;04B45D;EnchSteelSwordFrost01;Steel Sword of Chills;
+WEAP;Skyrim.esm;04B45D;EnchSteelSwordFrost01;Steel Sword of Cold;
 WEAP;Skyrim.esm;04B45E;EnchSteelSwordFrost02;Steel Sword of Frost;
 WEAP;Skyrim.esm;04B45F;EnchSteelSwordFrost03;Steel Sword of Ice;
-WEAP;Skyrim.esm;04B460;EnchSteelWarAxeFrost1;Steel War Axe of Chills;
+WEAP;Skyrim.esm;04B460;EnchSteelWarAxeFrost1;Steel War Axe of Cold;
 WEAP;Skyrim.esm;04B461;EnchSteelWarAxeFrost2;Steel War Axe of Frost;
 WEAP;Skyrim.esm;04B462;EnchSteelWarAxeFrost3;Steel War Axe of Ice;
 WEAP;Skyrim.esm;04B463;EnchSteelMaceShock1;Steel Mace of Sparks;
@@ -245,7 +245,7 @@ WEAP;Skyrim.esm;04DEE1;StaffFrostbite;Staff of Frostbite;
 WEAP;Skyrim.esm;04DEE2;StaffSparks;Staff of Sparks;
 WEAP;Skyrim.esm;04DEE3;StaffLightningBolt;Staff of Lightning Bolts;
 WEAP;Skyrim.esm;04E4EE;DA09Dawnbreaker;Dawnbreaker;
-WEAP;Skyrim.esm;051B0C;StaffTemplateRestoration;Restoration Staff;
+WEAP;Skyrim.esm;051B0C;StaffTemplateRestoration;Unenchanted Restoration Staff;
 WEAP;Skyrim.esm;052FF9;EnchOrcishSwordFire02;Orcish Sword of Burning;
 WEAP;Skyrim.esm;052FFA;EnchOrcishSwordFrost02;Orcish Sword of Frost;
 WEAP;Skyrim.esm;058F5E;BoundWeaponBattleaxe;Bound Battleaxe;
@@ -278,22 +278,22 @@ WEAP;Skyrim.esm;05BEF9;EnchIronSwordTurn03;Reverent Iron Sword;
 WEAP;Skyrim.esm;05BEFA;EnchIronWarAxeTurn01;Blessed Iron War Axe;
 WEAP;Skyrim.esm;05BEFB;EnchIronWarAxeTurn02;Sanctified Iron War Axe;
 WEAP;Skyrim.esm;05BEFC;EnchIronWarAxeTurn03;Reverent Iron War Axe;
-WEAP;Skyrim.esm;05BF06;EnchDraugrBattleAxeFrost02;Ancient Nord Battleaxe of Frost;
-WEAP;Skyrim.esm;05BF07;EnchDraugrBattleAxeFrost01;Ancient Nord Battleaxe of Chills;
-WEAP;Skyrim.esm;05BF08;EnchDraugrBattleAxeFrost03;Ancient Nord Battleaxe of Ice;
-WEAP;Skyrim.esm;05BF09;EnchDraugrGreatswordFrost01;Ancient Nord Greatsword of Chills;
+WEAP;Skyrim.esm;05BF06;EnchDraugrBattleAxeFrost02;Ancient Nord Battle Axe of Frost;
+WEAP;Skyrim.esm;05BF07;EnchDraugrBattleAxeFrost01;Ancient Nord Battle Axe of Cold;
+WEAP;Skyrim.esm;05BF08;EnchDraugrBattleAxeFrost03;Ancient Nord Battle Axe of Ice;
+WEAP;Skyrim.esm;05BF09;EnchDraugrGreatswordFrost01;Ancient Nord Greatsword of Cold;
 WEAP;Skyrim.esm;05BF0A;EnchDraugrGreatswordFrost02;Ancient Nord Greatsword of Frost;
 WEAP;Skyrim.esm;05BF0B;EnchDraugrGreatswordFrost03;Ancient Nord Greatsword of Ice;
-WEAP;Skyrim.esm;05BF0C;EnchDraugrSwordFrost01;Ancient Nord Sword of Chills;
+WEAP;Skyrim.esm;05BF0C;EnchDraugrSwordFrost01;Ancient Nord Sword of Cold;
 WEAP;Skyrim.esm;05BF0D;EnchDraugrSwordFrost02;Ancient Nord Sword of Frost;
 WEAP;Skyrim.esm;05BF0E;EnchDraugrSwordFrost03;Ancient Nord Sword of Ice;
-WEAP;Skyrim.esm;05BF0F;EnchDraugrWarAxeFrost01;Ancient Nord War Axe of Chills;
+WEAP;Skyrim.esm;05BF0F;EnchDraugrWarAxeFrost01;Ancient Nord War Axe of Cold;
 WEAP;Skyrim.esm;05BF10;EnchDraugrWarAxeFrost02;Ancient Nord War Axe of Frost;
 WEAP;Skyrim.esm;05BF11;EnchDraugrWarAxeFrost03;Ancient Nord War Axe of Ice;
-WEAP;Skyrim.esm;05BF12;DraugrBattleAxeHoned;Honed Ancient Nord Battleaxe;
+WEAP;Skyrim.esm;05BF12;DraugrBattleAxeHoned;Honed Ancient Nord Battle Axe;
 WEAP;Skyrim.esm;05BF13;DraugrGreatswordHoned;Honed Ancient Nord Greatsword;
 WEAP;Skyrim.esm;05BF14;DraugrSwordHoned;Honed Ancient Nord Sword;
-WEAP;Skyrim.esm;05BF15;DraugrWarAxeHoned;Honed Ancient Nord War Axe;
+WEAP;Skyrim.esm;05BF15;DraugrWarAxeHoned;Honed Draugr War Axe;
 WEAP;Skyrim.esm;05BF16;MQ304DraugrBattleAxeTsun02;Tsun's Battle Axe;
 WEAP;Skyrim.esm;05BF18;MQ304DraugrBattleAxeTsun04;Tsun's Battle Axe;
 WEAP;Skyrim.esm;05BF19;MQ304DraugrBattleAxeTsun01;Tsun's Battle Axe;
@@ -346,11 +346,11 @@ WEAP;Skyrim.esm;053379;FFRiften09Grimsever;Grimsever;
 WEAP;Skyrim.esm;0771B9;MQ105PhantomSword;Phantom Sword;
 WEAP;Skyrim.esm;07A917;NightingaleBlade01;Nightingale Blade;
 WEAP;Skyrim.esm;07A91A;Scimitar;Scimitar;
-WEAP;Skyrim.esm;07A91B;StaffTemplateIIllusion;Illusion Staff;
+WEAP;Skyrim.esm;07A91B;StaffTemplateIIllusion;Unenchanted Illusion Staff;
 WEAP;Skyrim.esm;07E5BB;dunForelhostDragonPriestStaff;Dragon Priest Staff;
 WEAP;Skyrim.esm;07E5C3;NightingaleBow01;Nightingale Bow;
-WEAP;Skyrim.esm;07E646;StaffTemplateAlteration;Alteration Staff;
-WEAP;Skyrim.esm;07E647;StaffTemplateConjuration;Conjuration Staff;
+WEAP;Skyrim.esm;07E646;StaffTemplateAlteration;Unenchanted Alteration Staff;
+WEAP;Skyrim.esm;07E647;StaffTemplateConjuration;Unenchanted Conjuration Staff;
 WEAP;Skyrim.esm;07F6DF;crDwarvenSphereCrossbow;Dwarven Sphere Crossbow;
 WEAP;Skyrim.esm;03B0B6;dunSilentMoonsEnchSteelMace01;Lunar Steel Mace;
 WEAP;Skyrim.esm;03B0B7;dunSilentMoonsEnchSteelSword01;Lunar Steel Sword;
@@ -1244,7 +1244,7 @@ WEAP;Skyrim.esm;0BD832;EnchElvenBattleaxeShock05;Elven Battleaxe of Lightning;
 WEAP;Skyrim.esm;0BD833;EnchElvenBattleaxeSoulTrap05;Elven Battleaxe of Malediction;
 WEAP;Skyrim.esm;0BD834;EnchElvenBattleaxeStamina05;Elven Battleaxe of Lethargy;
 WEAP;Skyrim.esm;0BD835;EnchElvenBattleaxeTurn05;Virtuous Elven Battleaxe;
-WEAP;Skyrim.esm;0BE11F;StaffTemplateDestruction;Destruction Staff;
+WEAP;Skyrim.esm;0BE11F;StaffTemplateDestruction;Unenchanted Destruction Staff;
 WEAP;Skyrim.esm;0BE120;StaffConjureFrostAtronach;Staff of the Frost Atronach;
 WEAP;Skyrim.esm;0BE121;StaffMagelight;Staff of Magelight;
 WEAP;Skyrim.esm;0BE122;StaffSoulTrap;Staff of Soul Trapping;
@@ -2436,7 +2436,7 @@ WEAP;Skyrim.esm;0C3DED;EnchImperialSwordMagicka2;Imperial Sword of Draining;
 WEAP;Skyrim.esm;0C3DEE;EnchImperialSwordMagicka1;Imperial Sword of Sapping;
 WEAP;Skyrim.esm;0C3DEF;EnchImperialSwordFrost3;Imperial Sword of Ice;
 WEAP;Skyrim.esm;0C3DF0;EnchImperialSwordFrost2;Imperial Sword of Frost;
-WEAP;Skyrim.esm;0C3DF1;EnchImperialSwordFrost1;Imperial Sword of Chills;
+WEAP;Skyrim.esm;0C3DF1;EnchImperialSwordFrost1;Imperial Sword of Cold;
 WEAP;Skyrim.esm;0C3DF2;EnchImperialSwordFire3;Imperial Sword of Scorching;
 WEAP;Skyrim.esm;0C3DF3;EnchImperialSwordFire2;Imperial Sword of Burning;
 WEAP;Skyrim.esm;0C3DF4;EnchImperialSwordFire1;Imperial Sword of Embers;
@@ -2452,21 +2452,21 @@ WEAP;Skyrim.esm;0CB3EB;EnchGlassWarhammerSoulTrap03;Glass Warhammer of Binding;
 WEAP;Skyrim.esm;0CB3EC;EnchGlassWarhammerSoulTrap04;Glass Warhammer of Animus;
 WEAP;Skyrim.esm;0CB3ED;EnchGlassWarhammerSoulTrap05;Glass Warhammer of Malediction;
 WEAP;Skyrim.esm;0CC392;dunAngisBow;Angi's Bow;
-WEAP;Skyrim.esm;0CC826;StaffTemplateForsworn;Forsworn Staff;
+WEAP;Skyrim.esm;0CC826;StaffTemplateForsworn;Unenchanted Forsworn Staff;
 WEAP;Skyrim.esm;0CC829;ForswornAxe;Forsworn Axe;
 WEAP;Skyrim.esm;0CDEC9;C00GiantClub;Giant Club;
 WEAP;Skyrim.esm;0CEE9B;ForswornBow;Forsworn Bow;
 WEAP;Skyrim.esm;0D37CE;dunFrostmereCryptPaleBlade01;The Pale Blade;
-WEAP;Skyrim.esm;0DDD64;EnchDraugrBattleAxeHonedFrost01;Honed Ancient Nord Battleaxe of Chills;
-WEAP;Skyrim.esm;0DDD65;EnchDraugrBattleAxeHonedFrost02;Honed Ancient Nord Battleaxe of Frost;
-WEAP;Skyrim.esm;0DDD66;EnchDraugrBattleAxeHonedFrost03;Honed Ancient Nord Battleaxe of Ice;
-WEAP;Skyrim.esm;0DDD67;EnchDraugrGreatswordHonedFrost01;Honed Ancient Nord Greatsword of Chills;
+WEAP;Skyrim.esm;0DDD64;EnchDraugrBattleAxeHonedFrost01;Honed Ancient Nord Battle Axe of Cold;
+WEAP;Skyrim.esm;0DDD65;EnchDraugrBattleAxeHonedFrost02;Honed Ancient Nord Battle Axe of Frost;
+WEAP;Skyrim.esm;0DDD66;EnchDraugrBattleAxeHonedFrost03;Honed Ancient Nord Battle Axe of Ice;
+WEAP;Skyrim.esm;0DDD67;EnchDraugrGreatswordHonedFrost01;Honed Ancient Nord Greatsword of Cold;
 WEAP;Skyrim.esm;0DDD68;EnchDraugrGreatswordHonedFrost02;Honed Ancient Nord Greatsword of Frost;
 WEAP;Skyrim.esm;0DDD69;EnchDraugrGreatswordHonedFrost03;Honed Ancient Nord Greatsword of Ice;
-WEAP;Skyrim.esm;0DDD6A;EnchDraugrSwordHonedFrost01;Honed Ancient Nord Sword of Chills;
+WEAP;Skyrim.esm;0DDD6A;EnchDraugrSwordHonedFrost01;Honed Ancient Nord Sword of Cold;
 WEAP;Skyrim.esm;0DDD6B;EnchDraugrSwordHonedFrost02;Honed Ancient Nord Sword of Frost;
 WEAP;Skyrim.esm;0DDD6C;EnchDraugrSwordHonedFrost03;Honed Ancient Nord Sword of Ice;
-WEAP;Skyrim.esm;0DDD6D;EnchDraugrWarAxeHonedFrost01;Honed Ancient Nord War Axe of Chills;
+WEAP;Skyrim.esm;0DDD6D;EnchDraugrWarAxeHonedFrost01;Ancient Nord War Axe of Cold;
 WEAP;Skyrim.esm;0DDD6E;EnchDraugrWarAxeHonedFrost02;Honed Ancient Nord War Axe of Frost;
 WEAP;Skyrim.esm;0DDD6F;EnchDraugrWarAxeHonedFrost03;Honed Ancient Nord War Axe of Ice;
 WEAP;Skyrim.esm;0E3C16;weapPickaxe;Pickaxe;
@@ -2475,7 +2475,7 @@ WEAP;Skyrim.esm;0E5F43;dunSaarthalStaffJyrikStaff;Staff of Jyrik Gauldurson;
 WEAP;Skyrim.esm;0E7A31;dunGeirmundsWarAxeIllusion;Illusory War Axe;
 WEAP;Skyrim.esm;043E1E;FFRiften13ArkayDagger;Alessandra's Dagger;
 WEAP;Skyrim.esm;046E0B;dunCrystalDriftCaveStaff;Gadnor's Staff of Charming;
-WEAP;Skyrim.esm;0557F5;FFRiften16HarraldSword;Harrald's Steel Sword;
+WEAP;Skyrim.esm;0557F5;FFRiften16HarraldSword;Steel Sword;
 WEAP;Skyrim.esm;0647AC;FavorAmrenIronSword;Amren's Family Sword;
 WEAP;Skyrim.esm;06A8FD;FavorGhorbashAxe;Ghorbash's Ancestral Axe;
 WEAP;Skyrim.esm;06AF63;dunPOITrollsbane;Trollsbane;
@@ -2484,12 +2484,12 @@ WEAP;Skyrim.esm;083167;FalmerBowSupple;Falmer Supple Bow;
 WEAP;Skyrim.esm;017059;DB05ElvenBow;Firiniel's End;
 WEAP;Skyrim.esm;068C57;NordHeroBow;Nord Hero Bow;
 WEAP;Skyrim.esm;068C63;NordHeroWarAxe;Nord Hero War Axe;
-WEAP;Skyrim.esm;068C79;NordHeroBattleAxe;Nord Hero Battleaxe;
+WEAP;Skyrim.esm;068C79;NordHeroBattleAxe;Nord Hero Battle Axe;
 WEAP;Skyrim.esm;068C7B;NordHeroSword;Nord Hero Sword;
 WEAP;Skyrim.esm;06EA8B;dunKatariahScimitar;Windshear;
 WEAP;Skyrim.esm;0940D8;FavorNelacarStaffFear;Staff of Arcane Authority;
 WEAP;Skyrim.esm;0A3115;NordHeroGreatsword;Nord Hero Greatsword;
-WEAP;Skyrim.esm;0AB85D;FavorOengulSword;Queen Freydis' Sword;
+WEAP;Skyrim.esm;0AB85D;FavorOengulSword;Queen Freydis's Sword;
 WEAP;Skyrim.esm;0BA30E;BoundWeaponSwordRightHand;Bound Sword;
 WEAP;Skyrim.esm;0C0186;dunHuntersBow;Froki's Bow;
 WEAP;Skyrim.esm;0C1989;dunBloatedMansKatana;Bolar's Oathblade;
@@ -2588,7 +2588,7 @@ SCRL;Skyrim.esm;0A449E;EbonyFleshScroll;Scroll of Ebonyflesh;Alteration
 SCRL;Skyrim.esm;0A449F;BanishDaedraScroll;Scroll of Banish Daedra;Conjuration
 SCRL;Skyrim.esm;0A44A0;ConjureFrostAtronachScroll;Scroll of Conjure Frost Atronach;Conjuration
 SCRL;Skyrim.esm;0A44A1;ConjureStormAtronachScroll;Scroll of Conjure Storm Atronach;Conjuration
-SCRL;Skyrim.esm;0A44A3;RevenantScroll;Scroll of Revenant;Conjuration
+SCRL;Skyrim.esm;0A44A3;RevenantScroll;Scroll of Revanant;Conjuration
 SCRL;Skyrim.esm;0A44A4;CommandDaedraScroll;Scroll of Command Daedra;Conjuration
 SCRL;Skyrim.esm;0A44A5;DreadZombieScroll;Scroll of Dread Zombie;Conjuration
 SCRL;Skyrim.esm;0A44A6;ExpelDaedraScroll;Scroll of Expel Daedra;Conjuration
@@ -2693,7 +2693,7 @@ SPEL;Skyrim.esm;044C58;crDraugrFrostCloak;Draugr Frost Cloak;
 SPEL;Skyrim.esm;045F9C;IceStorm;Ice Storm;Destruction
 SPEL;Skyrim.esm;045F9D;ChainLightning;Chain Lightning;Destruction
 SPEL;Skyrim.esm;046B85;VoiceCallDragon03;Call Dragon - all;
-SPEL;Skyrim.esm;048AD0;VoiceSlowTime1;Slow Time;Alteration
+SPEL;Skyrim.esm;048AD0;VoiceSlowTime1;SlowTime;Alteration
 SPEL;Skyrim.esm;048AD1;VoiceSlowTime2;Slow Time;Alteration
 SPEL;Skyrim.esm;048AD2;VoiceSlowTime3;Slow Time;Alteration
 SPEL;Skyrim.esm;027EB6;Invisibility;Invisibility;Illusion
@@ -2959,7 +2959,7 @@ SPEL;Skyrim.esm;0A3F65;PerkAvoidDeathAbility;Avoid Death;Restoration
 SPEL;Skyrim.esm;0A98FA;abFXCallOfValorHeroVisAbility;FX Visuals for Summoned Hero;
 SPEL;Skyrim.esm;0AA01B;RaceArgonianWaterbreathing;Waterbreathing;
 SPEL;Skyrim.esm;0AA01D;PowerKhajiitNightEye;Night Eye;Illusion
-SPEL;Skyrim.esm;0AA01E;RaceKhajiitClaws;Claws;
+SPEL;Skyrim.esm;0AA01E;RaceKhajiitClaws;Claws;Alteration
 SPEL;Skyrim.esm;0AA01F;RaceBreton;Magic Resistance;
 SPEL;Skyrim.esm;0AA020;RaceNord;Resist Frost;
 SPEL;Skyrim.esm;0AA021;RaceDarkElf;Resist Fire;
@@ -2972,7 +2972,7 @@ SPEL;Skyrim.esm;0ABDF3;ConjureFrostAtronachLeftHand;Conjure Frost Atronach;Conju
 SPEL;Skyrim.esm;0AF668;PerkFence;Fence;Alteration
 SPEL;Skyrim.esm;0AF66A;PerkMerchant;Merchant;Alteration
 SPEL;Skyrim.esm;0B323E;MGRitual02Spell;Vision of the Tenth Eye;Illusion
-SPEL;Skyrim.esm;0B5569;AbWolfIce;Ice Wolf abilities;Alteration
+SPEL;Skyrim.esm;0B5569;AbWolfIce;Ice Wolf abilities;
 SPEL;Skyrim.esm;0B556A;AbTrollFrost;Frost Troll abilities;
 SPEL;Skyrim.esm;0B556B;AbMammoth;Mammoth abilities;
 SPEL;Skyrim.esm;0B556C;AbBearSnow;Snow Bear abilities;
@@ -3076,14 +3076,14 @@ SPEL;Skyrim.esm;0CAB60;PerkDarkSoulsReanimatedBonus;Dark Souls Health Bonus;
 SPEL;Skyrim.esm;0CAB65;ReanimateCorpseLeftHand;Reanimate Corpse;Conjuration
 SPEL;Skyrim.esm;0CAB66;RevenantLeftHand;Revenant;Conjuration
 SPEL;Skyrim.esm;0CAF8A;AbIceWraithFX;IceWraith fx abilities;
-SPEL;Skyrim.esm;0CB12D;crSprigganCallCreatures;Spriggan Call of the Wild;Illusion
-SPEL;Skyrim.esm;0CD086;PerkBullseyeParalyze;Bullseye;
+SPEL;Skyrim.esm;0CB12D;crSprigganCallCreatures;Spriggan Call of the Wild;Alteration
+SPEL;Skyrim.esm;0CD086;PerkBullseyeParalyze;Paralyze;Alteration
 SPEL;Skyrim.esm;0CE217;HowlWerewolfDetectLife1;Scent Of Blood;
 SPEL;Skyrim.esm;0CF78C;HowlWerewolfDetectLife3;Scent Of Blood;
 SPEL;Skyrim.esm;0CF78D;HowlWerewolfDetectLife2;Scent Of Blood;
-SPEL;Skyrim.esm;0CF791;HowlWerewolfFear1;Scent Of Blood;
-SPEL;Skyrim.esm;0CF792;HowlWerewolfFear2;Scent Of Blood;
-SPEL;Skyrim.esm;0CF793;HowlWerewolfFear3;Scent Of Blood;
+SPEL;Skyrim.esm;0CF791;HowlWerewolfFear1;Howl of Terror;
+SPEL;Skyrim.esm;0CF792;HowlWerewolfFear2;Howl of Terror;
+SPEL;Skyrim.esm;0CF793;HowlWerewolfFear3;Howl of Terror;
 SPEL;Skyrim.esm;0CF79D;HowlWerewolfSummonWolves1;Howl Of The Pack;Conjuration
 SPEL;Skyrim.esm;0CF7A0;HowlWerewolfSummonWolves2;Howl Of The Pack;Conjuration
 SPEL;Skyrim.esm;0CF7A1;HowlWerewolfSummonWolves3;Howl Of The Pack;Conjuration
@@ -3100,12 +3100,12 @@ SPEL;Skyrim.esm;0D7D56;AbDragonBloodDamageFX;Flame Atronach abilities;
 SPEL;Skyrim.esm;0D7FBB;AbSkeleton;Skeleton Abilities;
 SPEL;Skyrim.esm;0D8C31;PerkQuickReflexes;Quick Reflexes;
 SPEL;Skyrim.esm;0DA746;dunLabyrinthianSpellReward;Equilibrium;Alteration
-SPEL;Skyrim.esm;0E0FBB;AbFrostbiteSpiderLargeSnow;Large Snow Spider abilities;Alteration
+SPEL;Skyrim.esm;0E0FBB;AbFrostbiteSpiderLargeSnow;Large Snow Spider abilities;
 SPEL;Skyrim.esm;0E0FBC;AbFrostbiteSpiderSnow;Snow Spider abilities;
-SPEL;Skyrim.esm;0E0FBD;AbFrostbiteSpiderGiantSnow;Giant Snow Spider abilities;Alteration
+SPEL;Skyrim.esm;0E0FBD;AbFrostbiteSpiderGiantSnow;Giant Snow Spider abilities;
 SPEL;Skyrim.esm;0E1FED;MGR2FortifyMagickaSpell;Fortify Magicka;Restoration
 SPEL;Skyrim.esm;0E1FEE;MGR2DrainMagickaSpell;Drain Magicka;Restoration
-SPEL;Skyrim.esm;0E40C3;PowerNordBattleCry;Battle Cry;Restoration
+SPEL;Skyrim.esm;0E40C3;PowerNordBattleCry;Battle Cry;
 SPEL;Skyrim.esm;0E40C8;PowerHighElfMagickaRegen;Highborn;
 SPEL;Skyrim.esm;0E40CA;PowerImperialPacify;Voice of the Emperor;
 SPEL;Skyrim.esm;0E40CE;PowerRedguardStaminaRegen;Adrenaline Rush;
@@ -3118,9 +3118,9 @@ SPEL;Skyrim.esm;0E4CB7;StormCallLightningBolt01;Storm Call Lightning Bolt;Destru
 SPEL;Skyrim.esm;0E5F45;doomThiefAbility;The Thief Stone;
 SPEL;Skyrim.esm;0E5F47;doomMageAbility;The Mage Stone;
 SPEL;Skyrim.esm;0E5F4C;doomWarriorAbility;The Warrior Stone;
-SPEL;Skyrim.esm;0E5F4E;doomApprenticeAbility;The Apprentice Stone;
+SPEL;Skyrim.esm;0E5F4E;doomApprenticeAbility;The Apprentice Stone;Restoration
 SPEL;Skyrim.esm;0E5F51;doomAtronachAbility;The Atronach Stone;
-SPEL;Skyrim.esm;0E5F54;doomLadyAbility;The Lady Stone;
+SPEL;Skyrim.esm;0E5F54;doomLadyAbility;The Lady Stone;Restoration
 SPEL;Skyrim.esm;0E5F58;doomLordAbility;The Lord Stone;
 SPEL;Skyrim.esm;0E5F5A;doomLoverAbility;The Lover Stone;
 SPEL;Skyrim.esm;0E5F5E;doomSteedAbility;The Steed Stone;
@@ -3140,7 +3140,7 @@ SPEL;Skyrim.esm;0E827D;GreybeardsFeimAbility;Eternal Spirit;
 SPEL;Skyrim.esm;0E8281;GreybeardsFusAbility;Force Without Effort;
 SPEL;Skyrim.esm;0E8282;GreybeardsYolAbility;The Fire Within;
 SPEL;Skyrim.esm;021143;Clairvoyance;Clairvoyance;Illusion
-SPEL;Skyrim.esm;026D79;PerkShadowWarriorInvisibility;Shadow Warrior Invisibility;
+SPEL;Skyrim.esm;026D79;PerkShadowWarriorInvisibility;Shadow Warrior Invisibility;Illusion
 SPEL;Skyrim.esm;044F59;AbSummonMassCastBodyFX;;
 SPEL;Skyrim.esm;0649B0;MS08ParalysisAbility;;Alteration
 SPEL;Skyrim.esm;06E205;PolymorphSkeever;Polymorph Skeever;
@@ -3350,7 +3350,7 @@ SPEL;Skyrim.esm;106396;PlayerWerewolfFeedVictimSpell;Werewolf Feed Victim;
 SPEL;Skyrim.esm;106642;PerkAbQuickShot;QuickShot;
 SPEL;Skyrim.esm;106B10;MGAppBSpell02;Brelyna's Practice Spell;
 SPEL;Skyrim.esm;106E1E;DA04SeptimusDisappear;Septimus Vanish;
-SPEL;Skyrim.esm;106E34;dunSaarthalStaffJyrikRegenSpell;Jyrik's Blessing;
+SPEL;Skyrim.esm;106E34;dunSaarthalStaffJyrikRegenSpell;Jyrik's Blessing;Restoration
 SPEL;Skyrim.esm;1074FB;crAtronachStormAreaAttack;Storm Atronach Attack;Destruction
 SPEL;Skyrim.esm;10757E;MQ101DragonVoiceUnrelentingForce;Unrelenting Force - Fus Ro Da;Destruction
 SPEL;Skyrim.esm;107AA1;CrVampireDrain00;Drain Life;
@@ -3454,8 +3454,8 @@ SPEL;Skyrim.esm;10FE1E;L_VoiceDragonFireBall01;Fire Ball;Destruction
 SPEL;Skyrim.esm;10FE1F;L_VoiceDragonFrost01;Frost Breath;
 SPEL;Skyrim.esm;10FE20;L_VoiceDragonFrostBall01;Fire Ball;
 SPEL;Skyrim.esm;10FF0B;MQ201PartyPacify;;
-SPEL;Skyrim.esm;01711D;DBFullSet;Shrouded Armor Full Set;
-SPEL;Skyrim.esm;01711F;TGFullSet;Nightingale Armor Full Set;
+SPEL;Skyrim.esm;01711D;DBFullSet;Shrouded Armor Full Set;Restoration
+SPEL;Skyrim.esm;01711F;TGFullSet;Nightingale Armor Full Set;Restoration
 SPEL;Skyrim.esm;017122;TGNightingaleShadowPower;Shadowcloak of Nocturnal;
 SPEL;Skyrim.esm;01729A;PerkNightThief;Night Thief;
 SPEL;Skyrim.esm;000E52;AbMG08AncanoMagicka;;
@@ -3599,25 +3599,25 @@ SPEL;Dawnguard.esm;0038B6;DLC1VampiresBane;Vampire's Bane;Restoration
 SPEL;Dawnguard.esm;0038B7;DLC1VampiresGrip;Vampiric Grip;
 SPEL;Dawnguard.esm;0038B8;DLC1VampireDetectLife;Detect All Creatures;
 SPEL;Dawnguard.esm;0038B9;DLC1VampireBats;Bats;
-SPEL;Dawnguard.esm;0038BA;DLC1VampireMistform;Mist Form;Restoration
+SPEL;Dawnguard.esm;0038BA;DLC1VampireMistform;Mist Form;
 SPEL;Dawnguard.esm;0038BB;DLC1MastersGaze;Master's Gaze;
 SPEL;Dawnguard.esm;0038BC;DLC1SupernaturalReflexes;Supernatural Reflexes;Alteration
-SPEL;Dawnguard.esm;0038BD;DLC1VoiceSoulTear3;Soul Tear;Conjuration
+SPEL;Dawnguard.esm;0038BD;DLC1VoiceSoulTear3;Soul Tear;
 SPEL;Dawnguard.esm;004341;DLC1SnowElfIceBarrier;Ice Barrier for Snow Elf Fight;Destruction
 SPEL;Dawnguard.esm;005889;DLC1VampireCalm;Vampire's Gaze;Illusion
 SPEL;Dawnguard.esm;0059A1;DLC1VampirePoisonTalons;Poison Talons;
 SPEL;Dawnguard.esm;005E63;DLC1crChaurusPoisonBite03;Chaurus Poison;
 SPEL;Dawnguard.esm;006AEF;DLC1SoulCairnAbSkeletonNecro;Necro Skeleton Ability;
 SPEL;Dawnguard.esm;0071E2;DLC1AbPowerOfTheGrave;Power of the Grave;
-SPEL;Dawnguard.esm;007A36;DLC1PlayerVampireLvl10AndBelowAbility;Vampire Claws;
-SPEL;Dawnguard.esm;007A37;DLC1PlayerVampireLvl15AndBelowAbility;Vampire Claws;
-SPEL;Dawnguard.esm;007A38;DLC1PlayerVampireLvl20AndBelowAbility;Vampire Claws;
-SPEL;Dawnguard.esm;007A39;DLC1PlayerVampireLvl25AndBelowAbility;Vampire Claws;
-SPEL;Dawnguard.esm;007A3A;DLC1PlayerVampireLvl30AndBelowAbility;Vampire Claws;
-SPEL;Dawnguard.esm;007A3B;DLC1PlayerVampireLvl35AndBelowAbility;Vampire Claws;
-SPEL;Dawnguard.esm;007A3C;DLC1PlayerVampireLvl40AndBelowAbility;Vampire Claws;
-SPEL;Dawnguard.esm;007A3D;DLC1PlayerVampireLvl45AndBelowAbility;Vampire Claws;
-SPEL;Dawnguard.esm;007A3E;DLC1PlayerVampireLvl50AndOverAbility;Vampire Claws;
+SPEL;Dawnguard.esm;007A36;DLC1PlayerVampireLvl10AndBelowAbility;Vampire Claws;Alteration
+SPEL;Dawnguard.esm;007A37;DLC1PlayerVampireLvl15AndBelowAbility;Vampire Claws;Alteration
+SPEL;Dawnguard.esm;007A38;DLC1PlayerVampireLvl20AndBelowAbility;Vampire Claws;Alteration
+SPEL;Dawnguard.esm;007A39;DLC1PlayerVampireLvl25AndBelowAbility;Vampire Claws;Alteration
+SPEL;Dawnguard.esm;007A3A;DLC1PlayerVampireLvl30AndBelowAbility;Vampire Claws;Alteration
+SPEL;Dawnguard.esm;007A3B;DLC1PlayerVampireLvl35AndBelowAbility;Vampire Claws;Alteration
+SPEL;Dawnguard.esm;007A3C;DLC1PlayerVampireLvl40AndBelowAbility;Vampire Claws;Alteration
+SPEL;Dawnguard.esm;007A3D;DLC1PlayerVampireLvl45AndBelowAbility;Vampire Claws;Alteration
+SPEL;Dawnguard.esm;007A3E;DLC1PlayerVampireLvl50AndOverAbility;Vampire Claws;Alteration
 SPEL;Dawnguard.esm;007CBA;DLC01SoulRendReanimateSpell;Souless Shambler;
 SPEL;Dawnguard.esm;007D96;DLC1FalmerHealerSpell;Make Me A Healer;
 SPEL;Dawnguard.esm;007D98;DLC1FalmerHealerHealCheck;Check For Heal;
@@ -3692,7 +3692,7 @@ SPEL;Dawnguard.esm;01533F;DLC1LD_SteamBlast;Emitter Steam Blast;Destruction
 SPEL;Dawnguard.esm;015412;testSuperMageLight;Super Magelight;Alteration
 SPEL;Dawnguard.esm;015715;DLC1VoiceSoulTear2;Soul Tear;
 SPEL;Dawnguard.esm;015716;DLC1VoiceSoulTear1;Soul Tear;
-SPEL;Dawnguard.esm;015C35;DLC1LD_AbForgemaster;Forgemaster Resistances;Destruction
+SPEL;Dawnguard.esm;015C35;DLC1LD_AbForgemaster;Forgemaster Resistances;
 SPEL;Dawnguard.esm;015C3A;DLC1LD_ForgemasterFireball01;Forgemaster Fireball;Destruction
 SPEL;Dawnguard.esm;015C40;DLC1LD_ForgemasterFireBreath01;Fire Breath;
 SPEL;Dawnguard.esm;015C46;DLC1LD_ForgemasterFlameCloak;Forgemaster Flame Cloak;Destruction
@@ -3797,7 +3797,7 @@ SPEL;Dawnguard.esm;010765;DLC1TrapSpotLightSpell04;Flames;Destruction
 SPEL;Dawnguard.esm;010766;DLC1TrapSpotLightSpell05;Flames;Destruction
 SPEL;Dawnguard.esm;010767;DLC1TrapSpotLightSpell06;Flames;Destruction
 SPEL;Dawnguard.esm;010CF7;DLC1dunHarkonEjectPlayer;Eject Player Push;Destruction
-SPEL;Dawnguard.esm;010D8A;DLC1StendarrsAuraIsran;Stendarr's Aura;Restoration
+SPEL;Dawnguard.esm;010D8A;DLC1StendarrsAuraIsran;Stendarr's Aura;Destruction
 SPEL;Dawnguard.esm;010D8D;DLC1SunFireLeftHand;Sun Fire;Restoration
 SPEL;Dawnguard.esm;010E04;DLC1nVampireRegenSpell;Vampire Regen;
 SPEL;Dawnguard.esm;010E12;DLC1FXShellVampireBleedSpell;Bleeding;
@@ -3843,7 +3843,7 @@ SPEL;Dawnguard.esm;014552;DLC1crGargoyleSentinelAbsorbHealthStagger;Absorb Healt
 SPEL;Dawnguard.esm;014554;DLC1AbFrostGiant;Frost Atronach abilities;
 SPEL;Dawnguard.esm;01459F;DLC1AbFrozenCreatures;Frozen Creature's abilities;
 SPEL;Dawnguard.esm;0145C4;crSprigganHeal03;Spriggan Heal;Restoration
-SPEL;Dawnguard.esm;01462A;DLC1nVampireEnhancements;Vampire Lord Enhancements;
+SPEL;Dawnguard.esm;01462A;DLC1nVampireEnhancements;Vampire Lord Enhancements;Alteration
 SPEL;Dawnguard.esm;014CC4;DLC1AbSoulCairnSkeletonRace;Skeleton Abilities;
 SPEL;Dawnguard.esm;014CC5;DLC1IceSpikeRightHand;Ice Spike;Destruction
 SPEL;Dawnguard.esm;014CC6;DLC1IceStormRightHand;Ice Storm;Destruction
@@ -4517,7 +4517,7 @@ WEAP;Dragonborn.esm;02C488;DLC2EnchNordicWarhammerChaos03;Nordic Warhammer of Ch
 WEAP;Dragonborn.esm;02C489;DLC2EnchNordicWarhammerChaos04;Nordic Warhammer of High Chaos;
 WEAP;Dragonborn.esm;02C48A;DLC2EnchNordicWarhammerChaos05;Nordic Warhammer of Extreme Chaos;
 WEAP;Dragonborn.esm;030CB2;DLC2AshSpawnWarAxe;Ash Spawn War Axe;
-WEAP;Dragonborn.esm;0317D3;DLC2AshSpawnBattleAxe;Ash Spawn Battleaxe;
+WEAP;Dragonborn.esm;0317D3;DLC2AshSpawnBattleAxe;Ash Spawn Battle Axe;
 WEAP;Dragonborn.esm;0339A2;DLC2crDwarvenBallistaBow02;Dwarven Ballista;
 WEAP;Dragonborn.esm;0339A3;DLC2crDwarvenBallistaBow01;Dwarven Ballista;
 WEAP;Dragonborn.esm;0339A4;DLC2crDwarvenBallistaBow03;Dwarven Ballista;
@@ -4600,7 +4600,7 @@ SPEL;Dragonborn.esm;01AE9E;DLC2HazardLurkerSlimeSpell;Slime;Destruction
 SPEL;Dragonborn.esm;01AEAE;DLC2BloodskalBladeSpellHoriz;Bloodskal Strike;
 SPEL;Dragonborn.esm;01B638;DLC2AbAshSpawn;Ash Spawn Abilities;
 SPEL;Dragonborn.esm;01BD0A;DLC2TTR4aFortifyHealth;Neloth's Health Boost;
-SPEL;Dragonborn.esm;01BFEC;dlc2MerchBowOfTheStagBlessing;Blessing of the Stag Prince;
+SPEL;Dragonborn.esm;01BFEC;dlc2MerchBowOfTheStagBlessing;Blessing Of The Stag Prince;Restoration
 SPEL;Dragonborn.esm;01BFF5;dlc2DBRageOfAncientsSpell;Rage Of The Ancients;
 SPEL;Dragonborn.esm;01C066;DLC2TTR5MemoryStored;Neloth's Memory Spell;Illusion
 SPEL;Dragonborn.esm;01C067;DLC2TTR5MemoryReturned;Neloth's Memory Spell;Illusion
@@ -4658,7 +4658,7 @@ SPEL;Dragonborn.esm;0202C9;DLC2TestCalm;Calm;Illusion
 SPEL;Dragonborn.esm;0202CC;DLC2abCalmDragon;Calm Dragon;
 SPEL;Dragonborn.esm;02068F;DLC2AbAshHopper;Ash Hopper abilities;
 SPEL;Dragonborn.esm;0206E0;DLC2ExpSpiderFrostCloakAb;Frost Spider Abilities;
-SPEL;Dragonborn.esm;020E92;DLC2crScribPoisonBite;Scrib Poison;Alteration
+SPEL;Dragonborn.esm;020E92;DLC2crScribPoisonBite;Scrib Poison;
 SPEL;Dragonborn.esm;020E9D;DLC2BlackBookFlameCloak;Immolation;Destruction
 SPEL;Dragonborn.esm;020EA0;DLC2BlackBookFlameCloakDmg;Flames;
 SPEL;Dragonborn.esm;020EA3;DLC2BlackBookFireStorm;Fire Storm 10;
@@ -4800,9 +4800,9 @@ SPEL;Dragonborn.esm;03B00D;DLC2dunFahlbtharzSteamBreathPower;Breath of Nchuak;
 SPEL;Dragonborn.esm;03B546;dlc2MKMorasCloakSpell;Mora's Curse;Destruction
 SPEL;Dragonborn.esm;03B548;DLC2MKMorasCloakdmgSpell;Mora's Curse;Destruction
 SPEL;Dragonborn.esm;03B563;DLC2dunHaknirSetAbility;Deathbrand Instinct;Restoration
-SPEL;Dragonborn.esm;03BCFB;DLC2AltarAzuraSpell;Blessing of Azura;Restoration
-SPEL;Dragonborn.esm;03BCFC;DLC2AltarBoethiahSpell;Blessing of Boethiah;Restoration
-SPEL;Dragonborn.esm;03BCFD;DLC2AltarMephalaSpell;Blessing of Mephala;Restoration
+SPEL;Dragonborn.esm;03BCFB;DLC2AltarAzuraSpell;Blessing of Azura;
+SPEL;Dragonborn.esm;03BCFC;DLC2AltarBoethiahSpell;Blessing of Boethiah;
+SPEL;Dragonborn.esm;03BCFD;DLC2AltarMephalaSpell;Blessing of Mephala;
 SPEL;Dragonborn.esm;03C470;DLC2abForitifySneak;Fortify Sneak;
 SPEL;Dragonborn.esm;03CA72;DLC2abLurker;Lurker Abilities;
 SPEL;Dragonborn.esm;03CA89;DLC2MQ02SeekerMouthSpell;Seeker Drain;Destruction
@@ -4841,14 +4841,14 @@ WEAP;ccasvsse001-almsivi.esm;057384;ccASVSSE001_CleaverStFelms;Cleaver of St. Fe
 WEAP;ccasvsse001-almsivi.esm;000E38;ccASVSSE001_EbonyScimitar;Ebony Scimitar;
 WEAP;ccasvsse001-almsivi.esm;000E37;ccASVSSE001_EbonyMace;Ebony Mace;
 WEAP;ccasvsse001-almsivi.esm;000C28;ccASVSSE001_Hopesfire;Hopesfire;
-SPEL;ccasvsse001-almsivi.esm;000826;ccASVSSE001_AlmalexiaSpell;Blessing of Almalexia;Restoration
+SPEL;ccasvsse001-almsivi.esm;000826;ccASVSSE001_AlmalexiaSpell;Blessing of Almalexia;
 SPEL;ccasvsse001-almsivi.esm;000CA2;ccASVSSE001_AbPuzzleSolve;Faction Ability;
 SPEL;ccasvsse001-almsivi.esm;1036D9;ccASVSSE001_HopesfireAbility;Hopesfire Ability;
 SPEL;ccasvsse001-almsivi.esm;131023;ccASVSSE001_LightofDayVampireWound;Weakness to Light of Day;
 SPEL;ccasvsse001-almsivi.esm;000825;ccASVSSE001_AbCultFaction;Faction Ability;
 SPEL;ccasvsse001-almsivi.esm;0FE5D2;ccASVSSE001_TrueflameAbility;Trueflame Ability;
-SPEL;ccasvsse001-almsivi.esm;1D81E6;ccASVSSE001_VivecSpell;Blessing of Vivec;Restoration
-SPEL;ccasvsse001-almsivi.esm;1D81E4;ccASVSSE001_SothaSpell;Blessing of Sotha Sil;Restoration
+SPEL;ccasvsse001-almsivi.esm;1D81E6;ccASVSSE001_VivecSpell;Blessing of Vivec;
+SPEL;ccasvsse001-almsivi.esm;1D81E4;ccASVSSE001_SothaSpell;Blessing of Sotha Sil;
 WEAP;ccbgssse001-fish.esm;00084F;ccBGSSSE001_FishingRodImperialWeap;Fishing Rod;
 WEAP;ccbgssse001-fish.esm;00084E;ccBGSSSE001_FishingRodDwarvenWeap;Dwarven Fishing Rod;
 WEAP;ccbgssse001-fish.esm;00084D;ccBGSSSE001_FishingRodAlikriWeap;Alik'ri Fishing Rod;
@@ -4992,7 +4992,7 @@ SPEL;ccqdrsse001-survivalmode.esl;00090E;Survival_OblivionDisplaySpell;Transmund
 SPEL;ccqdrsse001-survivalmode.esl;00090D;Survival_ExhaustionStage5NoDisease;Debilitated;
 SPEL;ccqdrsse001-survivalmode.esl;00090C;Survival_ExhaustionStage4NoDisease;Weary;
 SPEL;ccqdrsse001-survivalmode.esl;000891;Survival_ColdStage2;Chilly;
-SPEL;ccqdrsse001-survivalmode.esl;000890;Survival_ColdStage0;Warm;Restoration
+SPEL;ccqdrsse001-survivalmode.esl;000890;Survival_ColdStage0;Warm;
 SPEL;ccqdrsse001-survivalmode.esl;00088F;Survival_abRacialBosmer;Resist Fatigue;
 SPEL;ccqdrsse001-survivalmode.esl;00088E;Survival_abRacialDunmer;Resist Fatigue;
 SPEL;ccqdrsse001-survivalmode.esl;00088D;Survival_abRacialArgonianRawMeat;Raw Diet;
@@ -5552,8 +5552,8 @@ SPEL;ccbgssse067-daedinv.esm;16665B;ccBGSSSE067_AbScourgeSummonDremora;Scourge A
 SPEL;ccbgssse067-daedinv.esm;147D95;ccBGSSSE067_ConjureAyleidLichSpell;Conjure Ayleid Lich;Conjuration
 WEAP;ccbgssse068-bloodfall.esl;000803;ccBGSSSE068_BloodfallBlade;Headman's Cleaver;
 WEAP;ccbgssse069-contest.esl;000815;ccBGSSSE069_IceBladeMonarch;Ice Blade of the Monarch;
-SPEL;ccbgssse069-contest.esl;000826;ccBGSSSE069_crSpider03PoisonBite;Web Mother Bite;Alteration
-SPEL;ccbgssse069-contest.esl;000825;ccBGSSSE069_crSpider03PoisonSpit;Frostbite Poison;Alteration
+SPEL;ccbgssse069-contest.esl;000826;ccBGSSSE069_crSpider03PoisonBite;Web Mother Bite;
+SPEL;ccbgssse069-contest.esl;000825;ccBGSSSE069_crSpider03PoisonSpit;Frostbite Poison;
 WEAP;ccvsvsse003-necroarts.esl;000897;ccVSVSSE003_WPN_SkeleBow;Skeleton Marksman Bow;
 WEAP;ccvsvsse003-necroarts.esl;000916;ccVSVSSE003_WPN_SkeleGreatsword;Skeleton Champion Greatsword;
 WEAP;ccvsvsse003-necroarts.esl;0008F9;ccVSVSSE003_WPN_SkeleWarAxe;Skeleton Minion War Axe;
@@ -5595,7 +5595,7 @@ SPEL;ccvsvsse003-necroarts.esl;000863;ccVSVSSE003_SPELL_HauntingSpirit_StealSkil
 SPEL;ccvsvsse003-necroarts.esl;000862;ccVSVSSE003_SPELL_BoneColossus_stomp;Bone Colossus Stomp;Destruction
 SPEL;ccvsvsse003-necroarts.esl;000861;ccVSVSSE003_SPELL_BoneColossus;Conjure Bone Colossus;Conjuration
 SPEL;ccvsvsse003-necroarts.esl;000860;ccVSVSSE003_SPELL_BattleFury_cloak;Cloak;
-SPEL;ccvsvsse003-necroarts.esl;00085F;ccVSVSSE003_AB_BoneColossus;Bone Colossus Ab;Alteration
+SPEL;ccvsvsse003-necroarts.esl;00085F;ccVSVSSE003_AB_BoneColossus;Bone Colossus Ab;
 SPEL;ccvsvsse003-necroarts.esl;00085E;ccVSVSSE003_SPELL_UndyingGhost;Conjure Undying Ghost;Conjuration
 SPEL;ccvsvsse003-necroarts.esl;00085D;ccVSVSSE003_SPELL_CommandUndead;Command Undead;Conjuration
 SPEL;ccvsvsse003-necroarts.esl;00085C;ccVSVSSE003_AB_TorturedShadeFX;Tortured Shade FX;
@@ -5721,9 +5721,3 @@ WEAP;cckrtsse001_altar.esl;000807;ccKRTSSE001_RedDiamondGladius;Grand Champion's
 SPEL;cckrtsse001_altar.esl;000A66;ccKRTSSE001_CourierClothesCheck;Courier Ability;
 SPEL;cckrtsse001_altar.esl;000CDF;ccKRTSSE001_TransmuteOreMineral;Master Transmute;Alteration
 SPEL;cckrtsse001_altar.esl;000F8F;ccKRTSSE001_SoupCheck;Courier Ability;
-SPEL;unofficial skyrim special edition patch.esp;929639;USSEPPerkBullseyeMonitor;USSEP Bullseye Monitor;
-SPEL;unofficial skyrim special edition patch.esp;102F9C;UDGPDLC1HunterHammerFireRune;Fire Rune;Destruction
-SPEL;unofficial skyrim special edition patch.esp;06D8BC;USKPVisualsRemovalSpell;Visual Effects Remover;
-SPEL;unofficial skyrim special edition patch.esp;0028C9;USLEEPMS05RewardNoDisplay;;
-SPEL;unofficial skyrim special edition patch.esp;0028C8;USLEEPMS05Reward;The Gift of Gab;
-SPEL;unofficial skyrim creation club content patch.esl;000936;UCCCP_FireStorm;Fire Storm;Destruction

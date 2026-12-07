@@ -88,10 +88,11 @@ const LEXT: [u16; 29] = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3
 const DBASE: [u16; 30] = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577];
 const DEXT: [u16; 30] = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13];
 
-fn codes(s: &mut Bits, out: &mut Vec<u8>, lencode: &Huffman, distcode: &Huffman) -> Result<(), InflateError> {
+fn codes(s: &mut Bits, out: &mut Vec<u8>, lencode: &Huffman, distcode: &Huffman, size: usize) -> Result<(), InflateError> {
     loop {
         let sym = lencode.decode(s)?;
         if sym < 256 {
+            if out.len() >= size { return Err(InflateError("decompressed data exceeds declared size")); }
             out.push(sym as u8);
         } else if sym == 256 {
             return Ok(());
@@ -109,6 +110,7 @@ fn codes(s: &mut Bits, out: &mut Vec<u8>, lencode: &Huffman, distcode: &Huffman)
             if dist > out.len() {
                 return Err(InflateError("invalid distance too far back"));
             }
+            if len > size.saturating_sub(out.len()) { return Err(InflateError("decompressed data exceeds declared size")); }
             let start = out.len() - dist;
             for k in 0..len {
                 let b = out[start + k];
@@ -128,7 +130,7 @@ fn fixed_tables() -> (Huffman, Huffman) {
     (lencode, distcode)
 }
 
-fn dynamic(s: &mut Bits, out: &mut Vec<u8>) -> Result<(), InflateError> {
+fn dynamic(s: &mut Bits, out: &mut Vec<u8>, size: usize) -> Result<(), InflateError> {
     const ORDER: [usize; 19] = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
     let nlen = s.bits(5)? as usize + 257;
     let ndist = s.bits(5)? as usize + 1;
@@ -184,7 +186,7 @@ fn dynamic(s: &mut Bits, out: &mut Vec<u8>) -> Result<(), InflateError> {
     if err < 0 || (err > 0 && ndist - distcode.count[0] as usize != 1) {
         return Err(InflateError("invalid distances set"));
     }
-    codes(s, out, &lencode, &distcode)
+    codes(s, out, &lencode, &distcode, size)
 }
 
 fn adler32(data: &[u8]) -> u32 {
@@ -200,7 +202,7 @@ fn adler32(data: &[u8]) -> u32 {
     (b << 16) | a
 }
 
-pub fn zlib_decompress(data: &[u8]) -> Result<Vec<u8>, InflateError> {
+pub fn zlib_decompress(data: &[u8], size: usize) -> Result<Vec<u8>, InflateError> {
     if data.len() < 2 {
         return Err(InflateError("incomplete or truncated stream"));
     }
@@ -213,7 +215,7 @@ pub fn zlib_decompress(data: &[u8]) -> Result<Vec<u8>, InflateError> {
         return Err(InflateError("need dictionary"));
     }
     let mut s = Bits { data, pos: 2, bitbuf: 0, bitcnt: 0 };
-    let mut out = Vec::with_capacity(data.len() * 4);
+    let mut out = Vec::with_capacity(size.min(data.len().saturating_mul(4)));
     let (fixed_len, fixed_dist) = fixed_tables();
     loop {
         let last = s.bits(1)?;
@@ -234,17 +236,19 @@ pub fn zlib_decompress(data: &[u8]) -> Result<Vec<u8>, InflateError> {
                 if s.pos + len > data.len() {
                     return Err(InflateError("incomplete or truncated stream"));
                 }
+                if len > size.saturating_sub(out.len()) { return Err(InflateError("decompressed data exceeds declared size")); }
                 out.extend_from_slice(&data[s.pos..s.pos + len]);
                 s.pos += len;
             }
-            1 => codes(&mut s, &mut out, &fixed_len, &fixed_dist)?,
-            2 => dynamic(&mut s, &mut out)?,
+            1 => codes(&mut s, &mut out, &fixed_len, &fixed_dist, size)?,
+            2 => dynamic(&mut s, &mut out, size)?,
             _ => return Err(InflateError("invalid block type")),
         }
         if last == 1 {
             break;
         }
     }
+    if out.len() != size { return Err(InflateError("decompressed data does not match declared size")); }
     // checksum at the end
     let p = s.pos;
     if p + 4 > data.len() {

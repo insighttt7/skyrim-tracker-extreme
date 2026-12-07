@@ -4,7 +4,7 @@ pub struct Lz4Error(pub String);
 
 pub fn decompress_block(src: &[u8], size: usize) -> Result<Vec<u8>, Lz4Error> {
     let bad = || Lz4Error("LZ4 block is corrupted".to_string());
-    let mut out: Vec<u8> = Vec::with_capacity(size);
+    let mut out: Vec<u8> = Vec::with_capacity(size.min(src.len().saturating_mul(4)));
     let mut i = 0usize;
     let n = src.len();
     if n == 0 {

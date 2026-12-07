@@ -2,6 +2,7 @@
 
 use std::collections::{HashMap, HashSet};
 
+use crate::addons::Addon;
 use crate::inflate::zlib_decompress;
 use crate::lz4::decompress_block;
 use crate::pycsv::{decode_utf8_sig, dict_reader, py_int10, py_int16, Row};
@@ -31,7 +32,7 @@ const COLL_EXTRA_NOT_IN_WORLD: u8 = 0x1C;
 pub const TRACKER_JSON_FORMAT: &str = "skyrim-tracker/2";
 
 /// the tracker tables
-pub const CSV_ORDER: [&str; 12] = [
+pub const CSV_ORDER: [&str; 13] = [
     "locations_tracker.csv",
     "MapMarkerExport.csv",
     "quests_tracker.csv",
@@ -44,6 +45,7 @@ pub const CSV_ORDER: [&str; 12] = [
     "collectibles_houses.csv",
     "books_tracker.csv",
     "stats_forms.csv",
+    "rules.csv",
 ];
 
 /// loading stages, as the loader on the page shows them
@@ -156,7 +158,7 @@ fn decompress_body(f: &mut Reader, comp_type: u16) -> Result<Vec<u8>, String> {
     let compressed_len = f.u32().map_err(e)? as usize;
     let comp = f.read(compressed_len).map_err(e)?;
     match comp_type {
-        1 => zlib_decompress(comp).map_err(|x| format!("Error while decompressing data: {}", x.0)),
+        1 => zlib_decompress(comp, uncompressed_len).map_err(|x| format!("Error while decompressing data: {}", x.0)),
         2 => decompress_block(comp, uncompressed_len).map_err(|x| x.0),
         _ => Err(format!("Unknown compression type: {comp_type}")),
     }
@@ -264,13 +266,13 @@ impl<V> PKMap<V> {
         PKMap { m: HashMap::new() }
     }
     fn insert(&mut self, p: &str, l: i64, v: V) {
-        self.m.entry(p.to_string()).or_default().insert(l, v);
+        self.m.entry(p.to_lowercase()).or_default().insert(l, v);
     }
     fn get(&self, p: &str, l: i64) -> Option<&V> {
-        self.m.get(p).and_then(|x| x.get(&l))
+        self.m.get(&p.to_lowercase()).and_then(|x| x.get(&l))
     }
     fn get_mut(&mut self, p: &str, l: i64) -> Option<&mut V> {
-        self.m.get_mut(p).and_then(|x| x.get_mut(&l))
+        self.m.get_mut(&p.to_lowercase()).and_then(|x| x.get_mut(&l))
     }
     fn contains(&self, p: &str, l: i64) -> bool {
         self.get(p, l).is_some()
@@ -295,7 +297,7 @@ impl ChangeForm<'_> {
     /// change form data, unpacked if compressed
     fn payload(&self) -> Result<std::borrow::Cow<'_, [u8]>, String> {
         if self.length2 > 0 {
-            zlib_decompress(self.data).map(std::borrow::Cow::Owned).map_err(|e| e.0.to_string())
+            zlib_decompress(self.data, self.length2 as usize).map(std::borrow::Cow::Owned).map_err(|e| e.0.to_string())
         } else {
             Ok(std::borrow::Cow::Borrowed(self.data))
         }
@@ -309,7 +311,7 @@ fn has_bit(flags: u32, n: u32) -> bool {
 // QUST
 struct QustResult {
     quest_flags: Option<u16>,
-    stage_status: Vec<(i16, u8)>,
+    stage_status: Vec<(u16, u8)>,
 }
 
 fn parse_qust_changeform(data: &[u8], change_flags: u32) -> Option<QustResult> {
@@ -329,7 +331,7 @@ fn parse_qust_changeform(data: &[u8], change_flags: u32) -> Option<QustResult> {
         if has_bit(change_flags, 31) {
             let count = r.vsval()?;
             for _ in 0..count {
-                let stage = r.i16()?;
+                let stage = r.u16()?;
                 let status = r.u8()?;
                 stage_status.push((stage, status));
             }
@@ -890,13 +892,104 @@ fn walk_achr(r: &mut Reader, cf: u32, kind: Kind, animation: bool) -> Result<Vec
     Ok(stacks)
 }
 
-/// spells of an actor, and whether they were read cleanly
-fn parse_achr_actor_spells(payload: &[u8], cf: u32, kind: Kind) -> (Vec<u32>, bool) {
-    let mut r = Reader::new(payload);
-    match walk_achr(&mut r, cf, kind, true) {
-        Ok(_) => (find_actor_spells_raw(&payload[r.pos..]), true),
-        Err(_) => (Vec::new(), false),
+/// current and maximum Health / Magicka / Stamina, before display rounding
+#[derive(Debug, PartialEq)]
+struct PlayerVitals {
+    current: [f32; 3],
+    maximum: [f32; 3],
+}
+
+/// six actor-value tables; tables 2 and 3 hold current and maximum values
+fn read_player_vital_tables(block: &[u8]) -> Option<PlayerVitals> {
+    let mut r = Reader::new(block);
+    let mut current = [None; 3];
+    let mut maximum = [None; 3];
+    for table in 0..6 {
+        let count = r.u32().ok()? as usize;
+        if count > 256 || count > block.len().saturating_sub(r.pos) / 9 {
+            return None;
+        }
+        // Other table layouts are not supported.
+        if table != 2 && table != 3 && count != 0 {
+            return None;
+        }
+        let mut seen = [[false; 3]; 256];
+        for _ in 0..count {
+            let index = r.u32().ok()? as usize;
+            let value = r.f32().ok()?;
+            let modifier = r.u8().ok()? as usize;
+            if index >= 256 || modifier > 2 || !value.is_finite() || seen[index][modifier] {
+                return None;
+            }
+            seen[index][modifier] = true;
+            if (24..=26).contains(&index) {
+                // These values use modifier slot 1.
+                if modifier != 1 {
+                    return None;
+                }
+                let values = if table == 2 { &mut current } else { &mut maximum };
+                values[index - 24] = Some(value);
+            }
+        }
     }
+    let current = [current[0]?, current[1]?, current[2]?];
+    let maximum = [maximum[0]?, maximum[1]?, maximum[2]?];
+    if maximum.iter().any(|v| *v < 0.0) {
+        return None;
+    }
+    Some(PlayerVitals { current, maximum })
+}
+
+/// finds one valid table group 12 bytes after a -1.0f process marker
+fn find_player_vitals(block: &[u8]) -> Option<PlayerVitals> {
+    let marker = (-1.0f32).to_le_bytes();
+    let mut found = None;
+    for (at, bytes) in block.windows(marker.len()).enumerate() {
+        if bytes != marker {
+            continue;
+        }
+        let Some(tables) = at.checked_add(12).and_then(|start| block.get(start..)) else { continue };
+        if let Some(vitals) = read_player_vital_tables(tables) {
+            if found.is_some() {
+                return None;
+            }
+            found = Some(vitals);
+        }
+    }
+    found
+}
+
+struct ActorData {
+    spells: Vec<u32>,
+    vitals: Option<PlayerVitals>,
+}
+
+/// Share the existing ACHR prefix walk; search only the actor process after it.
+/// Failure to identify the vital tables must not change spell tracking.
+fn parse_achr_actor_data(payload: &[u8], cf: u32, kind: Kind) -> Option<ActorData> {
+    let mut r = Reader::new(payload);
+    walk_achr(&mut r, cf, kind, true).ok()?;
+    let block = &payload[r.pos..];
+    Some(ActorData { spells: find_actor_spells_raw(block), vitals: find_player_vitals(block) })
+}
+
+/// Always emit all six fields. Unknown data is null, never zero or an estimate.
+fn player_vitals_json(vitals: Option<&PlayerVitals>) -> String {
+    let mut out = String::new();
+    for (index, key) in ["health", "magicka", "stamina"].iter().enumerate() {
+        for maximum in [false, true] {
+            out.push(',');
+            pyjson::string(&mut out, &format!("{key}{}", if maximum { "Max" } else { "" }));
+            out.push(':');
+            match vitals {
+                Some(v) => out.push_str(&pyjson::float_repr(
+                    (if maximum { v.maximum[index] } else { v.current[index] }) as f64
+                )),
+                None => out.push_str("null"),
+            }
+        }
+    }
+    out
 }
 
 fn parse_npc_base_spells(payload: &[u8], cf: u32) -> Vec<u32> {
@@ -1306,7 +1399,6 @@ fn read_table(tables: &Tables, name: &str, replace: bool) -> Result<Vec<Row>, St
 }
 
 struct QRow {
-    order: String,
     key: String,
     candidates: Vec<(String, i64, String)>,
     overrides: HashMap<String, i64>,
@@ -1348,14 +1440,13 @@ fn load_quest_tracker(rows: &[Row]) -> Result<Vec<QRow>, String> {
             overrides.clear();
         } else if candidates.is_empty() {
             return Err(format!(
-                "quests_tracker.csv: row Order={} ({}) has no FormIDCandidates",
-                row.req("Order")?,
+                "quests_tracker.csv: row {} ({}) has no FormIDCandidates",
+                row.req("Key")?,
                 row.req("Name")?
             ));
         }
         out.push(QRow {
-            order: row.req("Order")?.to_string(),
-            key: row.req("Key")?.to_string(),
+            key: inner_key(row, row.req("Key")?),
             candidates,
             overrides,
             handle,
@@ -1365,8 +1456,17 @@ fn load_quest_tracker(rows: &[Row]) -> Result<Vec<QRow>, String> {
 }
 
 struct LocRow {
-    order: String,
     markers: Vec<(String, i64)>,
+    /// the add-on row's inner key; None = the first marker
+    key: Option<String>,
+}
+
+/// an add-on row's inner key ("<id>:<key>"), else the key of the table
+fn inner_key(row: &Row, key: &str) -> String {
+    match row.get("_Key") {
+        Some(k) if !k.trim().is_empty() => k.trim().to_string(),
+        _ => key.to_string(),
+    }
 }
 
 fn load_location_tracker(rows: &[Row]) -> Result<Vec<LocRow>, String> {
@@ -1381,12 +1481,12 @@ fn load_location_tracker(rows: &[Row]) -> Result<Vec<LocRow>, String> {
         }
         if markers.is_empty() {
             return Err(format!(
-                "locations_tracker.csv: row {} ({}) has no MarkerFormIDs",
-                row.req("Order")?,
+                "locations_tracker.csv: row {} has no MarkerFormIDs",
                 row.req("Name")?
             ));
         }
-        out.push(LocRow { order: row.req("Order")?.trim().to_string(), markers });
+        let key = row.get("_Key").map(|k| k.trim().to_string()).filter(|k| !k.is_empty());
+        out.push(LocRow { markers, key });
     }
     Ok(out)
 }
@@ -1416,39 +1516,18 @@ fn load_always_visible(rows: &[Row]) -> PKMap<bool> {
     result
 }
 
-/// table order -> row key
-fn row_key_map(cat: &str, pairs: Vec<(String, Option<String>)>) -> Result<Vec<(String, String)>, String> {
-    let mut out: Vec<(String, String)> = Vec::new();
-    for (order, key) in pairs {
-        let order = order.trim().to_string();
-        let key = key.unwrap_or_default().trim().to_string();
-        if key.is_empty() {
-            return Err(format!("{cat}: row Order={order} has no key"));
-        }
-        if out.iter().any(|(_, k)| *k == key) {
-            return Err(format!("{cat}: key {key:?} (Order={order}) is not unique"));
-        }
-        if let Some(e) = out.iter_mut().find(|(o, _)| *o == order) {
-            e.1 = key;
-        } else {
-            out.push((order, key));
-        }
-    }
-    Ok(out)
-}
-
 // tracker.json assembly (write_tracker_json)
 
 /// one tracker row with its result
 struct Final {
-    order: String,
+    key: String,
     status: &'static str,
     known: Option<String>,    // ingredients
     progress: Option<String>, // collectibles
 }
 
-fn fin(order: &str, status: &'static str) -> Final {
-    Final { order: order.to_string(), status, known: None, progress: None }
+fn fin(key: &str, status: &'static str) -> Final {
+    Final { key: key.to_string(), status, known: None, progress: None }
 }
 
 /// keys keep the order they were first set in
@@ -1474,20 +1553,22 @@ fn json_list(out: &mut String, list: &[String]) {
     out.push(']');
 }
 
-fn category_json(cat: &str, rows: &[Final], keys: &[(String, String)]) -> Result<String, String> {
+fn category_json(cat: &str, rows: &[Final]) -> Result<String, String> {
     const DONE: [&str; 5] = ["DONE (flag)", "DONE (stage override)", "DISCOVERED", "LEARNED", "OBTAINED"];
     let mut done: Vec<String> = Vec::new();
     let mut unknown: Vec<String> = Vec::new();
     let mut failed: Option<Vec<String>> = None;
     let mut known = ODict(Vec::new());
     let mut counts: Option<ODict> = None;
+    let mut seen = std::collections::HashSet::new();
     for r in rows {
-        let o = r.order.trim();
-        let key = keys
-            .iter()
-            .find(|(ord, _)| ord == o)
-            .map(|(_, k)| k.clone())
-            .ok_or_else(|| format!("KeyError: {o:?} ({cat})"))?;
+        let key = r.key.trim().to_string();
+        if key.is_empty() {
+            return Err(format!("{cat}: row has no key"));
+        }
+        if !seen.insert(key.clone()) {
+            return Err(format!("{cat}: key {key:?} is not unique"));
+        }
         let st = r.status.trim();
         if st == "UNKNOWN" {
             unknown.push(key.clone());
@@ -1561,7 +1642,19 @@ pub fn parse_save(
     tables: &Tables,
     progress: &mut dyn FnMut(usize),
 ) -> Result<String, ParseError> {
-    let mut stage = 0usize;
+    parse_save_with_addons(raw, file_name, tables, &[], &HashSet::new(), progress)
+}
+
+/// The same with add-ons: `off` are the ids the player switched off.
+pub fn parse_save_with_addons(
+    raw: &[u8],
+    file_name: &str,
+    base: &Tables,
+    addons: &[Addon],
+    off: &HashSet<String>,
+    progress: &mut dyn FnMut(usize),
+) -> Result<String, ParseError> {
+    let mut stage: usize;
     let fail = |stage: usize, m: String| ParseError { stage, message: m };
     macro_rules! st {
         ($i:expr) => {{
@@ -1575,27 +1668,9 @@ pub fn parse_save(
         };
     }
 
-    // tables first
-    let quest_rows_raw = tryst!(read_table(tables, "quests_tracker.csv", false));
-    let quest_tracker = tryst!(load_quest_tracker(&quest_rows_raw));
-    let mut quest_filter = PKSet::new();
-    for q in &quest_tracker {
-        for (p, l, _) in &q.candidates {
-            quest_filter.add(p, *l);
-        }
-    }
-    let loc_rows_raw = tryst!(read_table(tables, "locations_tracker.csv", false));
-    let loc_tracker = tryst!(load_location_tracker(&loc_rows_raw));
-    let mut marker_filter = PKSet::new();
-    for l in &loc_tracker {
-        for (p, id) in &l.markers {
-            marker_filter.add(p, *id);
-        }
-    }
-    let av_rows = tryst!(read_table(tables, "MapMarkerExport.csv", true));
-    let always_visible = load_always_visible(&av_rows);
-
     st!(0);
+    let base_rules = crate::rules::read(base).map_err(|m| fail(0, m))?;
+    crate::rules::validate_targets(&base_rules, base).map_err(|m| fail(0, m))?;
     let mut f = Reader::new(raw);
     let header = tryst!(parse_header(&mut f));
     let starting_offset = header.starting_offset;
@@ -1638,6 +1713,9 @@ pub fn parse_save(
     }
     b.pos = fpos as usize;
     let formid_count = tryst!(b.u32().map_err(e));
+    if formid_count as usize > body.len().saturating_sub(b.pos) / 4 {
+        return Err(fail(stage, "FormID array count exceeds the remaining file body".into()));
+    }
     let mut form_ids = Vec::with_capacity(formid_count as usize);
     for _ in 0..formid_count {
         form_ids.push(tryst!(b.u32().map_err(e)));
@@ -1654,6 +1732,51 @@ pub fn parse_save(
         ));
     }
     b.pos = body_pos as usize;
+
+    // the tables: the tracker's own, with the add-ons this save turns on
+    let any_addon = addons.iter().any(|a| a.error.is_none());
+    let merged = if any_addon {
+        let order: Vec<String> = full.iter().chain(lite.iter()).cloned().collect();
+        let active = crate::merge::active_addons(addons, off, &order);
+        Some(crate::merge::save_tables(base, addons, &active))
+    } else {
+        None
+    };
+    let tables: &Tables = merged.as_ref().map(|m| &m.tables).unwrap_or(base);
+    let t0 = |m: String| fail(0, m);
+    let rules = crate::rules::read(tables).map_err(t0)?;
+    let quest_rows_raw = read_table(tables, "quests_tracker.csv", false).map_err(t0)?;
+    let quest_tracker = load_quest_tracker(&quest_rows_raw).map_err(t0)?;
+    let mut quest_filter = PKSet::new();
+    for q in &quest_tracker {
+        for (p, l, _) in &q.candidates {
+            quest_filter.add(p, *l);
+        }
+    }
+    for rule in &rules {
+        if rule.source_type == "QUEST" {
+            if let Some(plugin) = full.iter().chain(lite.iter()).find(|p| p.eq_ignore_ascii_case(&rule.plugin)) {
+                quest_filter.add(plugin, rule.local);
+            }
+        }
+    }
+    let loc_rows_raw = read_table(tables, "locations_tracker.csv", false).map_err(t0)?;
+    let loc_tracker = load_location_tracker(&loc_rows_raw).map_err(t0)?;
+    let mut marker_filter = PKSet::new();
+    for l in &loc_tracker {
+        for (p, id) in &l.markers {
+            marker_filter.add(p, *id);
+        }
+    }
+    for rule in &rules {
+        if rule.source_type == "LOCATION" {
+            if let Some(plugin) = full.iter().chain(lite.iter()).find(|p| p.eq_ignore_ascii_case(&rule.plugin)) {
+                marker_filter.add(plugin, rule.local);
+            }
+        }
+    }
+    let av_rows = read_table(tables, "MapMarkerExport.csv", true).map_err(t0)?;
+    let always_visible = load_always_visible(&av_rows);
 
     let pl = Plugins {
         full_lc: full.iter().map(|s| s.to_lowercase()).collect(),
@@ -1672,7 +1795,7 @@ pub fn parse_save(
     let mut achr_player: Option<(usize, Kind)> = None; // index into achr_forms
     let mut npc_player: Option<ChangeForm> = None;
 
-    for _ in 0..changeform_count {
+    for index in 0..changeform_count {
         let rec = (|| -> Result<(ChangeForm, u8), Eof> {
             let refid = b.refid_raw()?;
             let change_flags = b.u32()?;
@@ -1689,7 +1812,7 @@ pub fn parse_save(
         })();
         let (cf, type_code) = match rec {
             Ok(x) => x,
-            Err(_) => break,
+            Err(e) => return Err(fail(stage, format!("Change form {index} of {changeform_count} is truncated: {}", e.0))),
         };
         match type_code {
             QUST_TYPE_CODE => quest_forms.push(cf),
@@ -1719,18 +1842,24 @@ pub fn parse_save(
     struct QStat {
         bit1: Option<bool>,
         bit6: Option<bool>,
-        max_reached: Option<i16>,
+        max_reached: Option<u16>,
+        stages: Vec<u16>,
+        stage_status: Vec<(u16, u8)>,
     }
     let mut qstat: PKMap<QStat> = PKMap::new();
+    let mut quest_unknown = PKSet::new();
     for cf in &quest_forms {
         let (plugin, local, _) = pl.resolve(cf.refid);
         let Some(plugin) = plugin else { continue };
         if !quest_filter.contains(plugin, local) {
             continue;
         }
-        let Ok(payload) = cf.payload() else { continue };
-        let Some(res) = parse_qust_changeform(&payload, cf.change_flags) else { continue };
+        let Ok(payload) = cf.payload() else { quest_unknown.add(plugin, local); continue };
+        let Some(res) = parse_qust_changeform(&payload, cf.change_flags) else { quest_unknown.add(plugin, local); continue };
         let reached = res.stage_status.iter().filter(|(_, s)| *s == 1).map(|(n, _)| *n).max();
+        let mut stages: Vec<u16> = res.stage_status.iter().map(|(n, _)| *n).collect();
+        stages.sort_unstable();
+        stages.dedup();
         qstat.insert(
             plugin,
             local,
@@ -1738,13 +1867,15 @@ pub fn parse_save(
                 bit1: res.quest_flags.map(|f| (f >> 1) & 1 == 1),
                 bit6: res.quest_flags.map(|f| (f >> 6) & 1 == 1),
                 max_reached: reached,
+                stages,
+                stage_status: res.stage_status,
             },
         );
     }
     let mut quest_final = Vec::new();
     for qt in &quest_tracker {
         if qt.handle {
-            quest_final.push(fin(&qt.order, "HANDLE"));
+            quest_final.push(fin(&qt.key, "HANDLE"));
             continue;
         }
         let mut statuses = Vec::new();
@@ -1769,7 +1900,7 @@ pub fn parse_save(
         }
         let prio = ["DONE (flag)", "DONE (stage override)", "FAILED", "NOT DONE", "UNKNOWN", "NOT_IN_SAVE"];
         let final_status = prio.iter().find(|p| statuses.contains(p)).copied().unwrap_or("NOT_IN_SAVE");
-        quest_final.push(fin(&qt.order, final_status));
+        quest_final.push(fin(&qt.key, final_status));
     }
 
     // locations
@@ -1781,8 +1912,11 @@ pub fn parse_save(
         if !marker_filter.contains(plugin, local) {
             continue;
         }
-        let Ok(payload) = cf.payload() else { continue };
-        let st = parse_location_marker_changeform(&payload, cf.change_flags, kind);
+        // Unreadable saved markers must not use the table fallback.
+        let st = match cf.payload() {
+            Ok(payload) => parse_location_marker_changeform(&payload, cf.change_flags, kind),
+            Err(_) => LocStatus::Unknown,
+        };
         per_marker.insert(plugin, local, st);
     }
     let mut loc_final = Vec::new();
@@ -1808,7 +1942,7 @@ pub fn parse_save(
         } else {
             "NOT_DISCOVERED"
         };
-        loc_final.push(fin(&loc.order, s));
+        loc_final.push(fin(&loc.key.clone().unwrap_or_else(|| format!("{}:{:06X}", loc.markers[0].0, loc.markers[0].1)), s));
     }
 
     // spells
@@ -1816,17 +1950,20 @@ pub fn parse_save(
     let spells_rows = tryst!(read_table(tables, "spells_tracker.csv", false));
     let mut learned = PKSet::new();
     let mut spells_list_ok = false;
+    let mut player_vitals = None;
     if let Some((idx, kind)) = achr_player {
         let cf = &achr_forms[idx];
         if let Ok(payload) = cf.payload() {
-            let (spells, ok) = parse_achr_actor_spells(&payload, cf.change_flags, kind);
-            spells_list_ok = ok && !spells.is_empty();
-            for raw in spells {
-                let (p, l, _) = pl.resolve_lc(raw);
-                if pl.resolve(raw).0.is_none() {
-                    continue;
+            if let Some(actor) = parse_achr_actor_data(&payload, cf.change_flags, kind) {
+                player_vitals = actor.vitals;
+                spells_list_ok = !actor.spells.is_empty();
+                for raw in actor.spells {
+                    let (p, l, _) = pl.resolve_lc(raw);
+                    if pl.resolve(raw).0.is_none() {
+                        continue;
+                    }
+                    learned.add(p, l);
                 }
-                learned.add(p, l);
             }
         }
     }
@@ -1846,7 +1983,7 @@ pub fn parse_save(
         for row in rows {
             let p = row.req("Plugin")?.trim().to_lowercase();
             let l = py_int16(row.req("LocalID")?.trim())?;
-            out.push(fin(row.req("Order")?, if set.contains(&p, l) { yes } else { no }));
+            out.push(fin(&inner_key(row, row.req("EditorID")?), if set.contains(&p, l) { yes } else { no }));
         }
         Ok(out)
     };
@@ -1903,10 +2040,25 @@ pub fn parse_save(
         for row in &ingr_rows {
             let p = row.req("Plugin")?.trim().to_lowercase();
             let l = py_int16(row.req("LocalID")?.trim())?;
-            let mask = match masks.get(&p, l) {
-                Some(m) => *m,
-                None => Some(0),
-            };
+            let mut candidates = vec![(p, l)];
+            for candidate in row.get("AltCandidates").unwrap_or("").split('|').map(str::trim).filter(|s| !s.is_empty()) {
+                let (plugin, rest) = candidate.split_once(':').ok_or("invalid ingredient AltCandidates")?;
+                let local = py_int16(rest.split('=').next().unwrap_or("").trim())?;
+                candidates.push((plugin.trim().to_lowercase(), local));
+            }
+            // Best single variant; ties keep the earlier record.
+            let mut known = 0u32;
+            let mut unknown = false;
+            for (plugin, local) in candidates {
+                match masks.get(&plugin, local) {
+                    Some(Some(bits)) => {
+                        if bits.count_ones() > known.count_ones() { known = *bits; }
+                    },
+                    Some(None) => unknown = true,
+                    None => {},
+                }
+            }
+            let mask = if unknown && known != 15 { None } else { Some(known) };
             let (status, known) = match mask {
                 None => ("UNKNOWN", "????".to_string()),
                 Some(m) => {
@@ -1915,12 +2067,7 @@ pub fn parse_save(
                     (if k == 4 { "DISCOVERED" } else if k > 0 { "PARTIAL" } else { "NOT DISCOVERED" }, bits)
                 }
             };
-            // AltCandidates are only checked to be valid
-            for a in row.get("AltCandidates").unwrap_or("").split('|').filter(|a| !a.is_empty()) {
-                let (_, rest) = a.split_once(':').ok_or("not enough values to unpack")?;
-                py_int16(rest.split('=').next().unwrap())?;
-            }
-            let mut f = fin(row.req("Order")?, status);
+            let mut f = fin(&inner_key(row, row.req("EditorID")?), status);
             f.known = Some(known);
             out.push(f);
         }
@@ -1968,7 +2115,7 @@ pub fn parse_save(
                     Some(_) => "NOT OBTAINED",
                 }
             };
-            out.push(fin(row.req("Order")?, status));
+            out.push(fin(&inner_key(row, row.req("EditorID")?), status));
         }
         Ok(out)
     })());
@@ -2006,7 +2153,7 @@ pub fn parse_save(
             } else {
                 "NOT OBTAINED"
             };
-            let mut f = fin(row.row.req("Order")?, status);
+            let mut f = fin(&inner_key(&row.row, row.row.req("BaseEditorIDs")?), status);
             f.progress = Some(progress);
             out.push(f);
         }
@@ -2029,55 +2176,44 @@ pub fn parse_save(
             } else {
                 "NOT OBTAINED"
             };
-            out.push(fin(row.row.req("Order")?, status));
+            out.push(fin(&inner_key(&row.row, row.row.req("BaseEditorIDs")?), status));
         }
         Ok(out)
     })());
 
+    // item sources without tracked rows
+    let mut item_anchor_csv = String::from("BaseKeys;PersistentRefs\n");
+    for rule in &rules {
+        if ["BOOK", "COLLECTIBLE"].contains(&rule.source_type.as_str()) {
+            item_anchor_csv.push_str(&format!("{}:{:06X};\n", rule.plugin, rule.local));
+        }
+    }
+    let item_anchor_rows = dict_reader(&item_anchor_csv);
+    let item_anchors = tryst!(load_collectibles_tracker(&item_anchor_rows));
+    let (anchor_items, anchor_items_unknown) = if item_anchors.is_empty() {
+        (PKMap::new(), false)
+    } else {
+        stored_items_scan(&item_anchors, &cells, &holders, &location_forms, &achr_forms, &pl)
+    };
+
     // tracker.json
     st!(13);
-    let rk = |cat: &str, rows: &[Row], col: &str| -> Result<Vec<(String, String)>, String> {
-        let mut pairs = Vec::new();
-        for r in rows {
-            pairs.push((r.req("Order")?.to_string(), r.get(col).map(|s| s.to_string())));
-        }
-        row_key_map(cat, pairs)
-    };
-    let keys_quests = tryst!(row_key_map(
-        "quests",
-        quest_tracker.iter().map(|q| (q.order.clone(), Some(q.key.clone()))).collect()
-    ));
-    let keys_locations = tryst!(row_key_map(
-        "locations",
-        loc_tracker
-            .iter()
-            .map(|l| (l.order.clone(), Some(format!("{}:{:06X}", l.markers[0].0, l.markers[0].1))))
-            .collect()
-    ));
-    let keys_spells = tryst!(rk("spells", &spells_rows, "EditorID"));
-    let keys_shouts = tryst!(rk("shouts", &shouts_rows, "EditorID"));
-    let keys_ench = tryst!(rk("enchanting", &ench_rows, "EditorID"));
-    let keys_ingr = tryst!(rk("ingredients", &ingr_rows, "EditorID"));
-    let keys_perks = tryst!(rk("perks", &perks_rows, "EditorID"));
-    let keys_coll = tryst!(rk("collectibles", &coll_rows_raw, "BaseEditorIDs"));
-    let keys_books = tryst!(rk("books", &book_rows_raw, "BaseEditorIDs"));
-
     let mut cats: Vec<(&str, String)> = Vec::new();
-    let mut add = |cat: &'static str, rows: &[Final], keys: &[(String, String)], present: bool| -> Result<(), String> {
+    let mut add = |cat: &'static str, rows: &[Final], present: bool| -> Result<(), String> {
         if present {
-            cats.push((cat, category_json(cat, rows, keys)?));
+            cats.push((cat, category_json(cat, rows)?));
         }
         Ok(())
     };
-    tryst!(add("quests", &quest_final, &keys_quests, !quest_tracker.is_empty()));
-    tryst!(add("locations", &loc_final, &keys_locations, !loc_tracker.is_empty()));
-    tryst!(add("spells", &spells_final, &keys_spells, !spells_rows.is_empty()));
-    tryst!(add("shouts", &shouts_final, &keys_shouts, !shouts_rows.is_empty()));
-    tryst!(add("enchanting", &ench_final, &keys_ench, !ench_rows.is_empty()));
-    tryst!(add("ingredients", &ingr_final, &keys_ingr, !ingr_rows.is_empty()));
-    tryst!(add("perks", &perks_final, &keys_perks, !perks_rows.is_empty()));
-    tryst!(add("collectibles", &coll_final, &keys_coll, !coll_rows.is_empty()));
-    tryst!(add("books", &books_final, &keys_books, !book_rows.is_empty()));
+    tryst!(add("quests", &quest_final, !quest_tracker.is_empty()));
+    tryst!(add("locations", &loc_final, !loc_tracker.is_empty()));
+    tryst!(add("spells", &spells_final, !spells_rows.is_empty()));
+    tryst!(add("shouts", &shouts_final, !shouts_rows.is_empty()));
+    tryst!(add("enchanting", &ench_final, !ench_rows.is_empty()));
+    tryst!(add("ingredients", &ingr_final, !ingr_rows.is_empty()));
+    tryst!(add("perks", &perks_final, !perks_rows.is_empty()));
+    tryst!(add("collectibles", &coll_final, !coll_rows.is_empty()));
+    tryst!(add("books", &books_final, !book_rows.is_empty()));
 
     let xp = tryst!(pyjson::round_int(header.cur_xp as f64).ok_or_else(|| "cannot convert float NaN to integer".to_string()));
     let xp_max = tryst!(pyjson::round_int(header.needed_xp as f64).ok_or_else(|| "cannot convert float NaN to integer".to_string()));
@@ -2087,6 +2223,61 @@ pub fn parse_save(
         Ok(rows) => stats_json(&body, starting_offset, table1_offset, table1_count, table2_offset, table2_count, &pl, &load_stats_forms(&rows)),
         Err(_) => "null".to_string(),
     };
+
+    // saved facts for rule conditions
+    let tracked_progress = |rule: &crate::rules::Rule, finals: &[Final]| -> Option<Option<bool>> {
+        if rule.source_key.is_empty() { return None; }
+        let owned = format!("{}:{}", rule.addon, rule.source_key);
+        let suffix = format!(":{}", rule.source_key);
+        let f = finals.iter().find(|f| !rule.addon.is_empty() && f.key.eq_ignore_ascii_case(&owned))
+            .or_else(|| finals.iter().find(|f| f.key.eq_ignore_ascii_case(&rule.source_key)))
+            .or_else(|| finals.iter().find(|f| f.key.to_ascii_lowercase().ends_with(&suffix.to_ascii_lowercase())))?;
+        Some(match f.status { "OBTAINED" | "DISCOVERED" => Some(true), "UNKNOWN" => None, _ => Some(false) })
+    };
+    let rule_facts = crate::rules::facts_json(&rules, |rule| {
+        use crate::rules::Fact;
+        let p = rule.plugin.to_lowercase();
+        let id = rule.local;
+        if !pl.full_lc.contains(&p) && !pl.lite_lc.contains(&p) { return Fact::unknown(); }
+        if rule.source_type == "QUEST" {
+            return match qstat.get(&p, id) {
+                Some(s) => {
+                    let done = if s.bit6 == Some(true) { Some(false) } else { s.bit1 };
+                    Fact { done, failed: s.bit6, stage: s.max_reached.map(i64::from) }
+                }
+                None if quest_unknown.get(&p, id).is_some() => Fact::unknown(),
+                None => Fact { done: Some(false), failed: Some(false), stage: None },
+            };
+        }
+        let done = match rule.source_type.as_str() {
+            "LOCATION" => match per_marker.get(&p, id) {
+                Some(LocStatus::Discovered) => Some(true),
+                Some(LocStatus::NotDiscovered) => Some(false),
+                Some(LocStatus::Unknown) => None,
+                _ => always_visible.get(&p, id).copied(),
+            },
+            "SPELL" => if learned.contains(&p, id) { Some(true) } else if spells_list_ok { Some(false) } else { None },
+            "SHOUT" => Some(shout_keys.contains(&p, id)),
+            "ENCHANTMENT" => Some(ench_keys.contains(&p, id)),
+            "INGREDIENT" => tracked_progress(rule, &ingr_final)
+                .unwrap_or_else(|| masks.get(&p, id).copied().unwrap_or(Some(0)).map(|m| m == 15)),
+            "PERK" => {
+                let spell_perk = perks_rows.iter().any(|r| r.get("Plugin").is_some_and(|s| s.eq_ignore_ascii_case(&p))
+                    && r.get("LocalID").and_then(|s| py_int16(s).ok()) == Some(id) && r.get("Source") == Some("SPEL"));
+                if spell_perk {
+                    if learned.contains(&p, id) { Some(true) } else if spells_list_ok { Some(false) } else { None }
+                } else { perk_keys.as_ref().map(|s| s.contains(&p, id)) }
+            }
+            "BOOK" | "COLLECTIBLE" => {
+                let tracked = if rule.source_type == "BOOK" { tracked_progress(rule, &books_final) }
+                    else { tracked_progress(rule, &coll_final) };
+                tracked.unwrap_or_else(|| if found_nonempty(&anchor_items, &p, id) { Some(true) }
+                    else if anchor_items_unknown { None } else { Some(false) })
+            }
+            _ => None,
+        };
+        Fact::from_done(done)
+    });
 
     let mut o = String::with_capacity(64 * 1024);
     o.push_str("{\"format\":");
@@ -2101,6 +2292,7 @@ pub fn parse_save(
     pyjson::string(&mut o, &header.name);
     o.push_str(&format!(",\"level\":{},\"xp\":{},\"xpMax\":{},\"race\":", header.level, xp, xp_max));
     pyjson::string(&mut o, &header.race_eid);
+    o.push_str(&player_vitals_json(player_vitals.as_ref()));
     o.push_str(&format!(",\"sex\":{},\"location\":", header.sex));
     pyjson::string(&mut o, &header.location);
     o.push_str(",\"playtime\":");
@@ -2122,12 +2314,189 @@ pub fn parse_save(
     }
     o.push_str("},\"stats\":");
     o.push_str(&stats);
+    if !rules.is_empty() {
+        o.push_str(",\"ruleFacts\":");
+        o.push_str(&rule_facts);
+    }
+    // saved quest stages for Progress Details
+    o.push_str(",\"questStages\":{");
+    let mut stage_rows: Vec<(String, &Vec<u16>)> = qstat.m.iter().flat_map(|(plugin, records)| {
+        records.iter().map(move |(local, value)| (format!("{}:{:06X}", plugin.to_lowercase(), local), &value.stages))
+    }).collect();
+    stage_rows.sort_by(|a, b| a.0.cmp(&b.0));
+    for (i, (key, stages)) in stage_rows.iter().enumerate() {
+        if i > 0 { o.push(','); }
+        pyjson::string(&mut o, key);
+        o.push_str(":[");
+        for (j, stage) in stages.iter().enumerate() {
+            if j > 0 { o.push(','); }
+            o.push_str(&stage.to_string());
+        }
+        o.push(']');
+    }
+    o.push('}');
+    // each stage keeps its saved status
+    o.push_str(",\"questStageStates\":{");
+    let mut state_rows: Vec<_> = qstat.m.iter().flat_map(|(plugin, records)| {
+        records.iter().map(move |(local, value)| (format!("{}:{:06X}", plugin.to_lowercase(), local), &value.stage_status))
+    }).collect();
+    state_rows.sort_by(|a, b| a.0.cmp(&b.0));
+    for (i, (key, states)) in state_rows.iter().enumerate() {
+        if i > 0 { o.push(','); }
+        pyjson::string(&mut o, key);
+        o.push_str(":[");
+        for (j, (stage, status)) in states.iter().enumerate() {
+            if j > 0 { o.push(','); }
+            o.push_str(&format!("{{\"stage\":{},\"status\":{}}}", stage, status));
+        }
+        o.push(']');
+    }
+    o.push('}');
+    if let Some(m) = &merged {
+        o.push_str(",\"addons\":{\"active\":");
+        json_list(&mut o, &m.active);
+        o.push_str(",\"hidden\":{");
+        for (i, (cat, keys)) in m.hidden.iter().enumerate() {
+            if i > 0 {
+                o.push(',');
+            }
+            pyjson::string(&mut o, cat);
+            o.push(':');
+            json_list(&mut o, keys);
+        }
+        o.push_str("}}");
+    }
     o.push('}');
     Ok(o)
 }
 
 fn found_nonempty(found: &PKMap<Vec<(String, i64)>>, p: &str, l: i64) -> bool {
     found.get(p, l).map(|v| !v.is_empty()).unwrap_or(false)
+}
+
+#[cfg(test)]
+mod player_vitals_tests {
+    use super::*;
+
+    fn tables() -> [Vec<(u32, f32, u8)>; 6] {
+        [
+            vec![], vec![],
+            vec![(24, 2580.8542, 1), (25, 844.25, 1), (26, 2298.75, 1)],
+            vec![(24, 3050.0, 1), (25, 1520.0, 1), (26, 2540.0, 1)],
+            vec![], vec![],
+        ]
+    }
+
+    fn actor_block(tables: &[Vec<(u32, f32, u8)>; 6]) -> Vec<u8> {
+        let mut block = (-1.0f32).to_le_bytes().to_vec();
+        block.extend_from_slice(&[0; 8]);
+        for rows in tables {
+            block.extend_from_slice(&(rows.len() as u32).to_le_bytes());
+            for (index, value, modifier) in rows {
+                block.extend_from_slice(&index.to_le_bytes());
+                block.extend_from_slice(&value.to_le_bytes());
+                block.push(*modifier);
+            }
+        }
+        block
+    }
+
+    #[test]
+    fn player_vitals_preserve_current_and_maximum_separately() {
+        let block = actor_block(&tables());
+        let v = find_player_vitals(&block).unwrap();
+        assert_eq!(v.current, [2580.8542, 844.25, 2298.75]);
+        assert_eq!(v.maximum, [3050.0, 1520.0, 2540.0]);
+        let json = player_vitals_json(Some(&v));
+        assert!(json.contains("\"magicka\":844.25,\"magickaMax\":1520.0"));
+        assert!(json.contains("\"stamina\":2298.75,\"staminaMax\":2540.0"));
+    }
+
+    #[test]
+    fn player_vitals_reject_incomplete_and_ambiguous_groups() {
+        let block = actor_block(&tables());
+        assert!(find_player_vitals(&block[..block.len() - 1]).is_none());
+        assert!(find_player_vitals(&[block.clone(), block].concat()).is_none());
+        let mut rows = tables();
+        rows[3].remove(0); // Never substitute current health for missing maximum.
+        assert!(find_player_vitals(&actor_block(&rows)).is_none());
+        assert_eq!(player_vitals_json(None),
+            ",\"health\":null,\"healthMax\":null,\"magicka\":null,\"magickaMax\":null,\"stamina\":null,\"staminaMax\":null");
+    }
+
+    #[test]
+    fn player_vitals_reject_invalid_entries_and_unestablished_layouts() {
+        for value in [f32::NAN, f32::INFINITY, f32::NEG_INFINITY] {
+            let mut rows = tables();
+            rows[2][0].1 = value;
+            assert!(find_player_vitals(&actor_block(&rows)).is_none());
+        }
+        let mut rows = tables();
+        rows[3][0].1 = -1.0;
+        assert!(find_player_vitals(&actor_block(&rows)).is_none());
+        let mut rows = tables();
+        rows[2].push(rows[2][0]);
+        assert!(find_player_vitals(&actor_block(&rows)).is_none());
+        let mut rows = tables();
+        rows[2][0].2 = 0;
+        assert!(find_player_vitals(&actor_block(&rows)).is_none());
+        let mut rows = tables();
+        rows[0].push((24, 100.0, 1));
+        assert!(find_player_vitals(&actor_block(&rows)).is_none());
+        let mut block = actor_block(&tables());
+        block[20..24].copy_from_slice(&257u32.to_le_bytes());
+        assert!(find_player_vitals(&block).is_none());
+        let mut rows = tables();
+        rows[2][0].0 = 256;
+        assert!(find_player_vitals(&actor_block(&rows)).is_none());
+    }
+
+    #[test]
+    fn player_vitals_absence_does_not_disable_actor_spells() {
+        let mut payload = vec![0; 8]; // Existing ACHR prefix for an unmoved actor.
+        payload.extend_from_slice(&32u32.to_le_bytes());
+        for local in 1u32..=32 {
+            payload.extend_from_slice(&(0x400000 | local).to_be_bytes()[1..]);
+        }
+        let actor = parse_achr_actor_data(&payload, 0, Kind::Default).unwrap();
+        assert_eq!(actor.spells.len(), 32);
+        assert!(actor.vitals.is_none());
+        assert!(parse_achr_actor_data(&payload[..7], 0, Kind::Default).is_none());
+    }
+}
+
+#[cfg(test)]
+mod rule_anchor_tests {
+    use super::*;
+
+    #[test]
+    fn rule_anchor_plugin_names_are_case_insensitive() {
+        let mut map = PKMap::new();
+        map.insert("Skyrim.esm", 1, true);
+        map.insert("skyrim.esm", 2, false);
+        assert_eq!(map.get("SKYRIM.ESM", 1), Some(&true));
+        assert_eq!(map.get("skyrim.esm", 1), Some(&true));
+        assert_eq!(map.get("Skyrim.esm", 2), Some(&false));
+        assert_eq!(map.get("skyrim.esm", 3), None);
+        assert_eq!(map.get_mut("SKYRIM.ESM", 2), Some(&mut false));
+    }
+
+    #[test]
+    fn quest_stage_history_is_not_a_threshold_rule() {
+        let payload = [2, 0, 8, 40, 0, 1, 50, 0, 1];
+        let parsed = parse_qust_changeform(&payload, (1 << 1) | (1 << 31)).unwrap();
+        assert_eq!(parsed.quest_flags, Some(2));
+        assert_eq!(parsed.stage_status, [(40, 1), (50, 1)]);
+        assert_eq!(parsed.stage_status.iter().filter(|(_, s)| *s == 1).map(|(n, _)| *n).max(), Some(50));
+    }
+
+    #[test]
+    fn unsigned_stage_and_truncated_anchor() {
+        let payload = [0, 0, 4, 255, 255, 1];
+        let parsed = parse_qust_changeform(&payload, (1 << 1) | (1 << 31)).unwrap();
+        assert_eq!(parsed.stage_status, [(65535, 1)]);
+        assert!(parse_qust_changeform(&payload[..5], (1 << 1) | (1 << 31)).is_none());
+    }
 }
 
 /// in-game date and time; null if it cannot be read

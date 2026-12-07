@@ -1,6 +1,40 @@
 # Changelog
 
-## v2.1.1 - 2026-11-11
+## v2.2.0 - 2026-12-07
+
+New
+- Add-ons: a mod's quests, locations, spells and other content can be added to the tracker, including collectibles. An add-on can also replace or remove standard entries, which come back when it is off. When two add-ons change the same entry, the one whose plugin loads later wins.
+- Settings (F6): an Add-ons section with the name, version and author of each installed add-on and a tick to switch it on or off. The save is read again at once. An add-on stays unavailable if its plugin is not in the save, without changing your remembered choice. A damaged add-on is not loaded; the reason is written to data\error.log.
+- Vanilla SE / AE tables: USSEP and USCCP are no longer required. The separate USSEP - Compatibility add-on supplies the changes for a patched game.
+- Progress Details (F7): a searchable quest list showing the stages kept in the save, completion conditions and fallback tracking. Completion and failure stages are marked in the stage list. Open it from Settings or with F7.
+- Player panel: Health, Magicka and Stamina, shown as current and maximum values from the save.
+- A player-panel indicator lists installed and active add-ons. The patch warning now appears when a save contains USSEP but its tracker compatibility add-on is not active.
+- The addons folder is created beside the program if it is missing. The guide and tools for making add-ons are in the STE Add-on Kit: https://github.com/insighttt7/ste-addons-kit
+
+Look
+- The Add-ons list shows up to five rows before scrolling. Long names are shortened to fit, with the full name available on hover.
+- Russian and Polish quest names are larger and easier to read in Progress Details.
+- Cleaned up the Shouts icon in the tabs, the compact header and Statistics, in both themes. The compact header's completion bar and percentage turn green at 100%.
+
+Fixes
+- Switching themes after visiting several tabs no longer briefly freezes or flashes. The compact header also appears more smoothly when you first scroll down.
+- Tab and other browser navigation keys no longer move focus or activate controls. The tracker's hotkeys and normal text editing in search fields still work.
+- Civil War paths and military camps now follow the side chosen in The Jagged Crown; joining a faction alone no longer closes the other path. Quest branch handling and fallbacks are now kept together in the tracking rules.
+- Dragon Research can confirm Dragon Hunting when the save does not keep its own completed state. Scroll Scouting can also be confirmed through Unseen Visions.
+- Fort Dawnguard no longer counts as discovered while its marker is visible but fast travel is still unavailable.
+- Flame Stalk and Nightshade use the most learned version for their shared row, with the primary version preferred on a tie. All four effects must be learned on one version; partial effects from different versions are not combined.
+- Different letter case in plugin names no longer causes tracked progress to be missed. Statistics use the vanilla catalog or its active compatibility replacements for record names and spell schools.
+- Improved detection of damaged and truncated saves instead of silently showing partial progress. A failed load no longer replaces the last successfully opened save when an add-on is switched.
+- Invalid add-on manifests, tables and rule targets are caught before loading, including rules that depend on a damaged add-on. Details are written to data\error.log.
+- Tracking rules use done and not_done consistently across categories. Missing plugins and unknown records do not satisfy not_done; an unreadable saved map marker stays unknown instead of using a table fallback.
+
+Content
+- Quests: 629 rows. Added Ancient Ice, Over the Edge and Smith 'N Slash.
+- New All Treasure Maps panel: Treasure Map I-X and Fort Neugrad Treasure Map, all ticked by hand and counted in Quests.
+- Fishing and Saints and Seducers now have their own Creation Club section, separate from the Anniversary Edition section.
+- Reorganized the Blades and Dark Brotherhood blocks and removed the two Compelling Tribute rows. The Forgemaster's Fingers and Black Book are Optional; Master Transmute is an Alternative line that follows the Bittercup choice.
+
+## v2.1.1 - 2026-11-07
 
 New
 - Progress Changed: load another save of the same character and press F5 to see every entry that changed since the save loaded before it. A cross marks a quest that became failed, a tick what is new, a dashed circle what is no longer done. F5 shows and hides the box, Esc closes it.

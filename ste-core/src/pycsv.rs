@@ -130,6 +130,11 @@ fn records(text: &str) -> Vec<Vec<String>> {
     out
 }
 
+/// the header line of a table
+pub fn header(text: &str) -> Vec<String> {
+    records(text).into_iter().next().unwrap_or_default()
+}
+
 /// rows by column name; the first line is the header, empty lines are skipped
 pub fn dict_reader(text: &str) -> Vec<Row> {
     let mut recs = records(text).into_iter();

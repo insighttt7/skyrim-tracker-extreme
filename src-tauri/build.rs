@@ -8,6 +8,7 @@ use std::path::Path;
 
 const PAGE: &str = "../web/Skyrim_Tracker_v15.html";
 const SHIM: &str = "src/shim.js";
+const RULES: &str = "../web/rules.js";
 const ASSET_DIRS: [&str; 2] = ["fonts", "bg"];
 
 /// writes only if the content changed
@@ -24,6 +25,11 @@ fn main() {
     let clean = strip::strip_html(&html).unwrap_or_else(|e| panic!("cannot strip comments from the page: {e}"));
     std::fs::create_dir_all("gen-web").unwrap();
     write_if_changed(Path::new("gen-web/index.html"), clean.as_bytes());
+
+    println!("cargo:rerun-if-changed={RULES}");
+    let rules = std::fs::read_to_string(RULES).expect("rules.js not found");
+    let rules = strip::strip_js(&rules).unwrap_or_else(|e| panic!("cannot strip rules.js: {e}"));
+    write_if_changed(Path::new("gen-web/rules.js"), rules.as_bytes());
 
     // shim.js goes into the exe through main.rs, also without comments
     println!("cargo:rerun-if-changed={SHIM}");

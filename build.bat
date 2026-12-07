@@ -26,6 +26,8 @@ copy /y "docs\README.txt" "%OUT%\" >nul
 copy /y "docs\THIRD_PARTY_NOTICES.txt" "%OUT%\" >nul
 if not exist "%OUT%\lang" mkdir "%OUT%\lang"
 copy /y "docs\README_lang.txt" "%OUT%\lang\" >nul
+if not exist "%OUT%\addons" mkdir "%OUT%\addons"
+copy /y "docs\README_addons.txt" "%OUT%\addons\" >nul
 echo.
 
 echo [3/3] Packing the archive...
@@ -36,11 +38,13 @@ set "PACK=%TEMP%\ste-pack"
 set "ZIP=dist\Skyrim Tracker Extreme v%VER%.zip"
 if exist "%PACK%" rmdir /s /q "%PACK%"
 mkdir "%PACK%\Skyrim Tracker Extreme\lang" || goto fail
+mkdir "%PACK%\Skyrim Tracker Extreme\addons" || goto fail
 copy /y "%OUT%\Skyrim Tracker Extreme.exe" "%PACK%\Skyrim Tracker Extreme\" >nul || goto fail
 copy /y "LICENSE.txt" "%PACK%\Skyrim Tracker Extreme\" >nul || goto fail
 copy /y "docs\README.txt" "%PACK%\Skyrim Tracker Extreme\" >nul || goto fail
 copy /y "docs\THIRD_PARTY_NOTICES.txt" "%PACK%\Skyrim Tracker Extreme\" >nul || goto fail
 copy /y "docs\README_lang.txt" "%PACK%\Skyrim Tracker Extreme\lang\" >nul || goto fail
+copy /y "docs\README_addons.txt" "%PACK%\Skyrim Tracker Extreme\addons\" >nul || goto fail
 if exist "%ZIP%" del /q "%ZIP%"
 tar -a -c -f "%ZIP%" -C "%PACK%" "Skyrim Tracker Extreme" || goto fail
 rmdir /s /q "%PACK%"

@@ -1,12 +1,29 @@
 Kind;House;Plugin;LocalID;EditorID;Name
-CELL;Bloodchill Cavern;Update.esm;002FD1;ccEEJSSE005Interior01;Bloodchill Cavern
-CELL;Hendraheim;Update.esm;002FD9;ccEEJSSE004Interior01;Hendraheim
+CELL;Bloodchill Cavern;Update.esm;002FD1;ccPlaceholder03Interior01;Bloodchill Cavern
+CELL;Hendraheim;Update.esm;002FD9;ccEEJSSE004_Interior01;Hendraheim
 CELL;Breezehome;Skyrim.esm;0165A8;WhiterunBreezehome;Breezehome
 CELL;Proudspire Manor;Skyrim.esm;016A06;SolitudeProudspireManor;Proudspire Manor
 CELL;Honeyside;Skyrim.esm;016BDD;RiftenHoneyside;Honeyside
 CELL;Vlindrel Hall;Skyrim.esm;016DFA;MarkarthVlindrelHall;Vlindrel Hall
 CELL;Hjerim;Skyrim.esm;016778;WindhelmHjerim;Hjerim
 CELL;Severin Manor;Dragonborn.esm;017EBE;DLC2RRSeverinHouse;Severin Manor
+CELL;Heljarchen Hall;HearthFires.esm;016A56;BYOHHouse3Pale;Heljarchen Hall
+CELL;Heljarchen Hall;HearthFires.esm;016A55;BYOHHouse3PaleBasement;Heljarchen Hall, Cellar
+CELL;Lakeview Manor;HearthFires.esm;002FEC;BYOHHouse1Falkreath;Lakeview Manor
+CELL;Lakeview Manor;HearthFires.esm;004849;BYOHHouse1FalkreathBasement;Lakeview Manor, Cellar
+CELL;Windstad Manor;HearthFires.esm;015154;BYOHHouse2HjaalmarchBasement;Windstad Manor, Cellar
+CELL;Windstad Manor;HearthFires.esm;011CB3;BYOHHouse2Hjaalmarch;Windstad Manor
+CELL;Dead Man's Dread;ccbgssse031-advcyrus.esm;0009D5;ccBGSSSE031Interior02;Dead Man's Dread
+CELL;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000A5E;ccAFDSSE001Interior02Main;Nchuanthumz
+CELL;Nchuanthumz;ccafdsse001-dwesanctuary.esm;00080D;ccAFDSSE001Interior03Manufactory;Nchuanthumz Manufactory
+CELL;Gallows Hall;Update.esm;002FD0;ccPlaceholder02Interior01;Gallows Hall
+CELL;Goldenhills Plantation;Update.esm;0030EC;ccPlaceholder12Interior01;Goldenhills Plantation
+CELL;Goldenhills Plantation;Update.esm;0030EB;ccPlaceholder13Interior01;Goldenhills Farm Bunkhouse
+CELL;Shadowfoot Sanctum;Update.esm;002F98;ccEEJSSE003_Interior01;Shadowfoot Sanctum
+CELL;Myrwatch;cceejsse002-tower.esl;00092C;ccEEJSSE002MageTowerSecond;Myrwatch Gallery
+CELL;Myrwatch;cceejsse002-tower.esl;00083B;ccEEJSSE002MageTowerMain;Myrwatch
+CELL;Tundra Homestead;cceejsse001-hstead.esm;00087F;0EEJSSE001House;Tundra Homestead
+CELL;Tundra Homestead;cceejsse001-hstead.esm;000B06;0EEJSSE001HouseBasement;Tundra Homestead, Cellar
 CONTAINER;Bloodchill Cavern;cceejsse005-cave.esm;075887;ccEEJSSE005_OreBarrel;Barrel
 CONTAINER;Bloodchill Cavern;cceejsse005-cave.esm;089F00;ccEEJSSE005_MiscSackLargeNRS;Large Sack
 CONTAINER;Bloodchill Cavern;cceejsse005-cave.esm;089E7E;BYOHHouseUpperChest;Chest
@@ -431,3 +448,1691 @@ MANNEQUIN;Severin Manor;Dragonborn.esm;039670;PlayerHouseMannequin;Mannequin
 MANNEQUIN;Severin Manor;Dragonborn.esm;03967C;PlayerHouseMannequin;Mannequin
 MANNEQUIN;Severin Manor;Dragonborn.esm;039688;PlayerHouseMannequin;Mannequin
 MANNEQUIN;Severin Manor;Dragonborn.esm;039694;PlayerHouseMannequin;Mannequin
+CONTAINER;Heljarchen Hall;HearthFires.esm;016E53;BYOHHouseStrongBox;Strong Box
+CONTAINER;Heljarchen Hall;HearthFires.esm;016E84;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016E85;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;016E86;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;016E8B;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;016E92;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016E94;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016EDD;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;016EEA;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;016EEB;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016EEE;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;016F25;BeeHive;Beehive
+CONTAINER;Heljarchen Hall;HearthFires.esm;016F66;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016F6F;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;016F70;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;016F72;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016F73;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016F76;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;016F77;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016F79;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;016F7A;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016F7E;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016F86;BYOHHouseSatchel;Satchel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016F87;BYOHHouseSatchel;Satchel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016F88;BYOHHouseSatchel;Satchel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016F89;BYOHHouseSatchel;Satchel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016F8A;BYOHHouseStrongBox;Strong Box
+CONTAINER;Heljarchen Hall;HearthFires.esm;01702F;BYOHHouseKnapsack;Knapsack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017030;BYOHHouseSatchel;Satchel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017031;BYOHHouseSatchel;Satchel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017033;BYOHHouseSatchel;Satchel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017034;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017035;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017037;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017038;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017039;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;01703A;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;01703B;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;01703D;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01703E;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01703F;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017040;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017041;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017058;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017061;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017062;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017064;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017065;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017066;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017067;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017071;BYOHHouseSatchel;Satchel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017072;BYOHHouseStrongBox;Strong Box
+CONTAINER;Heljarchen Hall;HearthFires.esm;017073;BYOHHouseNobleNightTable01;End Table
+CONTAINER;Heljarchen Hall;HearthFires.esm;017075;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017076;BYOHHouseSatchel;Satchel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017077;BYOHHouseSatchel;Satchel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017078;BYOHHouseSatchel;Satchel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017079;BYOHHouseStrongBox;Strong Box
+CONTAINER;Heljarchen Hall;HearthFires.esm;01707A;BYOHHouseKnapsack;Knapsack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01707C;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017085;BYOHHouseStrongBox;Strong Box
+CONTAINER;Heljarchen Hall;HearthFires.esm;0170AA;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;0170AD;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;0170AE;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;0170AF;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;0170B0;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;0170B1;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;0170B4;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;0170B6;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;0170B9;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;0170E3;BYOHHouseStrongBox;Strong Box
+CONTAINER;Heljarchen Hall;HearthFires.esm;0170F1;BYOHHouseKnapsack;Knapsack
+CONTAINER;Heljarchen Hall;HearthFires.esm;0170F2;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;0170F3;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;0170F9;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;0170FB;BYOHHouseStrongBox;Strong Box
+CONTAINER;Heljarchen Hall;HearthFires.esm;0170FC;BYOHHouseStrongBox;Strong Box
+CONTAINER;Heljarchen Hall;HearthFires.esm;0170FF;BYOHHouseStrongBox;Strong Box
+CONTAINER;Heljarchen Hall;HearthFires.esm;01710A;BYOHHouseStrongBox;Strong Box
+CONTAINER;Heljarchen Hall;HearthFires.esm;01710C;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017110;BYOHHouseStrongBox;Strong Box
+CONTAINER;Heljarchen Hall;HearthFires.esm;017113;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017114;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017115;BYOHHouseSatchel;Satchel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017116;BYOHHouseSatchel;Satchel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017117;BYOHHouseSatchel;Satchel
+CONTAINER;Heljarchen Hall;HearthFires.esm;01711D;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01711E;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01711F;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017120;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017123;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017125;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017126;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017127;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017128;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;01712A;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01712B;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01712C;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01712D;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01712E;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017130;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017131;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017133;BYOHHouseNobleChest01;Chest
+CONTAINER;Heljarchen Hall;HearthFires.esm;017138;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01713A;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017140;BYOHHouseKnapsack;Knapsack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017143;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017144;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017147;BYOHHouseSatchel;Satchel
+CONTAINER;Heljarchen Hall;HearthFires.esm;01715D;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01715E;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01716A;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017170;BYOHHouseStrongBox;Strong Box
+CONTAINER;Heljarchen Hall;HearthFires.esm;017171;BYOHHouseStrongBox;Strong Box
+CONTAINER;Heljarchen Hall;HearthFires.esm;017172;BYOHHouseStrongBox;Strong Box
+CONTAINER;Heljarchen Hall;HearthFires.esm;017173;BYOHHouseStrongBox;Strong Box
+CONTAINER;Heljarchen Hall;HearthFires.esm;0171E2;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;0171E4;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;0171E5;BYOHHouseStrongBox;Strong Box
+CONTAINER;Heljarchen Hall;HearthFires.esm;0171EE;BYOHHouseSatchel;Satchel
+CONTAINER;Heljarchen Hall;HearthFires.esm;01720C;BYOHHouseKnapsack;Knapsack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01721E;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01721F;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017220;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017221;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017224;BYOHHouseSatchel;Satchel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017228;BYOHHouseStrongBox;Strong Box
+CONTAINER;Heljarchen Hall;HearthFires.esm;01722A;BYOHHouseStrongBox;Strong Box
+CONTAINER;Heljarchen Hall;HearthFires.esm;01722C;BYOHHouseStrongBox;Strong Box
+CONTAINER;Heljarchen Hall;HearthFires.esm;01722D;BYOHHouseStrongBox;Strong Box
+CONTAINER;Heljarchen Hall;HearthFires.esm;017257;BYOHHouseStrongBox;Strong Box
+CONTAINER;Heljarchen Hall;HearthFires.esm;01725E;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;01725F;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017260;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017261;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01728D;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01728E;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01728F;BYOHHouseSatchel;Satchel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017290;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;0172E8;BYOHHouseUpperChest;Chest
+CONTAINER;Heljarchen Hall;HearthFires.esm;0172F5;BYOHHouseKnapsack;Knapsack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017304;BYOHHouseSatchel;Satchel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017318;BYOHHouseSatchel;Satchel
+CONTAINER;Heljarchen Hall;HearthFires.esm;01732A;BYOHHouseSatchel;Satchel
+CONTAINER;Heljarchen Hall;HearthFires.esm;01732B;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01733E;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01733F;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01734A;BYOHHouseKnapsack;Knapsack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01734D;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01734E;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01735C;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01735D;BYOHHouseStrongBox;Strong Box
+CONTAINER;Heljarchen Hall;HearthFires.esm;017364;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017367;BYOHHouseKnapsack;Knapsack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01736D;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017375;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017376;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017377;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017378;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017379;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01737A;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01737C;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01737D;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017383;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017384;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017385;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017386;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017387;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017388;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01738B;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;01738C;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01739E;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01739F;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;0173A1;BYOHHouseStrongBox;Strong Box
+CONTAINER;Heljarchen Hall;HearthFires.esm;0173AB;BYOHHouseSatchel;Satchel
+CONTAINER;Heljarchen Hall;HearthFires.esm;0173AD;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;0173B1;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;0173B3;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;0173C4;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;0173C7;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;0173C8;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;0173CF;BYOHHouseSatchel;Satchel
+CONTAINER;Heljarchen Hall;HearthFires.esm;0173D1;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;0173D2;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;0173DA;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;0173DB;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;0173E3;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;0173E4;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;0173EB;BYOHHouseSatchel;Satchel
+CONTAINER;Heljarchen Hall;HearthFires.esm;0173ED;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;0173F9;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;0173FB;BYOHHouseKnapsack;Knapsack
+CONTAINER;Heljarchen Hall;HearthFires.esm;0173FD;BYOHHouseStrongBox;Strong Box
+CONTAINER;Heljarchen Hall;HearthFires.esm;0173FE;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017402;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017409;BYOHHouseStrongBox;Strong Box
+CONTAINER;Heljarchen Hall;HearthFires.esm;01740C;BYOHHouseNobleNightTable01;End Table
+CONTAINER;Heljarchen Hall;HearthFires.esm;016A6E;BYOHHouseBarrelFish01_NoRespawn;Fish Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016A6F;BYOHHouseUpperCupboard01;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016A72;BYOHHouseUpperEndTable02;End Table
+CONTAINER;Heljarchen Hall;HearthFires.esm;016A75;BYOHHouseUpperCupboard01;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016A77;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016A7C;BYOHHouseUpperCupboard01;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016A80;BeeHive;Beehive
+CONTAINER;Heljarchen Hall;HearthFires.esm;016A87;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016A89;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016A8F;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016A92;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016A95;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016A96;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016A9B;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016A9C;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016A9D;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016AA2;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016AB7;BYOHHouseUpperDresser01;Dresser
+CONTAINER;Heljarchen Hall;HearthFires.esm;016AB8;BYOHHouseUpperEndTable01;End Table
+CONTAINER;Heljarchen Hall;HearthFires.esm;016AB9;BYOHHouseUpperCupboard01;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016ABA;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016AC0;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Heljarchen Hall;HearthFires.esm;016AC1;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Heljarchen Hall;HearthFires.esm;016AC2;BYOHHouseNobleNightTable01;End Table
+CONTAINER;Heljarchen Hall;HearthFires.esm;016AC4;BYOHHouseUpperChest;Chest
+CONTAINER;Heljarchen Hall;HearthFires.esm;016AC7;BYOHHouseNobleChestDrawers02;Wardrobe
+CONTAINER;Heljarchen Hall;HearthFires.esm;016AC8;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016ACA;BYOHHouseUpperChest;Chest
+CONTAINER;Heljarchen Hall;HearthFires.esm;016AD4;BYOHHouseUpperDresser01;Dresser
+CONTAINER;Heljarchen Hall;HearthFires.esm;016AD5;BYOHHouseUpperDresser01;Dresser
+MANNEQUIN;Heljarchen Hall;HearthFires.esm;016AF2;BYOHHouseMannequin;
+MANNEQUIN;Heljarchen Hall;HearthFires.esm;016AF6;BYOHHouseMannequin;
+CONTAINER;Heljarchen Hall;HearthFires.esm;016AF9;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016AFA;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016AFB;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016AFD;BYOHHouseNobleChest01;Chest
+CONTAINER;Heljarchen Hall;HearthFires.esm;016AFF;BYOHHouseUpperEndTable02;End Table
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B00;BYOHHouseUpperEndTable02;End Table
+MANNEQUIN;Heljarchen Hall;HearthFires.esm;016B01;BYOHHouseMannequin;
+MANNEQUIN;Heljarchen Hall;HearthFires.esm;016B03;BYOHHouseMannequin;
+MANNEQUIN;Heljarchen Hall;HearthFires.esm;016B05;BYOHHouseMannequin;
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B09;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B0A;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B0F;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B12;BYOHHouseUpperChest;Chest
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B13;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B15;BYOHHouseUpperEndTable02;End Table
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B18;BYOHHouseUpperChest;Chest
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B1A;BYOHHouseUpperChest;Chest
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B1B;BYOHHouseUpperChest;Chest
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B1C;BYOHHouseUpperChest;Chest
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B1D;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B1F;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B21;BYOHHouseUpperChest;Chest
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B23;BYOHHouseUpperChest;Chest
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B24;BYOHHouseUpperEndTable02;End Table
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B25;BYOHHouseUpperDresser01;Dresser
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B26;BYOHHouseUpperDresser01;Dresser
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B27;BYOHHouseUpperCupboard01;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B28;BYOHHouseUpperCupboard01;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B32;BYOHHouseUpperChest;Chest
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B35;BYOHHouseUpperEndTable02;End Table
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B38;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B39;BYOHHouseUpperChest;Chest
+MANNEQUIN;Heljarchen Hall;HearthFires.esm;016B3F;BYOHHouseMannequin;
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B41;BYOHHouseUpperEndTable02;End Table
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B44;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B45;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B5F;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B60;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B7A;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B7B;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B7C;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016B7D;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016BAF;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016BB0;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016BB1;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016BB2;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016BE9;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016BEA;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016BEB;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016BEC;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016C1F;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016C20;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016C21;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016C22;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016C54;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016C55;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016C6F;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016C70;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016C8A;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016C8B;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016C8C;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016C8D;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016CC1;BYOHHouseUpperChest;Chest
+CONTAINER;Heljarchen Hall;HearthFires.esm;016CE0;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016CE1;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016CE2;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016CE5;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016CE6;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016CE8;BYOHHouseUpperChest;Chest
+CONTAINER;Heljarchen Hall;HearthFires.esm;016CFD;UpperEndTable02;End Table
+CONTAINER;Heljarchen Hall;HearthFires.esm;016CFE;UpperEndTable02;End Table
+CONTAINER;Heljarchen Hall;HearthFires.esm;016D08;BYOHHouseUpperDresser01;Dresser
+CONTAINER;Heljarchen Hall;HearthFires.esm;016D09;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016D0E;BYOHHouseUpperEndTable01;End Table
+CONTAINER;Heljarchen Hall;HearthFires.esm;016D51;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016D52;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016D53;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Heljarchen Hall;HearthFires.esm;016D5D;BYOHHouseUpperChest;Chest
+CONTAINER;Heljarchen Hall;HearthFires.esm;016D5E;BYOHHouseUpperChest;Chest
+CONTAINER;Heljarchen Hall;HearthFires.esm;016D60;BYOHHouseNobleChestDrawers02;Wardrobe
+CONTAINER;Heljarchen Hall;HearthFires.esm;016D67;SafewithLock;Safe
+CONTAINER;Heljarchen Hall;HearthFires.esm;016D69;BYOHHouseUpperChest;Chest
+CONTAINER;Heljarchen Hall;HearthFires.esm;016D6D;BYOHHouseNobleWardrobe01;Wardrobe
+CONTAINER;Heljarchen Hall;HearthFires.esm;016D6E;BYOHHouseNobleChestDrawers01;Wardrobe
+CONTAINER;Heljarchen Hall;HearthFires.esm;016D6F;BYOHHouseNobleChestDrawers02;Wardrobe
+CONTAINER;Heljarchen Hall;HearthFires.esm;016D74;BYOHHouseNobleChest01;Chest
+CONTAINER;Heljarchen Hall;HearthFires.esm;016D87;BYOHHouseNobleChestDrawers02;Wardrobe
+CONTAINER;Heljarchen Hall;HearthFires.esm;016D88;BYOHHouseNobleChestDrawers02;Wardrobe
+CONTAINER;Heljarchen Hall;HearthFires.esm;016D8B;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016D8C;BYOHHouseUpperCupboard01;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016D95;BYOHHouseUpperWardrobe01;Wardrobe
+CONTAINER;Heljarchen Hall;HearthFires.esm;016D97;BYOHHouseNobleChestDrawers02;Wardrobe
+CONTAINER;Heljarchen Hall;HearthFires.esm;016D9A;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;016DA0;BYOHHouseUpperChest;Chest
+CONTAINER;Heljarchen Hall;HearthFires.esm;016DA2;BYOHHouseUpperChest;Chest
+CONTAINER;Heljarchen Hall;HearthFires.esm;016DA4;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Heljarchen Hall;HearthFires.esm;016DB0;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016DB1;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016DB2;BYOHHouseUpperDresser01;Dresser
+CONTAINER;Heljarchen Hall;HearthFires.esm;016DB3;BYOHHouseUpperEndTable02;End Table
+CONTAINER;Heljarchen Hall;HearthFires.esm;016DB4;BYOHHouseNobleChest01;Chest
+CONTAINER;Heljarchen Hall;HearthFires.esm;016DB6;BYOHHouseNobleNightTable01;End Table
+CONTAINER;Heljarchen Hall;HearthFires.esm;016DB7;BYOHHouseNobleWardrobe01;Wardrobe
+CONTAINER;Heljarchen Hall;HearthFires.esm;016DB8;BYOHHouseNobleWardrobe01;Wardrobe
+CONTAINER;Heljarchen Hall;HearthFires.esm;016DB9;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Heljarchen Hall;HearthFires.esm;016E04;PlayerHouseChest;Chest
+CONTAINER;Heljarchen Hall;HearthFires.esm;00081B;BYOHHouseUpperDresser01;Dresser
+MANNEQUIN;Heljarchen Hall;HearthFires.esm;0009B3;BYOHHouseMannequin;
+CONTAINER;Heljarchen Hall;HearthFires.esm;0174F3;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;0174F4;BYOHHouseKnapsack;Knapsack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01752C;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017537;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017542;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017544;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017545;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017561;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Heljarchen Hall;HearthFires.esm;017562;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Heljarchen Hall;HearthFires.esm;017563;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Heljarchen Hall;HearthFires.esm;017564;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Heljarchen Hall;HearthFires.esm;017565;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Heljarchen Hall;HearthFires.esm;017566;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Heljarchen Hall;HearthFires.esm;017567;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Heljarchen Hall;HearthFires.esm;017568;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Heljarchen Hall;HearthFires.esm;017569;BYOHHouseKnapsack;Knapsack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01756A;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;01756B;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;01756C;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;01756D;BYOHHouseKnapsack;Knapsack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017570;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017571;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017572;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017573;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017574;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Heljarchen Hall;HearthFires.esm;017576;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017465;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017469;BYOHHouseUpperEndTable02;End Table
+CONTAINER;Heljarchen Hall;HearthFires.esm;01746A;BYOHHouseUpperEndTable01;End Table
+CONTAINER;Heljarchen Hall;HearthFires.esm;01747F;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017487;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Heljarchen Hall;HearthFires.esm;017488;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Heljarchen Hall;HearthFires.esm;017489;BYOHHouseUpperChest;Chest
+CONTAINER;Heljarchen Hall;HearthFires.esm;01748A;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;01748B;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;01748C;BYOHHouseUpperChest;Chest
+CONTAINER;Heljarchen Hall;HearthFires.esm;01748D;BYOHHouseNobleChest01;Chest
+CONTAINER;Heljarchen Hall;HearthFires.esm;01748E;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;01748F;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017490;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017491;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Heljarchen Hall;HearthFires.esm;017492;BYOHHouseUpperEndTable02;End Table
+MANNEQUIN;Heljarchen Hall;HearthFires.esm;01749A;BYOHHouseMannequin;
+CONTAINER;Lakeview Manor;HearthFires.esm;0050E7;BYOHHouseNobleNightTable01;End Table
+CONTAINER;Lakeview Manor;HearthFires.esm;0050EF;BYOHHouseStrongBox;Strong Box
+CONTAINER;Lakeview Manor;HearthFires.esm;0050F6;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;0050FD;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;0050FE;BYOHHouseStrongBox;Strong Box
+CONTAINER;Lakeview Manor;HearthFires.esm;005101;BYOHHouseKnapsack;Knapsack
+CONTAINER;Lakeview Manor;HearthFires.esm;005104;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;005127;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00512A;BYOHHouseSatchel;Satchel
+CONTAINER;Lakeview Manor;HearthFires.esm;005135;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;005136;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00513E;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;005141;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00514B;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00514C;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00514E;BYOHHouseSatchel;Satchel
+CONTAINER;Lakeview Manor;HearthFires.esm;005158;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;005159;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00515D;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;005178;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00517B;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00517F;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;005181;BYOHHouseSatchel;Satchel
+CONTAINER;Lakeview Manor;HearthFires.esm;005194;BYOHHouseStrongBox;Strong Box
+CONTAINER;Lakeview Manor;HearthFires.esm;00519B;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00519D;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;0051B3;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;0051B6;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;0051B9;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;0051BA;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;0051BB;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;0051BC;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;0051BD;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;0051BE;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;0051C9;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;0051CA;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;0051CD;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;0051CE;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;0051CF;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;0051D0;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;0051D1;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;0051D2;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;0051EE;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;0051FA;BYOHHouseKnapsack;Knapsack
+CONTAINER;Lakeview Manor;HearthFires.esm;005E5C;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;0080EC;BYOHHouseStrongBox;Strong Box
+CONTAINER;Lakeview Manor;HearthFires.esm;0080EE;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;008101;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;008102;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;008106;BYOHHouseKnapsack;Knapsack
+CONTAINER;Lakeview Manor;HearthFires.esm;008117;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;008118;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00812C;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00812D;BYOHHouseSatchel;Satchel
+CONTAINER;Lakeview Manor;HearthFires.esm;008141;BYOHHouseSatchel;Satchel
+CONTAINER;Lakeview Manor;HearthFires.esm;008157;BYOHHouseSatchel;Satchel
+CONTAINER;Lakeview Manor;HearthFires.esm;0087D7;BYOHHouseKnapsack;Knapsack
+CONTAINER;Lakeview Manor;HearthFires.esm;0093A7;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;0093A9;BYOHHouseSatchel;Satchel
+CONTAINER;Lakeview Manor;HearthFires.esm;0093AB;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;0093AC;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;0093E9;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;0093EA;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;0093EB;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;0093EC;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;0095CD;BYOHHouseStrongBox;Strong Box
+CONTAINER;Lakeview Manor;HearthFires.esm;009894;BYOHHouseStrongBox;Strong Box
+CONTAINER;Lakeview Manor;HearthFires.esm;009895;BYOHHouseStrongBox;Strong Box
+CONTAINER;Lakeview Manor;HearthFires.esm;00989B;BYOHHouseStrongBox;Strong Box
+CONTAINER;Lakeview Manor;HearthFires.esm;00989E;BYOHHouseStrongBox;Strong Box
+CONTAINER;Lakeview Manor;HearthFires.esm;009BAF;BYOHHouseSatchel;Satchel
+CONTAINER;Lakeview Manor;HearthFires.esm;009BB3;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;009BB4;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;009BB6;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;009BB7;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;009BC9;BYOHHouseKnapsack;Knapsack
+CONTAINER;Lakeview Manor;HearthFires.esm;00AAD1;BYOHHouseSatchel;Satchel
+CONTAINER;Lakeview Manor;HearthFires.esm;00AEBA;BYOHHouseStrongBox;Strong Box
+CONTAINER;Lakeview Manor;HearthFires.esm;00AEBB;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00AEBF;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00B581;BYOHHouseStrongBox;Strong Box
+CONTAINER;Lakeview Manor;HearthFires.esm;00B582;BYOHHouseStrongBox;Strong Box
+CONTAINER;Lakeview Manor;HearthFires.esm;00B583;BYOHHouseStrongBox;Strong Box
+CONTAINER;Lakeview Manor;HearthFires.esm;00B584;BYOHHouseStrongBox;Strong Box
+CONTAINER;Lakeview Manor;HearthFires.esm;00B58D;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00B59E;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00B59F;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00B5BE;BYOHHouseSatchel;Satchel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C042;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C043;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C046;BYOHHouseKnapsack;Knapsack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C04E;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C051;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C055;BYOHHouseNobleChest01;Chest
+CONTAINER;Lakeview Manor;HearthFires.esm;00C058;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C059;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C05B;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C05C;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C05D;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C05E;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C05F;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C062;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C064;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C065;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C066;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C068;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C06C;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C06D;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C06E;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C06F;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C075;BYOHHouseSatchel;Satchel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C076;BYOHHouseSatchel;Satchel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C077;BYOHHouseSatchel;Satchel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C078;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C079;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C07E;BYOHHouseStrongBox;Strong Box
+CONTAINER;Lakeview Manor;HearthFires.esm;00C082;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C085;BYOHHouseStrongBox;Strong Box
+CONTAINER;Lakeview Manor;HearthFires.esm;00C093;BYOHHouseStrongBox;Strong Box
+CONTAINER;Lakeview Manor;HearthFires.esm;00C098;BYOHHouseStrongBox;Strong Box
+CONTAINER;Lakeview Manor;HearthFires.esm;00C099;BYOHHouseStrongBox;Strong Box
+CONTAINER;Lakeview Manor;HearthFires.esm;00C09C;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C0A4;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C0A5;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C0A6;BYOHHouseKnapsack;Knapsack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C0BA;BYOHHouseStrongBox;Strong Box
+CONTAINER;Lakeview Manor;HearthFires.esm;00C572;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;00C579;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;00C57D;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;00C584;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;00C58A;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C58B;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C58C;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C58D;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;00C596;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;00C5E6;BYOHHouseStrongBox;Strong Box
+CONTAINER;Lakeview Manor;HearthFires.esm;00C651;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C656;BYOHHouseKnapsack;Knapsack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C657;BYOHHouseStrongBox;Strong Box
+CONTAINER;Lakeview Manor;HearthFires.esm;00C658;BYOHHouseSatchel;Satchel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C659;BYOHHouseSatchel;Satchel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C65A;BYOHHouseSatchel;Satchel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C65B;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C661;BYOHHouseNobleNightTable01;End Table
+CONTAINER;Lakeview Manor;HearthFires.esm;00C662;BYOHHouseStrongBox;Strong Box
+CONTAINER;Lakeview Manor;HearthFires.esm;00C663;BYOHHouseSatchel;Satchel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C670;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C671;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C672;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C673;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C675;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C677;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C680;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C69B;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C69C;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C69D;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C69E;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C69F;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C6A1;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C6A2;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C6A3;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C6A4;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C6A5;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C6A8;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C6AB;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00C6AC;BYOHHouseSatchel;Satchel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C6AE;BYOHHouseSatchel;Satchel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C6AF;BYOHHouseSatchel;Satchel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C6B0;BYOHHouseKnapsack;Knapsack
+CONTAINER;Lakeview Manor;HearthFires.esm;00CCF6;BYOHHouseStrongBox;Strong Box
+CONTAINER;Lakeview Manor;HearthFires.esm;00CCF7;BYOHHouseSatchel;Satchel
+CONTAINER;Lakeview Manor;HearthFires.esm;00CCF8;BYOHHouseSatchel;Satchel
+CONTAINER;Lakeview Manor;HearthFires.esm;00CCF9;BYOHHouseSatchel;Satchel
+CONTAINER;Lakeview Manor;HearthFires.esm;00CCFA;BYOHHouseSatchel;Satchel
+CONTAINER;Lakeview Manor;HearthFires.esm;00CD0C;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;00CD13;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00CD14;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00CD19;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00CD1A;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00CD1D;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00CD1E;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00CD22;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00CD23;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00D25E;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;00D2A8;BeeHive;Beehive
+CONTAINER;Lakeview Manor;HearthFires.esm;00D8A9;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00D8AE;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00D8AF;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00D8BC;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00D90A;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00D90C;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00D915;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00D91C;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00D91D;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00D91E;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00D954;BYOHHouseStrongBox;Strong Box
+CONTAINER;Lakeview Manor;HearthFires.esm;00309E;PlayerHouseChest;Chest
+CONTAINER;Lakeview Manor;HearthFires.esm;0050E5;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;0050E6;BYOHHouseNobleWardrobe01;Wardrobe
+CONTAINER;Lakeview Manor;HearthFires.esm;0050E8;BYOHHouseNobleWardrobe01;Wardrobe
+CONTAINER;Lakeview Manor;HearthFires.esm;0050E9;BYOHHouseNobleNightTable01;End Table
+CONTAINER;Lakeview Manor;HearthFires.esm;0050FA;BYOHHouseNobleChest01;Chest
+CONTAINER;Lakeview Manor;HearthFires.esm;0050FB;BYOHHouseUpperEndTable02;End Table
+CONTAINER;Lakeview Manor;HearthFires.esm;005105;BYOHHouseUpperDresser01;Dresser
+CONTAINER;Lakeview Manor;HearthFires.esm;005108;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;005109;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;005129;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Lakeview Manor;HearthFires.esm;005134;BYOHHouseUpperChest;Chest
+CONTAINER;Lakeview Manor;HearthFires.esm;005140;BYOHHouseUpperChest;Chest
+CONTAINER;Lakeview Manor;HearthFires.esm;005168;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;005173;BYOHHouseNobleChestDrawers02;Wardrobe
+CONTAINER;Lakeview Manor;HearthFires.esm;005177;BYOHHouseUpperWardrobe01;Wardrobe
+CONTAINER;Lakeview Manor;HearthFires.esm;0051B4;BYOHHouseUpperCupboard01;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;0051B5;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;0051D4;BYOHHouseNobleChestDrawers02;Wardrobe
+CONTAINER;Lakeview Manor;HearthFires.esm;0051D5;BYOHHouseNobleChestDrawers02;Wardrobe
+CONTAINER;Lakeview Manor;HearthFires.esm;0080DB;BYOHHouseNobleChest01;Chest
+CONTAINER;Lakeview Manor;HearthFires.esm;0080E3;BYOHHouseNobleChestDrawers02;Wardrobe
+CONTAINER;Lakeview Manor;HearthFires.esm;0080E4;BYOHHouseNobleChestDrawers01;Wardrobe
+CONTAINER;Lakeview Manor;HearthFires.esm;0080E6;BYOHHouseNobleWardrobe01;Wardrobe
+CONTAINER;Lakeview Manor;HearthFires.esm;0080ED;BYOHHouseUpperChest;Chest
+CONTAINER;Lakeview Manor;HearthFires.esm;0080F0;SafewithLock;Safe
+CONTAINER;Lakeview Manor;HearthFires.esm;008148;BYOHHouseNobleChestDrawers02;Wardrobe
+CONTAINER;Lakeview Manor;HearthFires.esm;00815D;BYOHHouseUpperChest;Chest
+CONTAINER;Lakeview Manor;HearthFires.esm;00815E;BYOHHouseUpperChest;Chest
+CONTAINER;Lakeview Manor;HearthFires.esm;0087F2;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;0087F4;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;0087F5;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;009145;BYOHHouseUpperEndTable01;End Table
+CONTAINER;Lakeview Manor;HearthFires.esm;0093A6;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;0093AA;BYOHHouseUpperDresser01;Dresser
+CONTAINER;Lakeview Manor;HearthFires.esm;0095C6;UpperEndTable02;End Table
+CONTAINER;Lakeview Manor;HearthFires.esm;0095C8;UpperEndTable02;End Table
+CONTAINER;Lakeview Manor;HearthFires.esm;009889;BYOHHouseUpperChest;Chest
+CONTAINER;Lakeview Manor;HearthFires.esm;009891;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;009892;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;009899;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;00989C;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;009BA6;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00AEBE;BYOHHouseUpperChest;Chest
+CONTAINER;Lakeview Manor;HearthFires.esm;00AEF0;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00AEF1;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00AEF2;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00AEF3;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00AF19;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00AF1A;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00AF3C;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00AF3D;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00AF77;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00AF78;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00AF79;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00AF7A;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00AFB8;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00AFB9;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00AFBA;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00AFBB;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00AFF9;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00AFFA;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00AFFB;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00AFFC;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00B03A;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00B03B;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00B03C;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00B03D;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00B063;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00B064;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00B086;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00B087;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Lakeview Manor;HearthFires.esm;00B56A;BYOHHouseUpperEndTable02;End Table
+MANNEQUIN;Lakeview Manor;HearthFires.esm;00B570;BYOHHouseMannequin;
+CONTAINER;Lakeview Manor;HearthFires.esm;00B585;BYOHHouseUpperChest;Chest
+CONTAINER;Lakeview Manor;HearthFires.esm;00B587;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;00B594;BYOHHouseUpperEndTable02;End Table
+CONTAINER;Lakeview Manor;HearthFires.esm;00B598;BYOHHouseUpperChest;Chest
+CONTAINER;Lakeview Manor;HearthFires.esm;00C03C;BYOHHouseUpperCupboard01;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;00C03D;BYOHHouseUpperCupboard01;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;00C03E;BYOHHouseUpperDresser01;Dresser
+CONTAINER;Lakeview Manor;HearthFires.esm;00C03F;BYOHHouseUpperDresser01;Dresser
+CONTAINER;Lakeview Manor;HearthFires.esm;00C040;BYOHHouseUpperEndTable02;End Table
+CONTAINER;Lakeview Manor;HearthFires.esm;00C041;BYOHHouseUpperChest;Chest
+CONTAINER;Lakeview Manor;HearthFires.esm;00C049;BYOHHouseUpperChest;Chest
+CONTAINER;Lakeview Manor;HearthFires.esm;00C057;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C063;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C06B;BYOHHouseUpperChest;Chest
+CONTAINER;Lakeview Manor;HearthFires.esm;00C07C;BYOHHouseUpperChest;Chest
+CONTAINER;Lakeview Manor;HearthFires.esm;00C07D;BYOHHouseUpperChest;Chest
+CONTAINER;Lakeview Manor;HearthFires.esm;00C087;BYOHHouseUpperChest;Chest
+CONTAINER;Lakeview Manor;HearthFires.esm;00C095;BYOHHouseUpperEndTable02;End Table
+CONTAINER;Lakeview Manor;HearthFires.esm;00C09B;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C09E;BYOHHouseUpperChest;Chest
+CONTAINER;Lakeview Manor;HearthFires.esm;00C0A8;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Lakeview Manor;HearthFires.esm;00913E;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;0093E8;BarrelIngredientUncommon01_NoRespawn;Barrel
+MANNEQUIN;Lakeview Manor;HearthFires.esm;00C575;BYOHHouseMannequin;
+MANNEQUIN;Lakeview Manor;HearthFires.esm;00C578;BYOHHouseMannequin;
+MANNEQUIN;Lakeview Manor;HearthFires.esm;00C57C;BYOHHouseMannequin;
+CONTAINER;Lakeview Manor;HearthFires.esm;00C57E;BYOHHouseUpperEndTable02;End Table
+CONTAINER;Lakeview Manor;HearthFires.esm;00C57F;BYOHHouseUpperEndTable02;End Table
+CONTAINER;Lakeview Manor;HearthFires.esm;00C583;BYOHHouseNobleChest01;Chest
+CONTAINER;Lakeview Manor;HearthFires.esm;00C586;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;00C587;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;00C588;BYOHHouseNobleCupboard02;Cupboard
+MANNEQUIN;Lakeview Manor;HearthFires.esm;00C590;BYOHHouseMannequin;
+MANNEQUIN;Lakeview Manor;HearthFires.esm;00C595;BYOHHouseMannequin;
+CONTAINER;Lakeview Manor;HearthFires.esm;00C5BE;BYOHHouseUpperDresser01;Dresser
+CONTAINER;Lakeview Manor;HearthFires.esm;00C5BF;BYOHHouseUpperDresser01;Dresser
+CONTAINER;Lakeview Manor;HearthFires.esm;00C5EC;BYOHHouseUpperChest;Chest
+CONTAINER;Lakeview Manor;HearthFires.esm;00C650;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C653;BYOHHouseNobleChestDrawers02;Wardrobe
+CONTAINER;Lakeview Manor;HearthFires.esm;00C65E;BYOHHouseUpperChest;Chest
+CONTAINER;Lakeview Manor;HearthFires.esm;00C660;BYOHHouseNobleNightTable01;End Table
+CONTAINER;Lakeview Manor;HearthFires.esm;00C666;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Lakeview Manor;HearthFires.esm;00C667;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Lakeview Manor;HearthFires.esm;00C69A;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00C6A6;BYOHHouseUpperCupboard01;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;00C6A9;BYOHHouseUpperEndTable01;End Table
+CONTAINER;Lakeview Manor;HearthFires.esm;00C6AA;BYOHHouseUpperDresser01;Dresser
+CONTAINER;Lakeview Manor;HearthFires.esm;00C968;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;00C96E;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;00C974;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;00C977;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;00CCF4;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;00CCF5;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;00CD06;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;00CD0A;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;00CD18;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00CD21;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00D2A9;BeeHive;Beehive
+CONTAINER;Lakeview Manor;HearthFires.esm;00D8A2;BYOHHouseUpperCupboard01;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;00D8A8;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00D8AD;BYOHHouseUpperCupboard01;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;00D8D3;BYOHHouseUpperEndTable02;End Table
+CONTAINER;Lakeview Manor;HearthFires.esm;00D909;BYOHHouseUpperCupboard01;Cupboard
+CONTAINER;Lakeview Manor;HearthFires.esm;00D90E;BYOHHouseBarrelFish01_NoRespawn;Fish Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;000819;BYOHHouseUpperDresser01;Dresser
+MANNEQUIN;Lakeview Manor;HearthFires.esm;0009AC;BYOHHouseMannequin;
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE77;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE80;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE81;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE82;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE83;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE84;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE88;BYOHHouseKnapsack;Knapsack
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE8B;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE8C;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE8E;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE90;BYOHHouseKnapsack;Knapsack
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE91;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE92;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE93;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE94;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE96;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE97;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE98;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE99;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Lakeview Manor;HearthFires.esm;00BEFD;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00BEFF;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00BF03;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00BF18;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00BF2C;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Lakeview Manor;HearthFires.esm;00E26E;BYOHHouseKnapsack;Knapsack
+CONTAINER;Lakeview Manor;HearthFires.esm;00E26F;MiscSackLargeFlat01_NoRespawn;Large Sack
+MANNEQUIN;Lakeview Manor;HearthFires.esm;00E291;BYOHHouseMannequin;
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE66;BYOHHouseUpperEndTable02;End Table
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE68;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE74;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE75;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE76;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE85;BYOHHouseNobleChest01;Chest
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE89;BYOHHouseUpperChest;Chest
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE8A;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE8D;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE8F;BYOHHouseUpperChest;Chest
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE95;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Lakeview Manor;HearthFires.esm;00BE9A;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Lakeview Manor;HearthFires.esm;00BF02;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Lakeview Manor;HearthFires.esm;00E264;BYOHHouseUpperEndTable01;End Table
+CONTAINER;Lakeview Manor;HearthFires.esm;00E265;BYOHHouseUpperEndTable02;End Table
+CONTAINER;Lakeview Manor;HearthFires.esm;00E277;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;0151F3;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0151F4;BYOHHouseKnapsack;Knapsack
+CONTAINER;Windstad Manor;HearthFires.esm;01522D;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;015238;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;015243;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;015245;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;015246;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;015265;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Windstad Manor;HearthFires.esm;015266;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Windstad Manor;HearthFires.esm;015267;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Windstad Manor;HearthFires.esm;015268;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Windstad Manor;HearthFires.esm;015269;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Windstad Manor;HearthFires.esm;01526A;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Windstad Manor;HearthFires.esm;01526B;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Windstad Manor;HearthFires.esm;01526C;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Windstad Manor;HearthFires.esm;01526D;BYOHHouseKnapsack;Knapsack
+CONTAINER;Windstad Manor;HearthFires.esm;01526E;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01526F;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;015270;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;015271;BYOHHouseKnapsack;Knapsack
+CONTAINER;Windstad Manor;HearthFires.esm;015274;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;015275;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;015278;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;015279;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01527A;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01527C;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;015165;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;015169;BYOHHouseUpperEndTable02;End Table
+CONTAINER;Windstad Manor;HearthFires.esm;01516A;BYOHHouseUpperEndTable01;End Table
+CONTAINER;Windstad Manor;HearthFires.esm;01517F;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;015187;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Windstad Manor;HearthFires.esm;015188;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Windstad Manor;HearthFires.esm;015189;BYOHHouseUpperChest;Chest
+CONTAINER;Windstad Manor;HearthFires.esm;01518A;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;01518B;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;01518C;BYOHHouseUpperChest;Chest
+CONTAINER;Windstad Manor;HearthFires.esm;01518D;BYOHHouseNobleChest01;Chest
+CONTAINER;Windstad Manor;HearthFires.esm;01518E;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;01518F;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;015190;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;015191;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;015192;BYOHHouseUpperEndTable02;End Table
+MANNEQUIN;Windstad Manor;HearthFires.esm;01519A;BYOHHouseMannequin;
+CONTAINER;Windstad Manor;HearthFires.esm;0120B0;BYOHHouseStrongBox;Strong Box
+CONTAINER;Windstad Manor;HearthFires.esm;0120E1;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;0120E2;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0120E3;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0120E8;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0120EF;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;0120F1;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;012139;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;012146;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;012147;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;01214A;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;012181;BeeHive;Beehive
+CONTAINER;Windstad Manor;HearthFires.esm;0121C2;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;0121CB;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0121CC;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0121CE;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;0121CF;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;0121D2;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0121D3;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;0121D5;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0121D6;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;0121DA;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;0121E2;BYOHHouseSatchel;Satchel
+CONTAINER;Windstad Manor;HearthFires.esm;0121E3;BYOHHouseSatchel;Satchel
+CONTAINER;Windstad Manor;HearthFires.esm;0121E4;BYOHHouseSatchel;Satchel
+CONTAINER;Windstad Manor;HearthFires.esm;0121E5;BYOHHouseSatchel;Satchel
+CONTAINER;Windstad Manor;HearthFires.esm;0121E6;BYOHHouseStrongBox;Strong Box
+CONTAINER;Windstad Manor;HearthFires.esm;01228B;BYOHHouseKnapsack;Knapsack
+CONTAINER;Windstad Manor;HearthFires.esm;01228C;BYOHHouseSatchel;Satchel
+CONTAINER;Windstad Manor;HearthFires.esm;01228D;BYOHHouseSatchel;Satchel
+CONTAINER;Windstad Manor;HearthFires.esm;01228F;BYOHHouseSatchel;Satchel
+CONTAINER;Windstad Manor;HearthFires.esm;012290;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;012291;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;012293;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;012294;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;012295;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;012296;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;012297;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;012299;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01229A;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01229B;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01229C;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01229D;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;0122B3;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0122BC;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;0122BD;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0122BF;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0122C0;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0122C1;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0122C2;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0122CC;BYOHHouseSatchel;Satchel
+CONTAINER;Windstad Manor;HearthFires.esm;0122CD;BYOHHouseStrongBox;Strong Box
+CONTAINER;Windstad Manor;HearthFires.esm;0122CE;BYOHHouseNobleNightTable01;End Table
+CONTAINER;Windstad Manor;HearthFires.esm;0122D0;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0122D1;BYOHHouseSatchel;Satchel
+CONTAINER;Windstad Manor;HearthFires.esm;0122D2;BYOHHouseSatchel;Satchel
+CONTAINER;Windstad Manor;HearthFires.esm;0122D3;BYOHHouseSatchel;Satchel
+CONTAINER;Windstad Manor;HearthFires.esm;0122D4;BYOHHouseStrongBox;Strong Box
+CONTAINER;Windstad Manor;HearthFires.esm;0122D5;BYOHHouseKnapsack;Knapsack
+CONTAINER;Windstad Manor;HearthFires.esm;0122D7;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;0122E0;BYOHHouseStrongBox;Strong Box
+CONTAINER;Windstad Manor;HearthFires.esm;012309;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;01230C;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;01230D;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01230E;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01230F;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;012310;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;012313;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;012315;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;012318;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;012342;BYOHHouseStrongBox;Strong Box
+CONTAINER;Windstad Manor;HearthFires.esm;012350;BYOHHouseKnapsack;Knapsack
+CONTAINER;Windstad Manor;HearthFires.esm;012351;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;012352;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;012358;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01235A;BYOHHouseStrongBox;Strong Box
+CONTAINER;Windstad Manor;HearthFires.esm;01235B;BYOHHouseStrongBox;Strong Box
+CONTAINER;Windstad Manor;HearthFires.esm;01235E;BYOHHouseStrongBox;Strong Box
+CONTAINER;Windstad Manor;HearthFires.esm;012369;BYOHHouseStrongBox;Strong Box
+CONTAINER;Windstad Manor;HearthFires.esm;01236B;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01236F;BYOHHouseStrongBox;Strong Box
+CONTAINER;Windstad Manor;HearthFires.esm;012372;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;012373;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;012374;BYOHHouseSatchel;Satchel
+CONTAINER;Windstad Manor;HearthFires.esm;012375;BYOHHouseSatchel;Satchel
+CONTAINER;Windstad Manor;HearthFires.esm;012376;BYOHHouseSatchel;Satchel
+CONTAINER;Windstad Manor;HearthFires.esm;01237C;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01237D;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01237E;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;01237F;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;012382;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;012384;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;012385;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;012386;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;012387;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;012389;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01238A;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01238B;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01238C;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01238D;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;01238F;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;012390;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;012392;BYOHHouseNobleChest01;Chest
+CONTAINER;Windstad Manor;HearthFires.esm;012396;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;012398;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01239E;BYOHHouseKnapsack;Knapsack
+CONTAINER;Windstad Manor;HearthFires.esm;0123A1;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0123A2;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;0123A5;BYOHHouseSatchel;Satchel
+CONTAINER;Windstad Manor;HearthFires.esm;0123BB;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0123BC;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0123C8;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0123CE;BYOHHouseStrongBox;Strong Box
+CONTAINER;Windstad Manor;HearthFires.esm;0123CF;BYOHHouseStrongBox;Strong Box
+CONTAINER;Windstad Manor;HearthFires.esm;0123D0;BYOHHouseStrongBox;Strong Box
+CONTAINER;Windstad Manor;HearthFires.esm;0123D1;BYOHHouseStrongBox;Strong Box
+CONTAINER;Windstad Manor;HearthFires.esm;012440;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;012442;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;012443;BYOHHouseStrongBox;Strong Box
+CONTAINER;Windstad Manor;HearthFires.esm;01244C;BYOHHouseSatchel;Satchel
+CONTAINER;Windstad Manor;HearthFires.esm;01246A;BYOHHouseKnapsack;Knapsack
+CONTAINER;Windstad Manor;HearthFires.esm;01247C;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01247D;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01247E;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01247F;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;012482;BYOHHouseSatchel;Satchel
+CONTAINER;Windstad Manor;HearthFires.esm;012486;BYOHHouseStrongBox;Strong Box
+CONTAINER;Windstad Manor;HearthFires.esm;012488;BYOHHouseStrongBox;Strong Box
+CONTAINER;Windstad Manor;HearthFires.esm;01248A;BYOHHouseStrongBox;Strong Box
+CONTAINER;Windstad Manor;HearthFires.esm;01248B;BYOHHouseStrongBox;Strong Box
+CONTAINER;Windstad Manor;HearthFires.esm;0124B7;BYOHHouseStrongBox;Strong Box
+CONTAINER;Windstad Manor;HearthFires.esm;0124BF;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0124C0;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0124C1;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0124ED;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0124EE;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0124EF;BYOHHouseSatchel;Satchel
+CONTAINER;Windstad Manor;HearthFires.esm;0124F0;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;012548;BYOHHouseUpperChest;Chest
+CONTAINER;Windstad Manor;HearthFires.esm;012555;BYOHHouseKnapsack;Knapsack
+CONTAINER;Windstad Manor;HearthFires.esm;012564;BYOHHouseSatchel;Satchel
+CONTAINER;Windstad Manor;HearthFires.esm;012578;BYOHHouseSatchel;Satchel
+CONTAINER;Windstad Manor;HearthFires.esm;01258A;BYOHHouseSatchel;Satchel
+CONTAINER;Windstad Manor;HearthFires.esm;01258B;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01259E;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01259F;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0125AA;BYOHHouseKnapsack;Knapsack
+CONTAINER;Windstad Manor;HearthFires.esm;0125AD;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0125AE;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0125BC;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0125BD;BYOHHouseStrongBox;Strong Box
+CONTAINER;Windstad Manor;HearthFires.esm;0125C4;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;0125CB;BYOHHouseKnapsack;Knapsack
+CONTAINER;Windstad Manor;HearthFires.esm;0125D1;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0125D9;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;0125DA;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0125DB;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0125DC;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;0125DD;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0125DE;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0125E0;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0125E1;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0125E7;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0125E8;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0125E9;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0125EA;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0125EB;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0125EC;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;0125EF;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;0125F0;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;012602;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;012603;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;012605;BYOHHouseStrongBox;Strong Box
+CONTAINER;Windstad Manor;HearthFires.esm;01260F;BYOHHouseSatchel;Satchel
+CONTAINER;Windstad Manor;HearthFires.esm;012611;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;012615;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;012617;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;012628;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01262B;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01262C;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;012633;BYOHHouseSatchel;Satchel
+CONTAINER;Windstad Manor;HearthFires.esm;012635;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;012636;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01263E;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;01263F;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;012647;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Windstad Manor;HearthFires.esm;012648;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01264F;BYOHHouseSatchel;Satchel
+CONTAINER;Windstad Manor;HearthFires.esm;012651;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;01265D;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;01265F;BYOHHouseKnapsack;Knapsack
+CONTAINER;Windstad Manor;HearthFires.esm;012661;BYOHHouseStrongBox;Strong Box
+CONTAINER;Windstad Manor;HearthFires.esm;012662;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;012666;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Windstad Manor;HearthFires.esm;01266D;BYOHHouseStrongBox;Strong Box
+CONTAINER;Windstad Manor;HearthFires.esm;012670;BYOHHouseNobleNightTable01;End Table
+CONTAINER;Windstad Manor;HearthFires.esm;011CD3;BYOHHouseBarrelFish01_NoRespawn;Fish Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;011CD4;BYOHHouseUpperCupboard01;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;011CD7;BYOHHouseUpperEndTable02;End Table
+CONTAINER;Windstad Manor;HearthFires.esm;011CDA;BYOHHouseUpperCupboard01;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;011CDC;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;011CE1;BYOHHouseUpperCupboard01;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;011CE5;BeeHive;Beehive
+CONTAINER;Windstad Manor;HearthFires.esm;011CEC;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;011CEE;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;011CF4;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;011CF7;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;011CFA;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;011CFB;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;011D00;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;011D01;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;011D02;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;011D07;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;011D1C;BYOHHouseUpperDresser01;Dresser
+CONTAINER;Windstad Manor;HearthFires.esm;011D1D;BYOHHouseUpperEndTable01;End Table
+CONTAINER;Windstad Manor;HearthFires.esm;011D1E;BYOHHouseUpperCupboard01;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;011D1F;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;011D25;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Windstad Manor;HearthFires.esm;011D26;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Windstad Manor;HearthFires.esm;011D27;BYOHHouseNobleNightTable01;End Table
+CONTAINER;Windstad Manor;HearthFires.esm;011D29;BYOHHouseUpperChest;Chest
+CONTAINER;Windstad Manor;HearthFires.esm;011D2C;BYOHHouseNobleChestDrawers02;Wardrobe
+CONTAINER;Windstad Manor;HearthFires.esm;011D2D;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;011D2F;BYOHHouseUpperChest;Chest
+CONTAINER;Windstad Manor;HearthFires.esm;011D39;BYOHHouseUpperDresser01;Dresser
+CONTAINER;Windstad Manor;HearthFires.esm;011D3A;BYOHHouseUpperDresser01;Dresser
+MANNEQUIN;Windstad Manor;HearthFires.esm;011D57;BYOHHouseMannequin;
+MANNEQUIN;Windstad Manor;HearthFires.esm;011D5B;BYOHHouseMannequin;
+CONTAINER;Windstad Manor;HearthFires.esm;011D5E;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;011D5F;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;011D60;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;011D62;BYOHHouseNobleChest01;Chest
+CONTAINER;Windstad Manor;HearthFires.esm;011D64;BYOHHouseUpperEndTable02;End Table
+CONTAINER;Windstad Manor;HearthFires.esm;011D65;BYOHHouseUpperEndTable02;End Table
+MANNEQUIN;Windstad Manor;HearthFires.esm;011D66;BYOHHouseMannequin;
+MANNEQUIN;Windstad Manor;HearthFires.esm;011D68;BYOHHouseMannequin;
+MANNEQUIN;Windstad Manor;HearthFires.esm;011D6A;BYOHHouseMannequin;
+CONTAINER;Windstad Manor;HearthFires.esm;011D6F;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;011D74;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Windstad Manor;HearthFires.esm;011D77;BYOHHouseUpperChest;Chest
+CONTAINER;Windstad Manor;HearthFires.esm;011D78;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;011D7A;BYOHHouseUpperEndTable02;End Table
+CONTAINER;Windstad Manor;HearthFires.esm;011D7D;BYOHHouseUpperChest;Chest
+CONTAINER;Windstad Manor;HearthFires.esm;011D7F;BYOHHouseUpperChest;Chest
+CONTAINER;Windstad Manor;HearthFires.esm;011D80;BYOHHouseUpperChest;Chest
+CONTAINER;Windstad Manor;HearthFires.esm;011D81;BYOHHouseUpperChest;Chest
+CONTAINER;Windstad Manor;HearthFires.esm;011D82;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;011D84;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;011D86;BYOHHouseUpperChest;Chest
+CONTAINER;Windstad Manor;HearthFires.esm;011D88;BYOHHouseUpperChest;Chest
+CONTAINER;Windstad Manor;HearthFires.esm;011D89;BYOHHouseUpperEndTable02;End Table
+CONTAINER;Windstad Manor;HearthFires.esm;011D8A;BYOHHouseUpperDresser01;Dresser
+CONTAINER;Windstad Manor;HearthFires.esm;011D8B;BYOHHouseUpperDresser01;Dresser
+CONTAINER;Windstad Manor;HearthFires.esm;011D8C;BYOHHouseUpperCupboard01;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;011D8D;BYOHHouseUpperCupboard01;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;011D96;BYOHHouseUpperChest;Chest
+CONTAINER;Windstad Manor;HearthFires.esm;011D99;BYOHHouseUpperEndTable02;End Table
+CONTAINER;Windstad Manor;HearthFires.esm;011D9C;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;011D9D;BYOHHouseUpperChest;Chest
+MANNEQUIN;Windstad Manor;HearthFires.esm;011DA3;BYOHHouseMannequin;
+CONTAINER;Windstad Manor;HearthFires.esm;011DA5;BYOHHouseUpperEndTable02;End Table
+CONTAINER;Windstad Manor;HearthFires.esm;011DA8;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011DA9;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011DC3;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011DC4;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011DDE;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011DDF;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011DE0;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011DE1;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011E13;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011E14;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011E15;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011E16;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011E48;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011E49;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011E4A;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011E4B;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011E7D;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011E7E;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011E7F;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011E80;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011EB2;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011EB3;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011ECD;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011ECE;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011EE8;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011EE9;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011EEA;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011EEB;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011F1C;BYOHHouseUpperChest;Chest
+CONTAINER;Windstad Manor;HearthFires.esm;011F3B;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;011F3C;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;011F3D;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;011F40;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;011F41;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;011F43;BYOHHouseUpperChest;Chest
+CONTAINER;Windstad Manor;HearthFires.esm;011F58;UpperEndTable02;End Table
+CONTAINER;Windstad Manor;HearthFires.esm;011F59;UpperEndTable02;End Table
+CONTAINER;Windstad Manor;HearthFires.esm;011F63;BYOHHouseUpperDresser01;Dresser
+CONTAINER;Windstad Manor;HearthFires.esm;011F64;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;011F69;BYOHHouseUpperEndTable01;End Table
+CONTAINER;Windstad Manor;HearthFires.esm;011FAC;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011FAD;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011FAE;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Windstad Manor;HearthFires.esm;011FB8;BYOHHouseUpperChest;Chest
+CONTAINER;Windstad Manor;HearthFires.esm;011FB9;BYOHHouseUpperChest;Chest
+CONTAINER;Windstad Manor;HearthFires.esm;011FBB;BYOHHouseNobleChestDrawers02;Wardrobe
+CONTAINER;Windstad Manor;HearthFires.esm;011FC2;SafewithLock;Safe
+CONTAINER;Windstad Manor;HearthFires.esm;011FC4;BYOHHouseUpperChest;Chest
+CONTAINER;Windstad Manor;HearthFires.esm;011FC8;BYOHHouseNobleWardrobe01;Wardrobe
+CONTAINER;Windstad Manor;HearthFires.esm;011FC9;BYOHHouseNobleChestDrawers01;Wardrobe
+CONTAINER;Windstad Manor;HearthFires.esm;011FCA;BYOHHouseNobleChestDrawers02;Wardrobe
+CONTAINER;Windstad Manor;HearthFires.esm;011FCD;BYOHHouseNobleChest01;Chest
+CONTAINER;Windstad Manor;HearthFires.esm;011FE0;BYOHHouseNobleChestDrawers02;Wardrobe
+CONTAINER;Windstad Manor;HearthFires.esm;011FE1;BYOHHouseNobleChestDrawers02;Wardrobe
+CONTAINER;Windstad Manor;HearthFires.esm;011FE4;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;011FE5;BYOHHouseUpperCupboard01;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;011FEE;BYOHHouseUpperWardrobe01;Wardrobe
+CONTAINER;Windstad Manor;HearthFires.esm;011FF0;BYOHHouseNobleChestDrawers02;Wardrobe
+CONTAINER;Windstad Manor;HearthFires.esm;011FF3;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Windstad Manor;HearthFires.esm;011FF9;BYOHHouseUpperChest;Chest
+CONTAINER;Windstad Manor;HearthFires.esm;011FFB;BYOHHouseUpperChest;Chest
+CONTAINER;Windstad Manor;HearthFires.esm;011FFD;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Windstad Manor;HearthFires.esm;012009;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;01200A;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;01200B;BYOHHouseUpperDresser01;Dresser
+CONTAINER;Windstad Manor;HearthFires.esm;01200C;BYOHHouseUpperEndTable02;End Table
+CONTAINER;Windstad Manor;HearthFires.esm;01200D;BYOHHouseNobleChest01;Chest
+CONTAINER;Windstad Manor;HearthFires.esm;01200F;BYOHHouseNobleNightTable01;End Table
+CONTAINER;Windstad Manor;HearthFires.esm;012010;BYOHHouseNobleWardrobe01;Wardrobe
+CONTAINER;Windstad Manor;HearthFires.esm;012011;BYOHHouseNobleWardrobe01;Wardrobe
+CONTAINER;Windstad Manor;HearthFires.esm;012012;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Windstad Manor;HearthFires.esm;01205B;PlayerHouseChest;Chest
+CONTAINER;Windstad Manor;HearthFires.esm;00081A;BYOHHouseUpperDresser01;Dresser
+MANNEQUIN;Windstad Manor;HearthFires.esm;0009AF;BYOHHouseMannequin;
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001162;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001223;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;00115F;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001579;UpperEndTable01;End Table
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000ECD;ccBGSSSE031_MiscSackSmallNRS;Small Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000BE4;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0013C1;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001508;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000E1B;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;00159A;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000A08;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000C25;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0014AC;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0014AD;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0014B6;BYOHHouseKnapsack;Knapsack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;00159B;ccBGSSSE031_BarrelEmpty01;Barrel
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000D53;BarrelIngredientUncommon01_NoRespawn;Barrel
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;00133E;UpperEndTable01;End Table
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001556;ccBGSSSE031_MiscSackSmallNRS;Small Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000E34;UpperDresser01;Dresser
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000E36;UpperEndTable01;End Table
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000DCE;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000DEE;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;00151F;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000B64;UpperDresser01;Dresser
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001067;ccBGSSSE031_TreasSatchel;Satchel
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000AAD;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001519;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0015AD;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001620;BYOHHouseUpperChest;Chest
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0014DF;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000BF1;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001553;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0010F2;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0014AB;BYOHHouseSatchel;Satchel
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000AE9;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0013CC;UpperCupboard01;Cupboard
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001196;UpperDresser01;Dresser
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000C1F;ccBGSSSE031_TreasSatchel;Satchel
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000A78;UpperEndTable02;End Table
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0014F6;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;00161C;ccBGSSSE031_UpperWardrobeScrub;Wardrobe
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001292;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000BFE;UpperCupboard01;Cupboard
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000F1F;ccBGSSSE031_MiscSackSmallNRS;Small Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000A2E;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001427;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000CE9;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000D0C;TreasStrongBox;Strong Box
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000B22;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001269;UpperCupboard01;Cupboard
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;00119E;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000AF1;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000C20;UpperEndTable01;End Table
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001178;UpperEndTable01;End Table
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0009F8;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;00151A;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000B3C;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000BB7;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0013DE;ccBGSSSE031_BarrelEmpty01;Barrel
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000E4E;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000B4F;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000A8A;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000CB9;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000E31;UpperDresser01;Dresser
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001031;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;00148A;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000DDF;MiscSackLargeFlat03;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001600;ccBGSSSE031_UpperWardrobeScrub;Wardrobe
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001474;UpperEndTable01;End Table
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001569;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000D0B;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000B56;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001513;ccBGSSSE031_BarrelEmpty01;Barrel
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000D10;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0014F1;UpperCupboard01;Cupboard
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0015FE;ccBGSSSE031_UpperWardrobeScrub;Wardrobe
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;00158F;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0012AB;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0010E9;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001597;BYOHHouseStrongBox;Strong Box
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000E7C;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000BE6;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000A80;UpperDresser01;Dresser
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001482;UpperEndTable02;End Table
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000B60;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000B4C;UpperCupboard01;Cupboard
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0010ED;MiscSackLargeFlat03;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000B06;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001441;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001318;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0014E8;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001264;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0011F0;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001459;ccBGSSSE031_TreasSatchel;Satchel
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001512;ccBGSSSE031_BarrelEmpty01;Barrel
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001284;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0010B1;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001485;UpperCupboard01;Cupboard
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000F43;UpperDresser01;Dresser
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000CDA;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0015F9;ccBGSSSE031_UpperWardrobeBoatswain;Wardrobe
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0014C1;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000B70;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000E0D;UpperCupboard01;Cupboard
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000B4D;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000A59;UpperDresser01;Dresser
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000F2D;UpperEndTable01;End Table
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000D87;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001496;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;00135C;UpperDresser01;Dresser
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0014F0;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001444;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0015FF;ccBGSSSE031_UpperWardrobeScrub;Wardrobe
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0015FA;ccBGSSSE031_UpperWardrobeCaptain;Wardrobe
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0015FC;ccBGSSSE031_UpperWardrobeScrub;Wardrobe
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0010D1;EndTable01;End Table
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000AC6;UpperDresser01;Dresser
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001601;ccBGSSSE031_UpperWardrobeScrub;Wardrobe
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001576;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;000A89;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0015FD;ccBGSSSE031_UpperWardrobeScrub;Wardrobe
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0015FB;ccBGSSSE031_UpperWardrobeScrub;Wardrobe
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;001478;ccBGSSSE031_BarrelEmpty01;Barrel
+MANNEQUIN;Dead Man's Dread;ccbgssse031-advcyrus.esm;001072;PlayerHouseMannequin;
+CONTAINER;Dead Man's Dread;ccbgssse031-advcyrus.esm;0009F2;ccBGSSSE031_TreasExplorerLootChest;Chest
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;0011C6;NobleChest01;Chest
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;00132A;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000FCB;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000FE8;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;029FDB;BYOHHouseSatchel;Satchel
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;0FEA8F;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;001006;BYOHHouseNobleWardrobe01;Wardrobe
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;0012B6;BYOHHouseNobleChestDrawers02;Wardrobe
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000EA7;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000E0E;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;01ACBB;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;001121;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;0FEA97;BYOHHouseUpperDresser01;Dresser
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;00155E;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;00137A;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000DB5;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;001544;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;001143;BYOHHouseStrongBox;Strong Box
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;001600;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;0016AA;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;00106F;BYOHHouseNobleWardrobe01;Wardrobe
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;0016F9;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000E61;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000F38;TreasDwarvenJewelryBox;Chest
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000C62;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;048631;BYOHHouseNobleWardrobe01;Wardrobe
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;00116B;StrongBox;Strong Box
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;024ED9;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;001543;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;0011C5;BYOHHouseKnapsack;Knapsack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;01FDC9;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000E8F;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;00141D;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;048632;BYOHHouseNobleWardrobe01;Wardrobe
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000F20;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000E13;UpperEndTable02;End Table
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000EB8;BYOHHouseKnapsack;Knapsack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;0010B3;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000D58;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;01FDC7;MiscSackLargeFlat01_NoRespawn;Large Sack
+MANNEQUIN;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000BC5;BYOHHouseMannequin;
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;01FDC4;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;001001;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;0015CE;BYOHHouseUpperDresser01;Dresser
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000EA8;PlayerHouseChest;Chest
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000F10;BYOHHouseKnapsack;Knapsack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;0BCD58;BYOHHouseStrongBox;Strong Box
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;00131C;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000FE5;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000F0F;BYOHHouseNobleChestDrawers02;Wardrobe
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;04862A;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;00111E;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000C61;StrongBox;Strong Box
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;001200;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000CC6;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;0011DC;BYOHHouseSatchel;Satchel
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000FC9;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;0015D4;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;0014AE;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;01FDC5;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;0FEA90;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;0014FF;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;0013F7;BYOHHouseKnapsack;Knapsack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;01FDC8;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000F4E;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000D0D;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000F9A;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;0012AD;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;048630;BYOHHouseUpperChest;Chest
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;00147D;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;001546;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000CE0;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;0C1E61;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;001405;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000DB9;PlayerHouseChest;Chest
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;0011FB;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000E43;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000F25;BYOHHouseNobleChest01;Chest
+MANNEQUIN;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000BF3;BYOHHouseMannequin;
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;00118C;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;0013C2;PlayerHouseChest;Chest
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;048633;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000A67;PlayerBookShelfContainer;Book Shelf
+MANNEQUIN;Nchuanthumz;ccafdsse001-dwesanctuary.esm;0C6F65;BYOHHouseMannequin;
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000A60;BYOHHouseNobleCupboard01;Cupboard
+MANNEQUIN;Nchuanthumz;ccafdsse001-dwesanctuary.esm;0C6F6A;BYOHHouseMannequin;
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;001471;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000BF6;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000C57;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000A72;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000C58;PlayerBookShelfContainer;Book Shelf
+MANNEQUIN;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000C15;BYOHHouseMannequin;
+MANNEQUIN;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000B5F;BYOHHouseMannequin;
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;0012CE;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000C00;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000C21;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000C27;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000C3E;PlayerBookShelfContainer;Book Shelf
+MANNEQUIN;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000C17;BYOHHouseMannequin;
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;00146E;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000B4E;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;000FC6;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Nchuanthumz;ccafdsse001-dwesanctuary.esm;0011A7;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000B61;RTCoffin01;Coffin
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;00087B;CommonCoffin01;Coffin
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000831;StrongBox;Strong Box
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000909;MiscSackLarge;Large Sack
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;00096D;CommonCoffin01;Coffin
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000A8A;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000A52;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000971;MiscSack02SmallFlat;Sack
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;0008CB;TreasUpperChest;Chest
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000A91;BYOHHouseSatchel;Satchel
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000A12;NobleChestDrawers01;Wardrobe
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000BC0;NobleChestDrawers01;Wardrobe
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;00093C;CommonCoffin01;Coffin
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000CE0;StrongBox;Strong Box
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000B5F;RTCoffin01;Coffin
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;00094C;UpperCupboard01;Cupboard
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;0008F5;UpperWardrobe01;Wardrobe
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000B5D;RTCoffin01;Coffin
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;00097A;CommonCoffin01;Coffin
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;00091C;MiscSack02SmallFlat;Sack
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000953;CommonCoffin01;Coffin
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000968;NobleChest01;Chest
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000C00;NobleNightTable01;End Table
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000B62;RTCoffin01;Coffin
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000937;MiscSackLargeFlat02;Large Sack
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000B5C;RTCoffin01;Coffin
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000B63;RTCoffin01;Coffin
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;0008EF;UpperWardrobe01;Wardrobe
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;0009AC;CommonCoffin01;Coffin
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000B64;RTCoffin01;Coffin
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000A62;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000A8F;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000B60;RTCoffin01;Coffin
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;0009F6;NobleCupboard01;Cupboard
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000A45;PlayerBookShelfContainer;Book Shelf
+MANNEQUIN;Gallows Hall;ccrmssse001-necrohouse.esl;000808;PlayerHouseMannequin;
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000AF4;CommonCoffin01;Coffin
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000AA1;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000C0D;BYOHHouseUpperChest;Chest
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000983;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;00085C;CommonCoffin01;Coffin
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000AB8;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000A1C;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000A04;SafewithLock;Safe
+CONTAINER;Gallows Hall;ccrmssse001-necrohouse.esl;000818;CommonCoffin01;Coffin
+MANNEQUIN;Gallows Hall;ccrmssse001-necrohouse.esl;000807;PlayerHouseMannequin;
+MANNEQUIN;Gallows Hall;ccrmssse001-necrohouse.esl;000806;PlayerHouseMannequin;
+MANNEQUIN;Gallows Hall;ccrmssse001-necrohouse.esl;000839;PlayerHouseMannequin;
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000DEC;MiscSackLargeFlat03;Large Sack
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000A90;BYOHHouseNobleChest01;Chest
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000955;PlayerHouseChest;Chest
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000B12;EndTable01;End Table
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000A8F;BYOHHouseStrongBox;Strong Box
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;0009EA;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000A05;CommonWardrobe01;Wardrobe
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;0009C2;BarrelEmpty01;Barrel
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000974;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;00098F;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000972;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;0009BE;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000AF8;EndTable01;End Table
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;0009D3;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;0009AE;MiscSack02Small_NoRespawn;Sack
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;00097F;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;0009E2;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;00096A;BYOHHouseSatchel;Satchel
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000A0B;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000B16;ccVSVSSE004_CONT_ChestCommonEmpty_noRespawn;Chest
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;0009F8;PlayerHouseChest;Chest
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000DDF;MiscSack02SmallFlat;Sack
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000A62;SpitPotClosedLoose01;Pot
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000DFA;MiscSackLarge;Large Sack
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;00095B;BYOHHouseKnapsack;Knapsack
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000959;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000B10;EndTable01;End Table
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;0009B4;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;00099C;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;0009A2;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000DB9;Cupboard01;Cupboard
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;0009C0;BarrelEmpty01;Barrel
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;0009E5;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000D5C;ccVSVSSE004_CONT_CommonEndTableLong;End Table
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000DA9;EndTable01;End Table
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000DBC;MiscSack02SmallFlat;Sack
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;0009F4;ccVSVSSE004_CONT_PantryCupboard;Pantry Cupboard
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000EFC;PlayerBookShelfContainer;Book Shelf
+MANNEQUIN;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000D5E;PlayerHouseMannequin;
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000CF8;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000914;PlayerBookShelfContainer;Book Shelf
+MANNEQUIN;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000D62;PlayerHouseMannequin;
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000EE9;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000DE9;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000D87;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000F22;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000ED6;PlayerBookShelfContainer;Book Shelf
+MANNEQUIN;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;00092C;PlayerHouseMannequin;
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000F0F;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000911;BarrelFood01;Barrel
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000901;EndTable01;End Table
+CONTAINER;Goldenhills Plantation;ccvsvsse004-beafarmer.esl;000909;Cupboard01;Cupboard
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000E85;BYOHHouseSatchel;Satchel
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000A29;ccEEJSSE003_MiscSackLargeNRS;Large Sack
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000BCA;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000BF1;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000A41;ccEEJSSE003_Barrel;Barrel
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000AA7;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000CAE;ccEEJSSE003_MiscSackLargeNRS;Large Sack
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000A0C;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;00090E;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000944;ccEEJSSE003_SmallUrn2;Small Urn
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000E08;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000DD7;ccEEJSSE003_MiscSackLargeFlat03;Large Sack
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000A73;ccEEJSSE003_SmallUrn;Small Urn
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;0009C0;ccEEJSSE003_TestItems;Test Items
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000E81;ccEEJSSE003_NobleCupboard;Cupboard
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000CB1;BYOHHouseNobleWardrobe01;Wardrobe
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000D1D;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000F64;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000967;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000B15;ccEEJSSE003_MiscSackLargeNRS;Large Sack
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000C05;ccEEJSSE003_MiscSackLargeFlat03;Large Sack
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000E83;BYOHHouseSatchel;Satchel
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;00093E;ccEEJSSE003_Bookcase;Bookcase
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000D1F;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000FB6;ccEEJSSE003_SmallUrn2;Small Urn
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000B01;ccEEJSSE003_Barrel;Barrel
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000995;ccEEJSSE002_SmithingChest;Chest
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000BB3;ccEEJSSE003_Bookcase;Bookcase
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000B07;BYOHHouseNobleWardrobe01;Wardrobe
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000AF8;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000A5A;ccEEJSSE003_Bookcase;Bookcase
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000E20;BYOHHouseUpperChest;Chest
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000B25;BYOHHouseStrongBox;Strong Box
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000E22;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000D8A;BYOHHouseNobleWardrobe01;Wardrobe
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000EB7;ccEEJSSE003_LargeChest;Chest
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000E7B;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000E7A;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000CBF;ccEEJSSE003_MiscSackLargeFlat03;Large Sack
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000E82;ccEEJSSE003_NobleCupboard;Cupboard
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000942;BYOHHouseStrongBox;Strong Box
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000B3E;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000DEA;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000CE5;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000AB7;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000A12;ccEEJSSE003_NobleCupboard;Cupboard
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000B9F;BYOHHouseStrongBox;Strong Box
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000AF6;ccEEJSSE003_MiscSackLargeNRS;Large Sack
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000D45;BYOHHouseUpperChest;Chest
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000AFD;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;0009E0;ccEEJSSE003_NobleCupboard;Cupboard
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000BFE;ccEEJSSE003_MiscSackLargeFlat03;Large Sack
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000C79;BYOHHouseKnapsack;Knapsack
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000C46;ccEEJSSE003_NobleCupboard;Cupboard
+MANNEQUIN;Shadowfoot Sanctum;cceejsse003-hollow.esl;000EE7;PlayerHouseMannequin;
+MANNEQUIN;Shadowfoot Sanctum;cceejsse003-hollow.esl;000F0C;PlayerHouseMannequin;
+MANNEQUIN;Shadowfoot Sanctum;cceejsse003-hollow.esl;000ED6;PlayerHouseMannequin;
+MANNEQUIN;Shadowfoot Sanctum;cceejsse003-hollow.esl;000EDB;PlayerHouseMannequin;
+MANNEQUIN;Shadowfoot Sanctum;cceejsse003-hollow.esl;000EE2;PlayerHouseMannequin;
+MANNEQUIN;Shadowfoot Sanctum;cceejsse003-hollow.esl;000E9A;PlayerHouseMannequin;
+MANNEQUIN;Shadowfoot Sanctum;cceejsse003-hollow.esl;000F69;PlayerHouseMannequin;
+MANNEQUIN;Shadowfoot Sanctum;cceejsse003-hollow.esl;000ED2;PlayerHouseMannequin;
+MANNEQUIN;Shadowfoot Sanctum;cceejsse003-hollow.esl;000EC4;PlayerHouseMannequin;
+MANNEQUIN;Shadowfoot Sanctum;cceejsse003-hollow.esl;000EC3;PlayerHouseMannequin;
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;0008CB;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;0008C3;PlayerBookShelfContainer;Book Shelf
+MANNEQUIN;Shadowfoot Sanctum;cceejsse003-hollow.esl;000EBC;PlayerHouseMannequin;
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000884;PlayerBookShelfContainer;Book Shelf
+MANNEQUIN;Shadowfoot Sanctum;cceejsse003-hollow.esl;000EC6;PlayerHouseMannequin;
+MANNEQUIN;Shadowfoot Sanctum;cceejsse003-hollow.esl;000ECA;PlayerHouseMannequin;
+MANNEQUIN;Shadowfoot Sanctum;cceejsse003-hollow.esl;000E9B;PlayerHouseMannequin;
+MANNEQUIN;Shadowfoot Sanctum;cceejsse003-hollow.esl;000EEB;PlayerHouseMannequin;
+MANNEQUIN;Shadowfoot Sanctum;cceejsse003-hollow.esl;000EA9;PlayerHouseMannequin;
+CONTAINER;Shadowfoot Sanctum;cceejsse003-hollow.esl;000891;PlayerBookShelfContainer;Book Shelf
+MANNEQUIN;Shadowfoot Sanctum;cceejsse003-hollow.esl;000EE0;PlayerHouseMannequin;
+MANNEQUIN;Shadowfoot Sanctum;cceejsse003-hollow.esl;000F10;PlayerHouseMannequin;
+MANNEQUIN;Shadowfoot Sanctum;cceejsse003-hollow.esl;000EFD;PlayerHouseMannequin;
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000F73;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000E82;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000F7E;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000F59;ccEEJSSE002_SackSmallFlat_NRS;Sack
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000F85;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000E8F;BYOHHouseKnapsack;Knapsack
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000F8B;ccEEJSSE002_LargeSackNRS;Sack
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000F50;BYOHHouseNobleNightTable01;End Table
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000EFD;BYOHHouseNobleNightTable01;End Table
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000E68;ccEEJSSE002_UrnSilver;Urn
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000EAC;MiscSackLargeFlat01_NoRespawn;Large Sack
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000F10;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000F98;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000D32;ccEEJSSE002_Curio2;Cabinet
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000EC7;BYOHHouseStrongBox;Strong Box
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000EF8;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000E86;BYOHHouseKnapsack;Knapsack
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000EDB;BYOHHouseSatchel;Satchel
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000F07;ccEEJSSE002_Barrel;Barrel
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000F01;ccEEJSSE002_SackEmptyNRS;Large Sack
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000E56;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000F68;ccEEJSSE002_LargeFlat_NRS;Sack
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000EDC;ccEEJSSE002_SackSmallFlat_NRS;Sack
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000F8A;BYOHHouseStrongBox;Strong Box
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000F0A;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000EF7;ccEEJSSE002_SoulGemBarrel;Barrel
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000D31;ccEEJSSE002_Curio1;Cabinet
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000F8C;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000F88;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000F37;ccEEJSSE002_LargeSackNRS;Sack
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000F81;BYOHHouseStrongBox;Strong Box
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000F03;ccEEJSSE002_LargeSackNRS;Sack
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000F43;BYOHHouseNobleCupboard02;Cupboard
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000E5D;BYOHHouseNobleChestDrawers01;Wardrobe
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000E77;ccEEJSSE002_UrnSilver;Urn
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000F7D;ccEEJSSE002_Barrel;Barrel
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000EC1;BYOHHouseSatchel;Satchel
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000E83;MiscSack02SmallFlat_NoRespawn;Sack
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000F5F;ccEEJSSE002_SackSmallFlat_NRS;Sack
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000E99;BYOHHouseNobleCupboard02;Cupboard
+MANNEQUIN;Myrwatch;cceejsse002-tower.esl;000C66;PlayerHouseMannequin;
+MANNEQUIN;Myrwatch;cceejsse002-tower.esl;000C67;PlayerHouseMannequin;
+MANNEQUIN;Myrwatch;cceejsse002-tower.esl;000DEE;PlayerHouseMannequin;
+MANNEQUIN;Myrwatch;cceejsse002-tower.esl;000E23;PlayerHouseMannequin;
+MANNEQUIN;Myrwatch;cceejsse002-tower.esl;000DD8;PlayerHouseMannequin;
+MANNEQUIN;Myrwatch;cceejsse002-tower.esl;000D02;PlayerHouseMannequin;
+MANNEQUIN;Myrwatch;cceejsse002-tower.esl;000D7D;PlayerHouseMannequin;
+MANNEQUIN;Myrwatch;cceejsse002-tower.esl;000CFF;PlayerHouseMannequin;
+MANNEQUIN;Myrwatch;cceejsse002-tower.esl;000D7B;PlayerHouseMannequin;
+MANNEQUIN;Myrwatch;cceejsse002-tower.esl;000D72;PlayerHouseMannequin;
+MANNEQUIN;Myrwatch;cceejsse002-tower.esl;000D75;PlayerHouseMannequin;
+MANNEQUIN;Myrwatch;cceejsse002-tower.esl;000E1B;PlayerHouseMannequin;
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000BB7;ccEEJSSE002_Bookcase;Bookcase
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000B3A;BYOHHouseUpperChest;Chest
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000A5D;ccEEJSSE002_LargeSackNRS;Sack
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000B4A;ccEEJSSE002_LargeSackNRS;Sack
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000BC6;BYOHHouseNobleWardrobe01;Wardrobe
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000BB1;ccEEJSSE002_LargeSackNRS;Sack
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000BA1;ccEEJSSE002_Bookcase;Bookcase
+CONTAINER;Myrwatch;cceejsse002-tower.esl;0008BA;BYOHHouseKnapsack;Knapsack
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000B21;BYOHHouseNobleNightTable01;End Table
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000B7B;ccEEJSSE002_Bookcase;Bookcase
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000C27;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000C2B;ccEEJSSE002_LargeSackNRS;Sack
+CONTAINER;Myrwatch;cceejsse002-tower.esl;0008B7;ccEEJSSE002_LargeSackNRS;Sack
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000B2D;ccEEJSSE002_NobleCupboard;Cupboard
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000B4B;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000C26;MiscSack02LargeFlat_NoRespawn;Sack
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000A37;MiscSackLarge_NoRespawn;Large Sack
+CONTAINER;Myrwatch;cceejsse002-tower.esl;0008F7;BYOHHouseNobleWardrobe01;Wardrobe
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000B3E;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000A76;BarrelFood01_NoRespawn;Barrel
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000B45;ccEEJSSE002_NobleCupboard;Cupboard
+CONTAINER;Myrwatch;cceejsse002-tower.esl;0008A7;BYOHHouseNobleWardrobe01;Wardrobe
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000B51;BYOHHouseStrongBox;Strong Box
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000BD0;ccEEJSSE002_Bookcase;Bookcase
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000B15;BYOHHouseUpperChest;Chest
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000A60;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000B41;BYOHHouseNobleWardrobe01;Wardrobe
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000C06;BYOHHouseNobleNightTable01;End Table
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000926;ccEEJSSE002_LargeSackNRS;Sack
+CONTAINER;Myrwatch;cceejsse002-tower.esl;0009E8;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000B16;BYOHHouseNobleNightTable01;End Table
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000B2C;BYOHHouseNobleNightTable01;End Table
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000AA4;PlayerBookShelfContainer;Book Shelf
+MANNEQUIN;Myrwatch;cceejsse002-tower.esl;000C37;PlayerHouseMannequin;
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000BD8;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000A0E;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000AB1;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000AAF;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000BED;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000AD0;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000AEF;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000AA9;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Myrwatch;cceejsse002-tower.esl;000AEA;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;001002;EEJSSE001_LargeSackNRS;Sack
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000A14;BYOHHouseStrongBox;Strong Box
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000A5B;EEJSSE001_LargeSackNRS;Sack
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000AAC;EEJSSE001_NobleCupboard;Cupboard
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000A65;EEJSSE001_IngredientsCupboard;Cupboard
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000ADD;EEJSSE001_LargeSackNRS;Sack
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000A17;EEJSSE001_LargeSackNRS;Sack
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000FBA;BYOHHouseNobleCupboard01;Cupboard
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000A69;BarrelIngredientCommon01_NoRespawn;Barrel
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000FAF;EEJSSE001_BYOHHouseNobleCupboard01;Dresser
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000FEF;EEJSSE001_BookcaseLOW;Cupboard
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000908;NobleCupboard01;Cupboard
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000CDA;BYOHHouseKnapsack;Knapsack
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;084A88;BYOHHouseUpperChest;Chest
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000FC4;EEJSSE001_LargeSackNRS;Sack
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000956;EEJSSE001_LargeSackNRS;Sack
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;00098D;EEJSSE001_AlchemySatchel;Apothecary's Satchel
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000ADA;EEJSSE001_LargeSackNRS;Sack
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000A08;ccEEJSSE001_WinterholdBookCase01LessBooks;Bookcase
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;00100D;EEJSSE001_LargeSackNRS;Sack
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000A1D;BYOHHouseStrongBox;Strong Box
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000AC0;BYOHHouseUpperChest;Chest
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000A3C;NobleCupboard01;Cupboard
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000A0A;MiscSackLargeFlat02_NoRespawn;Large Sack
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;00098F;EEJSSE001_SmallChest;Small Chest
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000B10;EEJSSE001_NobleCupboard;Cupboard
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000B04;EEJSSE001_Safe;Safe
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;001007;EEJSSE001_LargeSackNRS;Sack
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000998;EEJSSE001_AlchemySatchel;Apothecary's Satchel
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;0008F5;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;0008D5;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;0008BB;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;00089B;PlayerBookShelfContainer;Book Shelf
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000F85;BYOHHouseUpperChest;Chest
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000D5C;ccEEJSSE001_WinterholdBookCase01LessBooks;Bookcase
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000F87;BYOHHouseSafewithLockPlayer;Safe
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000D1B;ccEEJSSE001_WinterholdBookCase01LessBooks;Bookcase
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000DBB;ccEEJSSE001_WinterholdBookCase01LessBooks;Bookcase
+MANNEQUIN;Tundra Homestead;cceejsse001-hstead.esm;000B12;PlayerHouseMannequin;
+MANNEQUIN;Tundra Homestead;cceejsse001-hstead.esm;000C5C;PlayerHouseMannequin;
+MANNEQUIN;Tundra Homestead;cceejsse001-hstead.esm;000C58;PlayerHouseMannequin;
+MANNEQUIN;Tundra Homestead;cceejsse001-hstead.esm;000CC6;PlayerHouseMannequin;
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;0009D1;PlayerBookShelfContainer;Book Shelf
+MANNEQUIN;Tundra Homestead;cceejsse001-hstead.esm;000C71;PlayerHouseMannequin;
+MANNEQUIN;Tundra Homestead;cceejsse001-hstead.esm;000C59;PlayerHouseMannequin;
+MANNEQUIN;Tundra Homestead;cceejsse001-hstead.esm;000B2F;PlayerHouseMannequin;
+CONTAINER;Tundra Homestead;cceejsse001-hstead.esm;000C40;PlayerBookShelfContainer;Book Shelf
+MANNEQUIN;Tundra Homestead;cceejsse001-hstead.esm;000C66;PlayerHouseMannequin;
+MANNEQUIN;Tundra Homestead;cceejsse001-hstead.esm;000D14;PlayerHouseMannequin;
+MANNEQUIN;Tundra Homestead;cceejsse001-hstead.esm;000C7F;PlayerHouseMannequin;
