@@ -80,7 +80,7 @@
     return f[r.condition]===true;
   }
 
-  function evaluate(rules,data,allRows,options={}){
+  function evaluate(rules,data,allRows){
     const rows=visibleRows(allRows,data),active=new Set(data?.addons?.active||[]);
     const hidden=new Set(data?.addons?.hidden?.rules||[]);
     const source=new Map(rules.map(r=>[fullId(r),anchor(r,data,rows)]));
@@ -100,17 +100,6 @@
         // Skip hidden or removed targets.
         if(q) offer(r.target,q.key,r.status,r.count,fullId(r));
       }
-    }
-    // Add-on branch tags.
-    for(const [name,branches] of Object.entries(options.branches||{})){
-      const br=Object.values(branches);if(br.length<2) continue;
-      const done=br.map(keys=>keys.some(k=>(data?.categories?.quests?.done||[]).includes(k)));
-      br.forEach((keys,i)=>keys.forEach(key=>{
-        const q=resolve(rows.quests||[],key,'');if(!q) return;
-        const own=done[i],other=done.some((v,j)=>j!==i&&v),complete=(data?.categories?.quests?.done||[]).includes(key);
-        offer('quests',key,complete?'normal':other||!done.some(Boolean)?'alternative':'normal',
-          !own&&other?'exclude':'keep','branch:'+name);
-      }));
     }
     const effects=Object.create(null);
     for(const p of pending.values()){
