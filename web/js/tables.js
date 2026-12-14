@@ -68,7 +68,7 @@ function translatedRowName(names,key,english,fallbackKey){
   // add-on tags and quest tags read from the tables
   var ADDONS = {};
   (window.__STE_ADDONS__ || []).forEach(function(a){ ADDONS[a.id] = a; });
-  var AQ = window.__QUEST_TAGS__ = {optional: [], alternative: [], branches: {}};
+  var AQ = window.__QUEST_TAGS__ = {optional: [], alternative: []};
   function addonChip(r){
     var a = r._Addon && ADDONS[r._Addon];
     var tag = addonTagText(a);
@@ -191,14 +191,6 @@ function translatedRowName(names,key,english,fallbackKey){
     questTags.forEach(function(t){
       if (t === 'Optional') AQ.optional.push(key);
       if (t === 'Alternative') AQ.alternative.push(key);
-      if (r._Addon) {
-        var m = /^Branch=(.+):(.+)$/.exec(t);
-        // a branch group is the add-on's own: it never meets a vanilla group
-        if (m) {
-          var g = AQ.branches[r._Addon + ':' + m[1].trim()] = AQ.branches[r._Addon + ':' + m[1].trim()] || {};
-          (g[m[2].trim()] = g[m[2].trim()] || []).push(key);
-        }
-      }
     });
     s.items.push([r.Block, r.SubBlock, row(key, r.Name, '', a, r.EditorIDs.split('~'))]);
   });
