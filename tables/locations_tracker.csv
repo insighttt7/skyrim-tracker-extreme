@@ -1,0 +1,436 @@
+Block;SubBlock;Name;Tags;MarkerFormIDs;Key
+All-Maker Stones;;Beast Stone;Dragonborn;Dragonborn.esm:020143E3;Dragonborn.esm:0143E3
+All-Maker Stones;;Earth Stone;Dragonborn;Dragonborn.esm:020143E4;Dragonborn.esm:0143E4
+All-Maker Stones;;Sun Stone;Dragonborn;Dragonborn.esm:020143E5;Dragonborn.esm:0143E5
+All-Maker Stones;;Water Stone;Dragonborn;Dragonborn.esm:020143E6;Dragonborn.esm:0143E6
+All-Maker Stones;;Wind Stone;Dragonborn;Dragonborn.esm:020143E7;Dragonborn.esm:0143E7
+Camps;;Bujold's Retreat;Dragonborn;Dragonborn.esm:020143D0;Dragonborn.esm:0143D0
+Camps;;Crowstooth's Camp;AE;ccbgssse059-ba_dragonplate.esl:0500085C;ccbgssse059-ba_dragonplate.esl:00085C
+Camps;;Dragon Bridge Overlook;;Skyrim.esm:000B2393;Skyrim.esm:0B2393
+Camps;;Druadach Redoubt;;Skyrim.esm:0001623C;Skyrim.esm:01623C
+Camps;;Haknir's Shoal;Dragonborn;Dragonborn.esm:020143D5;Dragonborn.esm:0143D5
+Camps;;Halted Stream Camp;;Skyrim.esm:00016261;Skyrim.esm:016261
+Camps;;Karthspire;;Skyrim.esm:0001626C;Skyrim.esm:01626C
+Camps;;Karthspire Camp;;Skyrim.esm:000F6698;Skyrim.esm:0F6698
+Camps;;Knifepoint Ridge;;Skyrim.esm:0008E03C;Skyrim.esm:08E03C
+Camps;;Last Vigil;Dragonborn;Dragonborn.esm:0202C49B;Dragonborn.esm:02C49B
+Camps;;Robber's Gorge;;Skyrim.esm:000162A7;Skyrim.esm:0162A7
+Camps;;Secunda's Kiss;;Skyrim.esm:000162A6;Skyrim.esm:0162A6
+Camps;;Serpent's Bluff Redoubt;;Skyrim.esm:000162CC;Skyrim.esm:0162CC
+Castles;;Blue Palace;;Skyrim.esm:000C44AB;Skyrim.esm:0C44AB
+Castles;;Castle Volkihar;Dawnguard;Dawnguard.esm:0200BA4D;Dawnguard.esm:00BA4D
+Castles;;Castle Volkihar Balcony;Dawnguard;Dawnguard.esm:0200D165;Dawnguard.esm:00D165
+Castles;;Dragonsreach;;Skyrim.esm:000C44AD;Skyrim.esm:0C44AD
+Castles;;Mistveil Keep;;Skyrim.esm:000C44B1;Skyrim.esm:0C44B1
+Castles;;Palace of the Kings;;Skyrim.esm:000C44B3;Skyrim.esm:0C44B3
+Castles;;Understone Keep;;Skyrim.esm:000C44AF;Skyrim.esm:0C44AF
+Caves;;Ashfall's Tear;AE;ccasvsse001-almsivi.esm:050BC826;ccasvsse001-almsivi.esm:0BC826
+Caves;;Benkongerike;Dragonborn;Dragonborn.esm:020143BE;Dragonborn.esm:0143BE
+Caves;;Blackbone Isle;AE;ccbgssse031-advcyrus.esm:05000F6B~ccbgssse031-advcyrus.esm:05000F74;ccbgssse031-advcyrus.esm:000F6B
+Caves;;Bleakcoast Cave;;Skyrim.esm:0001620F;Skyrim.esm:01620F
+Caves;;Blind Cliff Cave;;Skyrim.esm:00016213;Skyrim.esm:016213
+Caves;;Bloated Man's Grotto;;Skyrim.esm:00016215;Skyrim.esm:016215
+Caves;;Bonechill Passage;;Skyrim.esm:000FDA48;Skyrim.esm:0FDA48
+Caves;;Boulderfall Cave;;Skyrim.esm:000F52D8;Skyrim.esm:0F52D8
+Caves;;Brinewater Grotto;;Skyrim.esm:0002C652;Skyrim.esm:02C652
+Caves;;Bristleback Cave;Dragonborn;Dragonborn.esm:0201BC48;Dragonborn.esm:01BC48
+Caves;;Broken Fang Cave;;Skyrim.esm:00016218;Skyrim.esm:016218
+Caves;;Broken Helm Hollow;;Skyrim.esm:00016219;Skyrim.esm:016219
+Caves;;Broken Oar Grotto;;Skyrim.esm:000B77C3;Skyrim.esm:0B77C3
+Caves;;Bronze Water Cave;;Skyrim.esm:00046BAB;Skyrim.esm:046BAB
+Caves;;Brood Cavern;;Skyrim.esm:0001621B;Skyrim.esm:01621B
+Caves;;Bruca's Leap Redoubt;;Skyrim.esm:0001621C;Skyrim.esm:01621C
+Caves;;Castle Karstaag Caverns;Dragonborn;Dragonborn.esm:02018ED8;Dragonborn.esm:018ED8
+Caves;;Castle Karstaag Ruins;Dragonborn;Dragonborn.esm:020143C1;Dragonborn.esm:0143C1
+Caves;;Chillwind Depths;;Skyrim.esm:00016220;Skyrim.esm:016220
+Caves;;Cragslane Cavern;;Skyrim.esm:00016226;Skyrim.esm:016226
+Caves;;Cragwallow Slope;;Skyrim.esm:00016227;Skyrim.esm:016227
+Caves;;Cronvangr Cave;;Skyrim.esm:00016228;Skyrim.esm:016228
+Caves;;Crystaldrift Cave;;Skyrim.esm:00016229;Skyrim.esm:016229
+Caves;;Darkfall Cave;Dawnguard;Dawnguard.esm:02004C0F;Dawnguard.esm:004C0F
+Caves;;Darkshade;;Skyrim.esm:000B6046;Skyrim.esm:0B6046
+Caves;;Darkwater Pass;;Skyrim.esm:0001622C;Skyrim.esm:01622C
+Caves;;Dimhollow Crypt;Dawnguard;Dawnguard.esm:02002F6F;Dawnguard.esm:002F6F
+Caves;;Duskglow Crevice;;Skyrim.esm:0001623F;Skyrim.esm:01623F
+Caves;;Eldergleam Sanctuary;;Skyrim.esm:000162B7;Skyrim.esm:0162B7
+Caves;;Fallowstone Cave;;Skyrim.esm:00016243;Skyrim.esm:016243
+Caves;;Forebears' Holdout;Dawnguard;Dawnguard.esm:02003CFE;Dawnguard.esm:003CFE
+Caves;;Forsaken Cave;;Skyrim.esm:00016248;Skyrim.esm:016248
+Caves;;Frossel;Dragonborn;Dragonborn.esm:020143C5;Dragonborn.esm:0143C5
+Caves;;Frostmoon Crag;Dragonborn;Dragonborn.esm:020143D1;Dragonborn.esm:0143D1
+Caves;;Frostroot Cave;AE;ccafdsse001-dwesanctuary.esm:05070E0A;ccafdsse001-dwesanctuary.esm:070E0A
+Caves;;Glacial Cave;Dragonborn;Dragonborn.esm:020143D7;Dragonborn.esm:0143D7
+Caves;;Glenmoril Coven;;Skyrim.esm:00016257;Skyrim.esm:016257
+Caves;;Gloomreach;;Skyrim.esm:00016258;Skyrim.esm:016258
+Caves;;Graywinter Watch;;Skyrim.esm:00016259;Skyrim.esm:016259
+Caves;;Greywater Grotto;;Skyrim.esm:0001625A;Skyrim.esm:01625A
+Caves;;Gromm's Pass;AE;ccbgssse040-advobgobs.esl:05000BDF;ccbgssse040-advobgobs.esl:000BDF
+Caves;;Haemar's Shame;;Skyrim.esm:0001625D;Skyrim.esm:01625D
+Caves;;Halldir's Cairn;;Skyrim.esm:00016260;Skyrim.esm:016260
+Caves;;Hob's Fall Cave;;Skyrim.esm:00016266;Skyrim.esm:016266
+Caves;;Honeystrand Cave;;Skyrim.esm:00016267;Skyrim.esm:016267
+Caves;;Hrothmund's Barrow;Dragonborn;Dragonborn.esm:02017BB0;Dragonborn.esm:017BB0
+Caves;;Liar's Retreat;;Skyrim.esm:00016270;Skyrim.esm:016270
+Caves;;Lost Echo Cave;;Skyrim.esm:000AF89B;Skyrim.esm:0AF89B
+Caves;;Lost Knife Hideout;;Skyrim.esm:00016273;Skyrim.esm:016273
+Caves;;Lower Steepfall Burrow;;Skyrim.esm:000F4FE7;Skyrim.esm:0F4FE7
+Caves;;Moss Mother Cavern;;Skyrim.esm:00016289;Skyrim.esm:016289
+Caves;;Movarth's Lair;;Skyrim.esm:00016256;Skyrim.esm:016256
+Caves;;Nightingale Hall;;Skyrim.esm:00047D25;Skyrim.esm:047D25
+Caves;;North Brittleshin Pass;;Skyrim.esm:00016265;Skyrim.esm:016265
+Caves;;North Cold Rock Pass;;Skyrim.esm:000F5EB1;Skyrim.esm:0F5EB1
+Caves;;Orotheim;;Skyrim.esm:00016291;Skyrim.esm:016291
+Caves;;Pinemoon Cave;;Skyrim.esm:00016293;Skyrim.esm:016293
+Caves;;Pinepeak Cavern;;Skyrim.esm:00016294;Skyrim.esm:016294
+Caves;;Purewater Run;;Skyrim.esm:00032875;Skyrim.esm:032875
+Caves;;Ravenscar Hollow;;Skyrim.esm:0001629C;Skyrim.esm:01629C
+Caves;;Reachcliff Cave;;Skyrim.esm:0001629D;Skyrim.esm:01629D
+Caves;;Reachcliff Secret Entrance;;Skyrim.esm:0010B2C8;Skyrim.esm:10B2C8
+Caves;;Reachwater Rock;;Skyrim.esm:0001629E;Skyrim.esm:01629E
+Caves;;Rebel's Cairn;;Skyrim.esm:000B629F;Skyrim.esm:0B629F
+Caves;;Red Eagle Redoubt;;Skyrim.esm:0001623D;Skyrim.esm:01623D
+Caves;;Red Scar Cavern;AE;ccbgssse067-daedinv.esm:051D67E3;ccbgssse067-daedinv.esm:1D67E3
+Caves;;Redoran's Retreat;;Skyrim.esm:0001629F;Skyrim.esm:01629F
+Caves;;Redwater Den;Dawnguard;Dawnguard.esm:0200777E;Dawnguard.esm:00777E
+Caves;;Rimerock Burrow;;Skyrim.esm:000162A1;Skyrim.esm:0162A1
+Caves;;Runoff Cavern;AE;cctwbsse001-puzzledungeon.esm:050038D6;cctwbsse001-puzzledungeon.esm:0038D6
+Caves;;Ruunvald;Dawnguard;Dawnguard.esm:02007B23;Dawnguard.esm:007B23
+Caves;;Septimus Signus's Outpost;;Skyrim.esm:0002D511;Skyrim.esm:02D511
+Caves;;Shadowgreen Cavern;;Skyrim.esm:000162A8;Skyrim.esm:0162A8
+Caves;;Shimmermist Cave;;Skyrim.esm:000162A9;Skyrim.esm:0162A9
+Caves;;Sightless Pit;;Skyrim.esm:000162B3;Skyrim.esm:0162B3
+Caves;;Snapleg Cave;;Skyrim.esm:00068094;Skyrim.esm:068094
+Caves;;Soljund's Sinkhole;;Skyrim.esm:000162BB;Skyrim.esm:0162BB
+Caves;;South Brittleshin Pass;;Skyrim.esm:00082213;Skyrim.esm:082213
+Caves;;South Cold Rock Pass;;Skyrim.esm:000F5EAF;Skyrim.esm:0F5EAF
+Caves;;Southfringe Sanctum;;Skyrim.esm:00016217;Skyrim.esm:016217
+Caves;;Steepfall Burrow;;Skyrim.esm:000162BF;Skyrim.esm:0162BF
+Caves;;Stillborn Cave;;Skyrim.esm:000162C0;Skyrim.esm:0162C0
+Caves;;Stony Creek Cave;;Skyrim.esm:00080F13;Skyrim.esm:080F13
+Caves;;Sunderstone Gorge;;Skyrim.esm:000F5EA8;Skyrim.esm:0F5EA8
+Caves;;Swindler's Den;;Skyrim.esm:00015D4D;Skyrim.esm:015D4D
+Caves;;Tolvald's Cave;;Skyrim.esm:000162C5;Skyrim.esm:0162C5
+Caves;;Uttering Hills Cave;;Skyrim.esm:000162C8;Skyrim.esm:0162C8
+Caves;;Varlais Cavern;AE;ccbgssse067-daedinv.esm:051D67E4;ccbgssse067-daedinv.esm:1D67E4
+Caves;;White River Watch;;Skyrim.esm:000162CD;Skyrim.esm:0162CD
+Caves;;Wolfskull Cave;;Skyrim.esm:000162D1;Skyrim.esm:0162D1
+Caves;;Yngvild;;Skyrim.esm:000162D3;Skyrim.esm:0162D3
+Cities;;Dawnstar;;Skyrim.esm:0001773A;Skyrim.esm:01773A
+Cities;;Falkreath;;Skyrim.esm:00017760;Skyrim.esm:017760
+Cities;;Markarth;;Skyrim.esm:0001C38A;Skyrim.esm:01C38A
+Cities;;Morthal;;Skyrim.esm:000177B0;Skyrim.esm:0177B0
+Cities;;Raven Rock;Dragonborn;Dragonborn.esm:020143DC;Dragonborn.esm:0143DC
+Cities;;Riften;;Skyrim.esm:0001C390;Skyrim.esm:01C390
+Cities;;Solitude;;Skyrim.esm:0004D0F4;Skyrim.esm:04D0F4
+Cities;;Whiterun;;Skyrim.esm:000162CE;Skyrim.esm:0162CE
+Cities;;Windhelm;;Skyrim.esm:00038436;Skyrim.esm:038436
+Cities;;Winterhold;;Skyrim.esm:000177EF;Skyrim.esm:0177EF
+Clearings;;Autumnshade Clearing;;Skyrim.esm:0001620C;Skyrim.esm:01620C
+Clearings;;Clearpine Pond;;Skyrim.esm:00016222;Skyrim.esm:016222
+Clearings;;Clearspring Tarn;;Skyrim.esm:00016223;Skyrim.esm:016223
+Clearings;;Headwaters of Harstrad;Dragonborn;Dragonborn.esm:02039F96;Dragonborn.esm:039F96
+Clearings;;Mara's Eye Pond;;Skyrim.esm:000ECF51;Skyrim.esm:0ECF51
+Daedric Shrines;;Sacellum of Boethiah;;Skyrim.esm:0004D8DA;Skyrim.esm:04D8DA
+Daedric Shrines;;Shrine of Azura;;Skyrim.esm:00092496;Skyrim.esm:092496
+Daedric Shrines;;Shrine of Mehrunes Dagon;;Skyrim.esm:000246A5;Skyrim.esm:0246A5
+Daedric Shrines;;Shrine to Peryite;;Skyrim.esm:000AD066;Skyrim.esm:0AD066
+Daedric Shrines;;Statue to Meridia;;Skyrim.esm:0001626D;Skyrim.esm:01626D
+Docks;;East Empire Company Warehouse;;Skyrim.esm:0004FEF2;Skyrim.esm:04FEF2
+Docks;;Icewater Jetty;Dawnguard;Dawnguard.esm:02008E41;Dawnguard.esm:008E41
+Docks;;Northshore Landing;Dragonborn;Dragonborn.esm:020143DA;Dragonborn.esm:0143DA
+Docks;;Riften Docks;AE;cceejsse003-hollow.esl:05000F72;cceejsse003-hollow.esl:000F72
+Dragon Lairs;;Ancient's Ascent;;Skyrim.esm:00016231;Skyrim.esm:016231
+Dragon Lairs;;Autumnwatch Tower;;Skyrim.esm:00016233;Skyrim.esm:016233
+Dragon Lairs;;Bonestrewn Crest;;Skyrim.esm:000162B6;Skyrim.esm:0162B6
+Dragon Lairs;;Dragontooth Crater;;Skyrim.esm:00016230;Skyrim.esm:016230
+Dragon Lairs;;Eldersblood Peak;;Skyrim.esm:00016238;Skyrim.esm:016238
+Dragon Lairs;;Lost Tongue Overlook;;Skyrim.esm:00016235;Skyrim.esm:016235
+Dragon Lairs;;Mount Anthor;;Skyrim.esm:0001628A;Skyrim.esm:01628A
+Dragon Lairs;;Northwind Summit;;Skyrim.esm:00016234;Skyrim.esm:016234
+Dragon Lairs;;Saering's Watch;Dragonborn;Dragonborn.esm:02019D1C;Dragonborn.esm:019D1C
+Dragon Lairs;;Shearpoint;;Skyrim.esm:00016237;Skyrim.esm:016237
+Dragon Lairs;;Skyborn Altar;;Skyrim.esm:00016239;Skyrim.esm:016239
+Dwarven Ruins;;Alftand;;Skyrim.esm:00015D4A;Skyrim.esm:015D4A
+Dwarven Ruins;;Arkngthamz;Dawnguard;Dawnguard.esm:02008257;Dawnguard.esm:008257
+Dwarven Ruins;;Avanchnzel;;Skyrim.esm:0001620D;Skyrim.esm:01620D
+Dwarven Ruins;;Bthardamz;;Skyrim.esm:0001621D;Skyrim.esm:01621D
+Dwarven Ruins;;Fahlbtharz;Dragonborn;Dragonborn.esm:020143C2;Dragonborn.esm:0143C2
+Dwarven Ruins;;Great Lift at Alftand;;Skyrim.esm:000F81DB;Skyrim.esm:0F81DB
+Dwarven Ruins;;Great Lift at Mzinchaleft;;Skyrim.esm:000F81DA;Skyrim.esm:0F81DA
+Dwarven Ruins;;Great Lift at Raldbthar;;Skyrim.esm:000F81D9;Skyrim.esm:0F81D9
+Dwarven Ruins;;Irkngthand;;Skyrim.esm:0001626B;Skyrim.esm:01626B
+Dwarven Ruins;;Kagrenzel;;Skyrim.esm:00080E56;Skyrim.esm:080E56
+Dwarven Ruins;;Kagrumez;Dragonborn;Dragonborn.esm:020143C3;Dragonborn.esm:0143C3
+Dwarven Ruins;;Mzinchaleft;;Skyrim.esm:0001628B;Skyrim.esm:01628B
+Dwarven Ruins;;Mzulft;;Skyrim.esm:0001628C;Skyrim.esm:01628C
+Dwarven Ruins;;Nchardak;Dragonborn;Dragonborn.esm:020143C9;Dragonborn.esm:0143C9
+Dwarven Ruins;;Raldbthar;;Skyrim.esm:00090595;Skyrim.esm:090595
+Dwarven Ruins;;Ruins of Rkund;;Skyrim.esm:000D3939;Skyrim.esm:0D3939
+Dwarven Ruins;;Tower of Mzark;;Skyrim.esm:000D30DA;Skyrim.esm:0D30DA
+Farms;;Brandy-Mug Farm;;Skyrim.esm:00016339;Skyrim.esm:016339
+Farms;;Goldenhills Plantation;AE;ccvsvsse004-beafarmer.esl:05000B63;ccvsvsse004-beafarmer.esl:000B63
+Farms;;Hlaalu Farm;;Skyrim.esm:00016355;Skyrim.esm:016355
+Farms;;Hollyfrost Farm;;Skyrim.esm:00016358;Skyrim.esm:016358
+Farms;;Katla's Farm;;Skyrim.esm:0001635E;Skyrim.esm:01635E
+Farms;;Merryfair Farm;;Skyrim.esm:000268FF;Skyrim.esm:0268FF
+Farms;;Old Attius Farm;Dragonborn;Dragonborn.esm:0201A562;Dragonborn.esm:01A562
+Forts;;Ashfallow Citadel;Dragonborn;Dragonborn.esm:020143D8;Dragonborn.esm:0143D8
+Forts;;Fort Frostmoth;Dragonborn;Dragonborn.esm:020143C4;Dragonborn.esm:0143C4
+Forts;;Highpoint Tower;Dragonborn;Dragonborn.esm:020143D9;Dragonborn.esm:0143D9
+Giant Camps;;Bleakwind Basin;;Skyrim.esm:00016211;Skyrim.esm:016211
+Giant Camps;;Blizzard Rest;;Skyrim.esm:00016214;Skyrim.esm:016214
+Giant Camps;;Broken Limb Camp;;Skyrim.esm:000ECF86;Skyrim.esm:0ECF86
+Giant Camps;;Cradlecrush Rock;;Skyrim.esm:00016225;Skyrim.esm:016225
+Giant Camps;;Guldun Rock;;Skyrim.esm:0001625C;Skyrim.esm:01625C
+Giant Camps;;Red Road Pass;;Skyrim.esm:000162A0;Skyrim.esm:0162A0
+Giant Camps;;Sleeping Tree Camp;;Skyrim.esm:000162B8;Skyrim.esm:0162B8
+Giant Camps;;Steamcrag Camp;;Skyrim.esm:0001623A;Skyrim.esm:01623A
+Giant Camps;;Stonehill Bluff;;Skyrim.esm:000162C1;Skyrim.esm:0162C1
+Giant Camps;;Talking Stone Camp;;Skyrim.esm:000162C3;Skyrim.esm:0162C3
+Giant Camps;;Tumble Arch Pass;;Skyrim.esm:000162C7;Skyrim.esm:0162C7
+Groves;;Ancestor Glade;Dawnguard;Dawnguard.esm:02004BA5;Dawnguard.esm:004BA5
+Groves;;Evergreen Grove;;Skyrim.esm:00016241;Skyrim.esm:016241
+Groves;;Giant's Grove;;Skyrim.esm:000D28B7;Skyrim.esm:0D28B7
+Groves;;Greenspring Hollow;;Skyrim.esm:00016269;Skyrim.esm:016269
+Groves;;Shrouded Grove;;Skyrim.esm:000162B1;Skyrim.esm:0162B1
+Groves;;Witchmist Grove;;Skyrim.esm:000E1B80;Skyrim.esm:0E1B80
+Guild Halls;;College of Winterhold;;Skyrim.esm:00046BDF;Skyrim.esm:046BDF
+Guild Halls;;Dark Brotherhood Sanctuary;;Skyrim.esm:0001C3B0;Skyrim.esm:01C3B0
+Guild Halls;;Dawnstar Sanctuary;;Skyrim.esm:0005E0A6;Skyrim.esm:05E0A6
+Guild Halls;;Sky Haven Temple;;Skyrim.esm:0001637C;Skyrim.esm:01637C
+Guild Halls;;Thieves Guild;;Skyrim.esm:00105F3A;Skyrim.esm:105F3A
+Imperial Towers;;Abandoned Prison;;Skyrim.esm:000ECF49;Skyrim.esm:0ECF49
+Imperial Towers;;Falkreath Watchtower;;Skyrim.esm:0004788C;Skyrim.esm:04788C
+Imperial Towers;;Pinefrost Tower;;Skyrim.esm:000EF0BA;Skyrim.esm:0EF0BA
+Imperial Towers;;Refugees' Rest;;Skyrim.esm:000EF570;Skyrim.esm:0EF570
+Imperial Towers;;Rift Watchtower;;Skyrim.esm:000D3930;Skyrim.esm:0D3930
+Imperial Towers;;Shor's Watchtower;;Skyrim.esm:000D3934;Skyrim.esm:0D3934
+Imperial Towers;;Snowpoint Beacon;;Skyrim.esm:000C2EF6;Skyrim.esm:0C2EF6
+Imperial Towers;;Stendarr's Beacon;;Skyrim.esm:00108A58;Skyrim.esm:108A58
+Imperial Towers;;Whitewatch Tower;;Skyrim.esm:000DD99A;Skyrim.esm:0DD99A
+Imperial Towers;;Widow's Watch Ruins;;Skyrim.esm:000EF0A7;Skyrim.esm:0EF0A7
+Inns;;Nightgate Inn;;Skyrim.esm:00017785;Skyrim.esm:017785
+Inns;;Old Hroldan Inn;;Skyrim.esm:000177C3;Skyrim.esm:0177C3
+Landmarks;;Altar of Thrond;Dragonborn;Dragonborn.esm:020143BD;Dragonborn.esm:0143BD
+Landmarks;;Bard's Leap Summit;;Skyrim.esm:0001620E;Skyrim.esm:01620E
+Landmarks;;Brodir Grove;Dragonborn;Dragonborn.esm:020143C0;Dragonborn.esm:0143C0
+Landmarks;;Deep Folk Crossing;;Skyrim.esm:000B238F;Skyrim.esm:0B238F
+Landmarks;;Frykte Peak;Dragonborn;Dragonborn.esm:0203A2CB;Dragonborn.esm:03A2CB
+Landmarks;;Gjukar's Monument;;Skyrim.esm:000DED8E;Skyrim.esm:0DED8E
+Landmarks;;Horker Island;Dragonborn;Dragonborn.esm:020143C7;Dragonborn.esm:0143C7
+Landmarks;;Hvitkald Peak;Dragonborn;Dragonborn.esm:020365F1;Dragonborn.esm:0365F1
+Landmarks;;Mortrag Peak;Dragonborn;Dragonborn.esm:0203A2C9;Dragonborn.esm:03A2C9
+Landmarks;;Mount Moesring;Dragonborn;Dragonborn.esm:0203A2C7;Dragonborn.esm:03A2C7
+Landmarks;;Orphan Rock;;Skyrim.esm:00016292;Skyrim.esm:016292
+Landmarks;;Reachwind Eyrie;;Skyrim.esm:000B23A3~Skyrim.esm:000F5FDE;Skyrim.esm:0B23A3
+Landmarks;;Ruins of Bthalft;;Skyrim.esm:000D393C;Skyrim.esm:0D393C
+Landmarks;;Stalhrim Source;Dragonborn;Dragonborn.esm:020296E0;Dragonborn.esm:0296E0
+Landmarks;;Throat of the World;;Skyrim.esm:000162C4;Skyrim.esm:0162C4
+Landmarks;;Weynon Stones;;Skyrim.esm:000BC0AA;Skyrim.esm:0BC0AA
+Lighthouses;;Frostflow Lighthouse;;Skyrim.esm:00016253;Skyrim.esm:016253
+Lighthouses;;Solitude Lighthouse;;Skyrim.esm:000C016D;Skyrim.esm:0C016D
+Military Camps;Imperial Legion;Eastmarch Imperial Camp;Alternative;Skyrim.esm:00095A08;Skyrim.esm:095A08
+Military Camps;Imperial Legion;Falkreath Imperial Camp;Alternative;Skyrim.esm:00016283;Skyrim.esm:016283
+Military Camps;Imperial Legion;Hjaalmarch Imperial Camp;Alternative;Skyrim.esm:00016279;Skyrim.esm:016279
+Military Camps;Imperial Legion;Pale Imperial Camp;Alternative;Skyrim.esm:0001627B;Skyrim.esm:01627B
+Military Camps;Imperial Legion;Reach Imperial Camp;Alternative;Skyrim.esm:00016277;Skyrim.esm:016277
+Military Camps;Imperial Legion;Rift Imperial Camp;Alternative;Skyrim.esm:00016281;Skyrim.esm:016281
+Military Camps;Imperial Legion;Whiterun Imperial Camp;Alternative;Skyrim.esm:00016284;Skyrim.esm:016284
+Military Camps;Imperial Legion;Winterhold Imperial Camp;Alternative;Skyrim.esm:0001627D;Skyrim.esm:01627D
+Military Camps;Stormcloaks;Falkreath Stormcloak Camp;Alternative;Skyrim.esm:00016282;Skyrim.esm:016282
+Military Camps;Stormcloaks;Haafingar Stormcloak Camp;Alternative;Skyrim.esm:00094F96;Skyrim.esm:094F96
+Military Camps;Stormcloaks;Hjaalmarch Stormcloak Camp;Alternative;Skyrim.esm:0001627A;Skyrim.esm:01627A
+Military Camps;Stormcloaks;Pale Stormcloak Camp;Alternative;Skyrim.esm:0001627C;Skyrim.esm:01627C
+Military Camps;Stormcloaks;Reach Stormcloak Camp;Alternative;Skyrim.esm:00016276;Skyrim.esm:016276
+Military Camps;Stormcloaks;Rift Stormcloak Camp;Alternative;Skyrim.esm:00016280;Skyrim.esm:016280
+Military Camps;Stormcloaks;Whiterun Stormcloak Camp;Alternative;Skyrim.esm:00095885;Skyrim.esm:095885
+Military Camps;Stormcloaks;Winterhold Stormcloak Camp;Alternative;Skyrim.esm:0001627E;Skyrim.esm:01627E
+Military Forts;;Bloodlet Throne;;Skyrim.esm:00016EB2;Skyrim.esm:016EB2
+Military Forts;;Broken Tower Redoubt;;Skyrim.esm:0001621A;Skyrim.esm:01621A
+Military Forts;;Cracked Tusk Keep;;Skyrim.esm:0001625B;Skyrim.esm:01625B
+Military Forts;;Darklight Tower;;Skyrim.esm:0001622A;Skyrim.esm:01622A
+Military Forts;;Driftshade Refuge;;Skyrim.esm:0001623B;Skyrim.esm:01623B
+Military Forts;;Faldar's Tooth;;Skyrim.esm:00016242;Skyrim.esm:016242
+Military Forts;;Fellglow Keep;;Skyrim.esm:00016244;Skyrim.esm:016244
+Military Forts;;Fort Amol;;Skyrim.esm:00016249;Skyrim.esm:016249
+Military Forts;;Fort Dawnguard;Dawnguard;Dawnguard.esm:00013F21~Dawnguard.esm:0000FC6C;Dawnguard.esm:013F21
+Military Forts;;Fort Dunstad;;Skyrim.esm:0001624B;Skyrim.esm:01624B
+Military Forts;;Fort Fellhammer;;Skyrim.esm:0001624C;Skyrim.esm:01624C
+Military Forts;;Fort Greenwall;;Skyrim.esm:0001624D;Skyrim.esm:01624D
+Military Forts;;Fort Greymoor;;Skyrim.esm:0001624A;Skyrim.esm:01624A
+Military Forts;;Fort Hraggstad;;Skyrim.esm:0003F510;Skyrim.esm:03F510
+Military Forts;;Fort Kastav;;Skyrim.esm:0001624F;Skyrim.esm:01624F
+Military Forts;;Fort Neugrad;;Skyrim.esm:00016250;Skyrim.esm:016250
+Military Forts;;Fort Snowhawk;;Skyrim.esm:00016251;Skyrim.esm:016251
+Military Forts;;Fort Sungard;;Skyrim.esm:00016252;Skyrim.esm:016252
+Military Forts;;Gallows Rock;;Skyrim.esm:00016254;Skyrim.esm:016254
+Military Forts;;Harmugstahl;;Skyrim.esm:00016262;Skyrim.esm:016262
+Military Forts;;High Hrothgar;;Skyrim.esm:00016352;Skyrim.esm:016352
+Military Forts;;Ilinalta's Deep;;Skyrim.esm:0001626A;Skyrim.esm:01626A
+Military Forts;;Mistwatch;;Skyrim.esm:00016286;Skyrim.esm:016286
+Military Forts;;Morvunskar;;Skyrim.esm:00016288;Skyrim.esm:016288
+Military Forts;;Nightcaller Temple;;Skyrim.esm:00017082;Skyrim.esm:017082
+Military Forts;;Northwatch Keep;;Skyrim.esm:00016290;Skyrim.esm:016290
+Military Forts;;Treva's Watch;;Skyrim.esm:000162C6;Skyrim.esm:0162C6
+Military Forts;;Western Watchtower;;Skyrim.esm:000DB889;Skyrim.esm:0DB889
+Mines;;Bilegulch Mine;;Skyrim.esm:00016275;Skyrim.esm:016275
+Mines;;Broken Tusk Mine;Dragonborn;Dragonborn.esm:020143D4;Dragonborn.esm:0143D4
+Mines;;Damphall Mine;Dragonborn;Dragonborn.esm:020296DE;Dragonborn.esm:0296DE
+Mines;;Embershard Mine;;Skyrim.esm:000B6CDF;Skyrim.esm:0B6CDF
+Mines;;Gloombound Mine;;Skyrim.esm:00016349;Skyrim.esm:016349
+Mines;;Kolskeggr Mine;;Skyrim.esm:0002051D;Skyrim.esm:02051D
+Mines;;Left Hand Mine;;Skyrim.esm:00016364;Skyrim.esm:016364
+Mines;;Lost Prospect Mine;;Skyrim.esm:000D3938;Skyrim.esm:0D3938
+Mines;;Northwind Mine;;Skyrim.esm:000FDBDE;Skyrim.esm:0FDBDE
+Mines;;Whistling Mine;;Skyrim.esm:00016385;Skyrim.esm:016385
+Nordic Ruins;;Angarvunde;;Skyrim.esm:00015D51;Skyrim.esm:015D51
+Nordic Ruins;;Ansilvund;;Skyrim.esm:00015D56;Skyrim.esm:015D56
+Nordic Ruins;;Arcwind Point;;Skyrim.esm:000F5FEF;Skyrim.esm:0F5FEF
+Nordic Ruins;;Bleak Falls Barrow;;Skyrim.esm:00016232;Skyrim.esm:016232
+Nordic Ruins;;Bloodskal Barrow;Dragonborn;Dragonborn.esm:020143BF;Dragonborn.esm:0143BF
+Nordic Ruins;;Champion's Rest;AE;ccbgssse016-umbra.esm:0200CD93;ccbgssse016-umbra.esm:00CD93
+Nordic Ruins;;Dead Men's Respite;;Skyrim.esm:0001622E;Skyrim.esm:01622E
+Nordic Ruins;;Deepwood Redoubt;;Skyrim.esm:0001622F;Skyrim.esm:01622F
+Nordic Ruins;;Dustman's Cairn;;Skyrim.esm:000F5B8D;Skyrim.esm:0F5B8D
+Nordic Ruins;;Folgunthur;;Skyrim.esm:00016246;Skyrim.esm:016246
+Nordic Ruins;;Forelhost;;Skyrim.esm:00016247;Skyrim.esm:016247
+Nordic Ruins;;Frostmere Crypt;;Skyrim.esm:000162C2;Skyrim.esm:0162C2
+Nordic Ruins;;Geirmund's Hall;;Skyrim.esm:00016255;Skyrim.esm:016255
+Nordic Ruins;;Gyldenhul Barrow;Dragonborn;Dragonborn.esm:020143C6;Dragonborn.esm:0143C6
+Nordic Ruins;;Hag Rock Redoubt;;Skyrim.esm:0001625E;Skyrim.esm:01625E
+Nordic Ruins;;Hag's End;;Skyrim.esm:0001625F;Skyrim.esm:01625F
+Nordic Ruins;;High Gate Ruins;;Skyrim.esm:00016263;Skyrim.esm:016263
+Nordic Ruins;;Hillgrund's Tomb;;Skyrim.esm:000162CB;Skyrim.esm:0162CB
+Nordic Ruins;;Ironbind Barrow;;Skyrim.esm:0003F076;Skyrim.esm:03F076
+Nordic Ruins;;Kolbjorn Barrow;Dragonborn;Dragonborn.esm:020143CC;Dragonborn.esm:0143CC
+Nordic Ruins;;Korvanjund;;Skyrim.esm:00016224;Skyrim.esm:016224
+Nordic Ruins;;Labyrinthian;;Skyrim.esm:0001626E;Skyrim.esm:01626E
+Nordic Ruins;;Lost Valley Redoubt;;Skyrim.esm:00016274;Skyrim.esm:016274
+Nordic Ruins;;Moldering Ruins;Dawnguard;Dawnguard.esm:0200D0AE;Dawnguard.esm:00D0AE
+Nordic Ruins;;North Shriekwind Bastion;;Skyrim.esm:000A0E46;Skyrim.esm:0A0E46
+Nordic Ruins;;Ragnvald;;Skyrim.esm:0001629A;Skyrim.esm:01629A
+Nordic Ruins;;Rannveig's Fast;;Skyrim.esm:0001629B;Skyrim.esm:01629B
+Nordic Ruins;;Saarthal;;Skyrim.esm:000162A5;Skyrim.esm:0162A5
+Nordic Ruins;;Shroud Hearth Barrow;;Skyrim.esm:0006CCC8;Skyrim.esm:06CCC8
+Nordic Ruins;;Silent Moons Camp;;Skyrim.esm:000162B4;Skyrim.esm:0162B4
+Nordic Ruins;;Silverdrift Lair;;Skyrim.esm:000162B5;Skyrim.esm:0162B5
+Nordic Ruins;;Sivdur's Respite;AE;ccbgssse005-goldbrand.esl:03000B86;ccbgssse005-goldbrand.esl:000B86
+Nordic Ruins;;Snow Veil Sanctum;;Skyrim.esm:0002DDD1;Skyrim.esm:02DDD1
+Nordic Ruins;;South Shriekwind Bastion;;Skyrim.esm:000B83C8;Skyrim.esm:0B83C8
+Nordic Ruins;;Twilight Sepulcher;;Skyrim.esm:00016216;Skyrim.esm:016216
+Nordic Ruins;;Ustengrav;;Skyrim.esm:0001621F;Skyrim.esm:01621F
+Nordic Ruins;;Vahlok's Tomb;Dragonborn;Dragonborn.esm:020143CB;Dragonborn.esm:0143CB
+Nordic Ruins;;Valthume;;Skyrim.esm:0008D5D6;Skyrim.esm:08D5D6
+Nordic Ruins;;Volskygge;;Skyrim.esm:000162CA;Skyrim.esm:0162CA
+Nordic Ruins;;Volunruud;;Skyrim.esm:00016264;Skyrim.esm:016264
+Nordic Ruins;;White Ridge Barrow;Dragonborn;Dragonborn.esm:020143CD;Dragonborn.esm:0143CD
+Nordic Ruins;;Yngol Barrow;;Skyrim.esm:00016271;Skyrim.esm:016271
+Nordic Ruins;;Ysgramor's Tomb;;Skyrim.esm:000162D2;Skyrim.esm:0162D2
+Nordic Towers;;Bannermist Tower;;Skyrim.esm:0004781E;Skyrim.esm:04781E
+Nordic Towers;;Bleakwind Bluff;;Skyrim.esm:000BB47C;Skyrim.esm:0BB47C
+Nordic Towers;;Cradle Stone Tower;;Skyrim.esm:000B23A1;Skyrim.esm:0B23A1
+Nordic Towers;;Dead Crone Rock;;Skyrim.esm:0001622D;Skyrim.esm:01622D
+Nordic Towers;;Nilheim;;Skyrim.esm:0001628F;Skyrim.esm:01628F
+Nordic Towers;;Peak's Shade Tower;;Skyrim.esm:00047880;Skyrim.esm:047880
+Nordic Towers;;Sundered Towers;;Skyrim.esm:000B6295;Skyrim.esm:0B6295
+Nordic Towers;;Valtheim Towers;;Skyrim.esm:000162C9;Skyrim.esm:0162C9
+Orc Strongholds;;Dushnikh Yal;;Skyrim.esm:0001623E;Skyrim.esm:01623E
+Orc Strongholds;;Largashbur;;Skyrim.esm:0001626F;Skyrim.esm:01626F
+Orc Strongholds;;Mor Khazgur;;Skyrim.esm:00016287;Skyrim.esm:016287
+Orc Strongholds;;Narzulbur;;Skyrim.esm:0001628D;Skyrim.esm:01628D
+Passes;;Forgotten Vale;Dawnguard;Dawnguard.esm:020088E0;Dawnguard.esm:0088E0
+Passes;;Moesring Pass;Dragonborn;Dragonborn.esm:020143CE;Dragonborn.esm:0143CE
+Passes;;Wayward Pass;;Skyrim.esm:000C2EFA;Skyrim.esm:0C2EFA
+Player Housing;;Bloodchill Cavern;AE;cceejsse005-cave.esm:05127259;cceejsse005-cave.esm:127259
+Player Housing;;Heljarchen Hall;Hearthfire;HearthFires.esm:02010DE8;HearthFires.esm:010DE8
+Player Housing;;Hendraheim;AE;cceejsse004-hall.esl:05000AFF;cceejsse004-hall.esl:000AFF
+Player Housing;;Lakeview Manor;Hearthfire;HearthFires.esm:020030AA;HearthFires.esm:0030AA
+Player Housing;;Myrwatch;AE;cceejsse002-tower.esl:05000FA2;cceejsse002-tower.esl:000FA2
+Player Housing;;Tundra Homestead;AE;cceejsse001-hstead.esm:05000B8A;cceejsse001-hstead.esm:000B8A
+Player Housing;;Windstad Manor;Hearthfire;HearthFires.esm:0200B8B0;HearthFires.esm:00B8B0
+Ruins;;Four Skull Lookout;;Skyrim.esm:000B23A7;Skyrim.esm:0B23A7
+Ruins;;Hamvir's Rest;;Skyrim.esm:000EE79C;Skyrim.esm:0EE79C
+Ruins;;Journeyman's Nook;;Skyrim.esm:000EF549;Skyrim.esm:0EF549
+Ruins;;Kjenstag Ruins;;Skyrim.esm:000C2EEF;Skyrim.esm:0C2EEF
+Ruins;;Lost Valkygg;;Skyrim.esm:000EAA63;Skyrim.esm:0EAA63
+Ruins;;North Skybound Watch;;Skyrim.esm:0004B6EB;Skyrim.esm:04B6EB
+Ruins;;Roadside Ruins;;Skyrim.esm:00047875;Skyrim.esm:047875
+Ruins;;Skytemple Ruins;;Skyrim.esm:000EF0AE;Skyrim.esm:0EF0AE
+Ruins;;Snowclad Ruins;Dragonborn;Dragonborn.esm:020247C8;Dragonborn.esm:0247C8
+Ruins;;South Skybound Watch;;Skyrim.esm:000479BB;Skyrim.esm:0479BB
+Ruins;;Windward Ruins;;Skyrim.esm:000C2EEC;Skyrim.esm:0C2EEC
+Ruins;;Yorgrim Overlook;;Skyrim.esm:000C33FF;Skyrim.esm:0C33FF
+Settlements;;Black-Briar Lodge;;Skyrim.esm:000A7CE5;Skyrim.esm:0A7CE5
+Settlements;;Darkwater Crossing;;Skyrim.esm:00017732;Skyrim.esm:017732
+Settlements;;Goldenglow Estate;;Skyrim.esm:0001A710;Skyrim.esm:01A710
+Settlements;;Honningbrew Meadery;;Skyrim.esm:00038593;Skyrim.esm:038593
+Settlements;;Kynesgrove;;Skyrim.esm:000177A1;Skyrim.esm:0177A1
+Settlements;;Stonehills;;Skyrim.esm:000177E4;Skyrim.esm:0177E4
+Settlements;;Thalmor Embassy;;Skyrim.esm:00033E45;Skyrim.esm:033E45
+Settlements;;Thirsk Mead Hall;Dragonborn;Dragonborn.esm:020143E9;Dragonborn.esm:0143E9
+Shacks;;Abandoned Lodge;Dragonborn;Dragonborn.esm:02017B68;Dragonborn.esm:017B68
+Shacks;;Abandoned Shack;;Skyrim.esm:0005254D;Skyrim.esm:05254D
+Shacks;;Alchemist's Shack;;Skyrim.esm:000D3931;Skyrim.esm:0D3931
+Shacks;;Angi's Camp;;Skyrim.esm:000CF27D;Skyrim.esm:0CF27D
+Shacks;;Anise's Cabin;;Skyrim.esm:000D9531;Skyrim.esm:0D9531
+Shacks;;Cliffside Retreat;;Skyrim.esm:000B238B;Skyrim.esm:0B238B
+Shacks;;Crabber's Shanty;;Skyrim.esm:000E66A7;Skyrim.esm:0E66A7
+Shacks;;Drelas' Cottage;;Skyrim.esm:000E66AD;Skyrim.esm:0E66AD
+Shacks;;Froki's Shack;;Skyrim.esm:000D392D;Skyrim.esm:0D392D
+Shacks;;Hall of the Vigilant;;Skyrim.esm:000C342A;Skyrim.esm:0C342A
+Shacks;;Hrodulf's House;Dragonborn;Dragonborn.esm:020143D6;Dragonborn.esm:0143D6
+Shacks;;Hunter's Rest;;Skyrim.esm:000F52B2;Skyrim.esm:0F52B2
+Shacks;;Ironback Hideout;;Skyrim.esm:000EF543;Skyrim.esm:0EF543
+Shacks;;Lund's Hut;;Skyrim.esm:000E66A3;Skyrim.esm:0E66A3
+Shacks;;Meeko's Shack;;Skyrim.esm:000F6F11;Skyrim.esm:0F6F11
+Shacks;;Pinewatch;;Skyrim.esm:00016295;Skyrim.esm:016295
+Shacks;;Ramshackle Trading Post;Dragonborn;Dragonborn.esm:02034EE4;Dragonborn.esm:034EE4
+Shacks;;Riverside Shack;;Skyrim.esm:000ECF4F;Skyrim.esm:0ECF4F
+Shacks;;Traitor's Post;;Skyrim.esm:000C2EE9;Skyrim.esm:0C2EE9
+Shipwrecks;;Dainty Sload;;Skyrim.esm:0007BC2D;Skyrim.esm:07BC2D
+Shipwrecks;;Hela's Folly;;Skyrim.esm:000162AC;Skyrim.esm:0162AC
+Shipwrecks;;Orphan's Tear;;Skyrim.esm:000162B0;Skyrim.esm:0162B0
+Shipwrecks;;Pilgrim's Trench;;Skyrim.esm:000162AD;Skyrim.esm:0162AD
+Shipwrecks;;The Katariah;;Skyrim.esm:000C4D20;Skyrim.esm:0C4D20
+Shipwrecks;;Wreck Of The Brinehammer;;Skyrim.esm:000162AB;Skyrim.esm:0162AB
+Shipwrecks;;Wreck of the Icerunner;;Skyrim.esm:000162AA;Skyrim.esm:0162AA
+Shipwrecks;;Wreck of The Pride of Tel Vos;;Skyrim.esm:000162AE;Skyrim.esm:0162AE
+Shipwrecks;;Wreck of the Strident Squall;Dragonborn;Dragonborn.esm:020143CF;Dragonborn.esm:0143CF
+Shipwrecks;;Wreck of the Winter War;;Skyrim.esm:000162AF;Skyrim.esm:0162AF
+Stables;;Markarth Stables;;Skyrim.esm:000E962F;Skyrim.esm:0E962F
+Stables;;Riften Stables;;Skyrim.esm:00096A46;Skyrim.esm:096A46
+Stables;;Whiterun Stables;;Skyrim.esm:00072879;Skyrim.esm:072879
+Stables;;Windhelm Stables;;Skyrim.esm:0009846F;Skyrim.esm:09846F
+Standing Stones;;The Apprentice Stone;;Skyrim.esm:0001BAB9;Skyrim.esm:01BAB9
+Standing Stones;;The Atronach Stone;;Skyrim.esm:000E0F4C;Skyrim.esm:0E0F4C
+Standing Stones;;The Guardian Stones;;Skyrim.esm:0001BABD;Skyrim.esm:01BABD
+Standing Stones;;The Lady Stone;;Skyrim.esm:000DED90;Skyrim.esm:0DED90
+Standing Stones;;The Lord Stone;;Skyrim.esm:000E0F47;Skyrim.esm:0E0F47
+Standing Stones;;The Lover Stone;;Skyrim.esm:0001BABB;Skyrim.esm:01BABB
+Standing Stones;;The Ritual Stone;;Skyrim.esm:000DD9D5;Skyrim.esm:0DD9D5
+Standing Stones;;The Serpent Stone;;Skyrim.esm:000E0F69;Skyrim.esm:0E0F69
+Standing Stones;;The Shadow Stone;;Skyrim.esm:000D3935;Skyrim.esm:0D3935
+Standing Stones;;The Steed Stone;;Skyrim.esm:0001BAC0;Skyrim.esm:01BAC0
+Standing Stones;;The Tower Stone;;Skyrim.esm:000E0ED5;Skyrim.esm:0E0ED5
+Temples;;Temple of Miraak;Dragonborn;Dragonborn.esm:020143CA;Dragonborn.esm:0143CA
+Towns;;Dragon Bridge;;Skyrim.esm:00017753;Skyrim.esm:017753
+Towns;;Helgen;;Skyrim.esm:00017780;Skyrim.esm:017780
+Towns;;Ivarstead;;Skyrim.esm:00017791;Skyrim.esm:017791
+Towns;;Karthwasten;;Skyrim.esm:0001779A;Skyrim.esm:01779A
+Towns;;Riverwood;;Skyrim.esm:000162A4;Skyrim.esm:0162A4
+Towns;;Rorikstead;;Skyrim.esm:000177CC;Skyrim.esm:0177CC
+Towns;;Shor's Stone;;Skyrim.esm:000177D7;Skyrim.esm:0177D7
+Towns;;Skaal Village;Dragonborn;Dragonborn.esm:020143E2;Dragonborn.esm:0143E2
+Towns;;Tel Mithryn;Dragonborn;Dragonborn.esm:020143E8;Dragonborn.esm:0143E8
+Wheat Mills;;Battle-Born Farm;;Skyrim.esm:00016332;Skyrim.esm:016332
+Wheat Mills;;Chillfurrow Farm;;Skyrim.esm:0001633C;Skyrim.esm:01633C
+Wheat Mills;;Loreius Farm;;Skyrim.esm:00016367;Skyrim.esm:016367
+Wheat Mills;;Pelagia Farm;;Skyrim.esm:00016373;Skyrim.esm:016373
+Wheat Mills;;Salvius Farm;;Skyrim.esm:00016376;Skyrim.esm:016376
+Wheat Mills;;Sarethi Farm;;Skyrim.esm:00016379;Skyrim.esm:016379
+Wheat Mills;;Snow-Shod Farm;;Skyrim.esm:0001634C;Skyrim.esm:01634C
+Wood Mills;;Anga's Mill;;Skyrim.esm:000162D6;Skyrim.esm:0162D6
+Wood Mills;;Half-Moon Mill;;Skyrim.esm:00016370;Skyrim.esm:016370
+Wood Mills;;Heartwood Mill;;Skyrim.esm:0001634F;Skyrim.esm:01634F
+Wood Mills;;Mixwater Mill;;Skyrim.esm:0001636D;Skyrim.esm:01636D
+Wood Mills;;Solitude Sawmill;;Skyrim.esm:00016382;Skyrim.esm:016382
