@@ -1,0 +1,56 @@
+/* search results: group headers, summary line, empty state, highlighted matches */
+.res-h{
+  display:none;
+  align-items:center;
+  gap:10px;
+  margin:0 0 12px;
+  padding:0 5px;
+  cursor:var(--cur-hand);
+  width:max-content;
+  max-width:100%;
+  user-select:none
+}
+body.searching .res-h{display:flex}
+.res-h .n{
+  letter-spacing:.5px;
+  line-height:1;
+  padding:4px 8px;
+  border-radius:1px;
+  font-family:var(--f-ui);
+  font-weight:600;
+  font-size:12.5px;
+  background:var(--nh-act);
+  color:var(--nh-gold-hi)
+}
+.res-h:hover .nm{color:var(--nh-gold)}
+.res-h .nm{text-transform:uppercase;transition:color .2s;font-family:var(--f-title);font-size:16px}
+body:where(.theme-parchment) .res-h .n{letter-spacing:1.1px}
+body.searching .res-sum.has{display:block}
+.res-sum{display:none;text-align:center;margin:-10px 0 20px;color:var(--nh-dim);font-size:14px}
+.res-sum b{color:var(--nh-gold-hi)}
+.empty.show{display:flex}
+.empty{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  padding:34px 20px;
+  margin-bottom:24px;
+  text-align:center;
+  border:1px dashed var(--nh-line2);
+  background:color-mix(in srgb,var(--nh-panel) 55%,transparent)
+}
+:is(.empty,.pg-empty) .ic{width:42px;height:42px;opacity:.85;color:var(--nh-gold)}
+:is(.empty,.pg-empty) .t{text-transform:uppercase;font-family:var(--f-title);font-weight:600;letter-spacing:.14em;color:var(--nh-ink)}
+body:where(.theme-parchment) .empty{background-color:rgba(221,203,162,.8)}
+.rt .hl{fill:none;stroke:#fff;stroke-width:1;stroke-linecap:round;opacity:0}
+.rt.on .hl{opacity:.75}
+mark.hl{padding:0 1px;color:var(--nh-gold-hi);border-radius:1px}
+body:where(:not(.theme-parchment)) mark.hl{
+  background:color-mix(in srgb,var(--nh-gold) 28%,transparent);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--nh-gold) 35%,transparent)
+}
+body:where(.theme-parchment) mark.hl{background:rgba(196,123,92,.28);box-shadow:0 0 0 1px rgba(138,36,23,.3)}
+.res-h:hover .go{opacity:1;transform:none}
+.res-h .go{font-size:12px;opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .2s;color:var(--nh-dim)}
+

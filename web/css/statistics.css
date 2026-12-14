@@ -1,0 +1,92 @@
+/* statistics page: top tiles and the two-column list */
+.stx{padding:4px 0 40px}
+.stx .sheet{background:var(--nh-panel)}
+.stx .top{margin:0 0 26px;text-align:center}
+.stx .top .t{
+  font-family:var(--f-title);
+  font-size:32px;
+  font-weight:600;
+  letter-spacing:.24em;
+  padding-left:.24em;
+  text-transform:uppercase;
+  line-height:1;
+  color:var(--nh-head,var(--nh-ink));
+  cursor:var(--cur-hand,pointer)
+}
+.stx .h{display:flex;align-items:center;justify-content:center;gap:16px;margin:30px 0 14px}
+.stx .h span{font-family:var(--f-title);font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:var(--nh-head,var(--nh-ink))}
+.stx .canvas{padding:8px 40px 30px}
+.stx .list{columns:2;column-gap:56px}
+.stx .row{display:flex;align-items:baseline;break-inside:avoid;padding:5px 0}
+.stx .row .k{font-size:19px;overflow-wrap:anywhere}
+@media(min-width:1400px){
+  .stx .row .k{font-size:calc(19px / 1.05)}
+}
+.stx .row .v{
+  font-family:var(--f-ui);
+  font-weight:600;
+  font-size:16.5px;
+  color:var(--nh-ink);
+  font-variant-numeric:lining-nums tabular-nums;
+  white-space:nowrap
+}
+.stx .row .v.zero{color:var(--nh-dim)}
+.stx .none{padding:40px 0;text-align:center;font-family:var(--f-ui);font-size:15px;letter-spacing:.06em;color:var(--nh-dim)}
+body:where(:not(.theme-parchment)) .stx .top .t{color:color-mix(in srgb,var(--nh-head) 75%,var(--nh-dim))}
+body:where(.theme-parchment) .stx .sheet{
+  background:rgba(221,203,162,.80);
+  box-shadow:inset 0 0 0 1px var(--nh-line),inset 0 0 0 4px transparent,inset 0 0 0 5px var(--nh-line)
+}
+.ste-st{
+  position:absolute;
+  top:-4px;
+  right:0;
+  width:30px;
+  height:30px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:var(--cur-hand,pointer);
+  user-select:none;
+  color:var(--nh-gold);
+  border:1px solid color-mix(in srgb,var(--nh-brz,var(--nh-dim)) 70%,transparent);
+  background:transparent;
+  transition:background .15s
+}
+.ste-st svg{width:17px;height:17px}
+.ste-st:hover{background:color-mix(in srgb,var(--nh-gold) 12%,transparent)}
+.ste-st.on{background:color-mix(in srgb,var(--nh-gold) 16%,transparent)}
+.stx .fav{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:30px}
+.stx .tile{padding:16px 18px 15px;text-align:center}
+.stx .tile .k{
+  font-family:var(--f-ui);
+  font-size:12.5px;
+  font-weight:600;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:color-mix(in srgb,var(--nh-dim) 65%,var(--nh-ink))
+}
+.stx .tile .v{margin-top:6px;font-size:21px;line-height:1.2;overflow-wrap:anywhere}
+.stx .tile .n{
+  margin-top:3px;
+  font-family:var(--f-ui);
+  font-size:14px;
+  letter-spacing:.04em;
+  color:color-mix(in srgb,var(--nh-faint) 60%,var(--nh-dim));
+  font-variant-numeric:lining-nums tabular-nums
+}
+.stx .tile .i{color:var(--nh-gold);display:inline-block;width:15px;height:15px;vertical-align:-2px;margin-right:6px}
+.stx .tile .i svg{width:100%;height:100%}
+body:where(.theme-parchment) .stx .tile .k{color:color-mix(in srgb,var(--nh-dim) 80%,var(--nh-ink))}
+body:where(.theme-parchment) .stx .tile .n{color:#5a4730}
+.stx .top .row2{display:flex;align-items:center;justify-content:center;gap:22px}
+.stx .row .ld{
+  flex:1;
+  min-width:18px;
+  margin:0 10px;
+  height:0;
+  transform:translateY(-5px);
+  border-bottom:1px solid color-mix(in srgb,var(--nh-dim) 40%,transparent)
+}
+
+

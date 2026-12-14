@@ -1,0 +1,31 @@
+/* reserve digits for barlow in mixed title text */
+@font-face{font-family:'STE Digits';src:url(fonts/barlow-sc-400.woff) format('woff');font-weight:400;font-display:block;unicode-range:U+0030-0039}
+@font-face{font-family:'STE Detail Digits';src:url(fonts/barlow-sc-500.woff) format('woff');font-weight:500;font-display:block;unicode-range:U+0030-0039}
+@font-face{font-family:'Tracker Title';src:url(fonts/tracker-title-400.woff) format('woff');font-weight:400;font-display:block}
+@font-face{font-family:'Tracker Title';src:url(fonts/tracker-title-500.woff) format('woff');font-weight:500;font-display:block}
+@font-face{font-family:'Tracker Title';src:url(fonts/tracker-title-600.woff) format('woff');font-weight:600;font-display:block}
+@font-face{font-family:'Tracker Title';src:url(fonts/tracker-title-700.woff) format('woff');font-weight:700;font-display:block}
+@font-face{font-family:'Barlow SC';src:url(fonts/barlow-sc-400.woff) format('woff');font-weight:400;font-display:block}
+@font-face{font-family:'Barlow SC';src:url(fonts/barlow-sc-500.woff) format('woff');font-weight:500;font-display:block}
+@font-face{font-family:'Barlow SC';src:url(fonts/barlow-sc-600.woff) format('woff');font-weight:600;font-display:block}
+@font-face{font-family:'Barlow SC';src:url(fonts/barlow-sc-400-cyrillic.woff) format('woff');font-weight:400;font-display:block;unicode-range:U+0400-045F,U+0490-0491,U+2116;size-adjust:95.8%}
+@font-face{font-family:'Barlow SC';src:url(fonts/barlow-sc-500-cyrillic.woff) format('woff');font-weight:500;font-display:block;unicode-range:U+0400-045F,U+0490-0491,U+2116;size-adjust:95.8%}
+@font-face{font-family:'Barlow SC';src:url(fonts/barlow-sc-600-cyrillic.woff) format('woff');font-weight:600;font-display:block;unicode-range:U+0400-045F,U+0490-0491,U+2116;size-adjust:95.8%}
+@font-face{font-family:'Crimson Text';src:url(fonts/crimson-text-400.woff) format('woff');font-weight:400;font-display:block}
+@font-face{font-family:'Crimson Text';src:url(fonts/crimson-text-600.woff) format('woff');font-weight:600;font-display:block}
+@font-face{font-family:'Crimson Text';src:url(fonts/crimson-pro-400-ext.woff) format('woff');font-weight:400;font-display:block;unicode-range:U+0100-017F}
+@font-face{font-family:'Crimson Text';src:url(fonts/crimson-pro-600-ext.woff) format('woff');font-weight:600;font-display:block;unicode-range:U+0100-017F}
+@font-face{font-family:'STE Cyrillic Serif';src:url(fonts/ste-cyrillic-serif-400.woff) format('woff');font-weight:400;font-display:block;size-adjust:88%}
+@font-face{font-family:'STE Title Text';src:url(fonts/tracker-title-400.woff) format('woff');font-weight:400;font-display:block;size-adjust:89%;unicode-range:U+0000-002F,U+003A-10FFFF}
+@font-face{font-family:'STE Title Strut';src:url(fonts/tracker-title-400.woff) format('woff');font-weight:400;font-display:block;size-adjust:89%;unicode-range:U+0020}
+
+/* animations */
+@keyframes preFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes preFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes preShine{from{background-position:-60px 0}to{background-position:calc(100% + 60px) 0}}
+@keyframes preSpin{to{transform:rotate(360deg)}}
+@keyframes prePop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes fpop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes nhWake{0%{box-shadow:inset 0 0 0 1px var(--nh-line)}40%{box-shadow:inset 0 0 0 1px var(--nh-gold-hi),0 0 16px color-mix(in srgb,var(--nh-gold) 35%,transparent)}100%{box-shadow:inset 0 0 0 1px var(--nh-line)}}
+@keyframes nhFlash{0%{background-color:color-mix(in srgb,var(--nh-gold) 14%,transparent)}100%{background-color:transparent}}
+

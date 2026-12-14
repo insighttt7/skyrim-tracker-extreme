@@ -1,0 +1,63 @@
+/* zoom and COPIED badges, top right */
+.zoom-badge.on{opacity:1;pointer-events:auto}
+.zoom-badge{
+  position:fixed;
+  top:14px;
+  right:14px;
+  z-index:9999;
+  transform-origin:top right;
+  padding:9px 14px 11px;
+  min-width:150px;
+  color:var(--nh-ink);
+  font-family:var(--f-ui);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .25s ease;
+  background:var(--bx-bg);
+  box-shadow:none;
+  border:1px solid var(--bx-line)
+}
+.zoom-badge .zb-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+.zoom-badge .zb-bar{height:3px;margin-top:7px;background:var(--nh-line);position:relative}
+.zoom-badge .zb-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--nh-gold);width:var(--p,46.3%)}
+.zoom-badge .zb-bar b{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--nh-dim);left:46.3%}
+.zoom-badge .zb-v{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums lining-nums;color:var(--nh-gold)}
+body:where(.theme-parchment) .zoom-badge .zb-v{color:var(--nh-ink)}
+.ste-copied{
+  position:fixed;
+  top:14px;
+  right:14px;
+  z-index:9999;
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  padding:9px 14px 10px;
+  max-width:calc(150px * 1.75);
+  box-sizing:border-box;
+  background:var(--bx-bg);
+  border:1px solid var(--bx-line);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .15s
+}
+.ste-copied.on{opacity:1;pointer-events:auto}
+.ste-copied .l,.zoom-badge .zb-l{
+  font-family:var(--f-ui);
+  font-size:12.5px;
+  font-weight:600;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--nh-dim)
+}
+.ste-copied .l{flex:none}
+.ste-copied .v{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-family:var(--f-ui);
+  font-size:17px;
+  font-weight:500;
+  color:var(--bd-t)
+}
+

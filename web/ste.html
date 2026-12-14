@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Skyrim Tracker Extreme</title>
+
+<style>
+{{include
+  css/base.css
+  css/themes.css
+  css/header.css
+  css/player.css
+  css/navigation.css
+  css/filters.css
+  css/lists.css
+  css/chips.css
+  css/annotations.css
+  css/search.css
+  css/statistics.css
+  css/badges.css
+  css/panels.css
+  css/save-details.css
+  css/settings.css
+  css/compatibility.css
+  css/loader.css
+  css/resources.css
+}}</style>
+
+
+</head>
+<body class="app-pre theme-parchment">
+<script>{{include js/initial-theme.js}}</script>
+<!-- Flask gradients (Ingredients retort chip) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="grad-retort" cx="35%" cy="35%" r="75%">
+      <stop offset="0%"  stop-color="#fca5a5"/>
+      <stop offset="60%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </radialGradient>
+    <radialGradient id="g-mid" cx="35%" cy="35%" r="75%"><stop offset="0" stop-color="#fef3c7"/><stop offset=".6" stop-color="#f59e0b"/><stop offset="1" stop-color="#92400e"/></radialGradient>
+    <radialGradient id="g-mid-lt" cx="35%" cy="35%" r="75%"><stop offset="0" stop-color="#fef08a"/><stop offset=".6" stop-color="#eab308"/><stop offset="1" stop-color="#854d0e"/></radialGradient>
+    <radialGradient id="g-ok" cx="35%" cy="35%" r="75%"><stop offset="0" stop-color="#bbf7d0"/><stop offset=".6" stop-color="#22c55e"/><stop offset="1" stop-color="#14532d"/></radialGradient>
+    <radialGradient id="g-ok-lt" cx="35%" cy="35%" r="75%"><stop offset="0" stop-color="#bbf7d0"/><stop offset=".6" stop-color="#16a34a"/><stop offset="1" stop-color="#14532d"/></radialGradient>
+    <radialGradient id="grad-retort-lt" cx="35%" cy="35%" r="75%">
+      <stop offset="0%"  stop-color="#bae6fd"/>
+      <stop offset="60%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0c4a6e"/>
+    </radialGradient>
+    <radialGradient id="grad-retort-nh" cx="35%" cy="35%" r="75%"><stop offset="0" style="stop-color:var(--nh-gold-hi,#f0d9a8)"/><stop offset=".6" style="stop-color:var(--nh-gold,#d4b07a)"/><stop offset="1" style="stop-color:var(--nh-gold-lo,#8a6233)"/></radialGradient>
+  </defs>
+</svg>
+
+<div class="bg-base"><img class="bg-pic dark" alt="" draggable="false" src="bg/stalhrim_dark_5k_q82.webp"><img class="bg-pic light" alt="" draggable="false" src="bg/dragonbone_5k_q82.webp"></div>
+
+<div class="wrap">
+
+<div class="sticky-shell" id="stickyShell">
+
+  <div class="topbar">
+    <div class="left">
+      <button class="theme-btn" id="themeBtn" title="Theme: Dragonbone Parchment">
+        <span class="icon-moon"></span>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <label class="choose-btn" id="chooseBtn" aria-keyshortcuts="F4 Control+o" title="Choose .ess file (F4 or Ctrl+O)">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M2 4a1 1 0 011-1h3l1.5 1.5H13a1 1 0 011 1V12a1 1 0 01-1 1H3a1 1 0 01-1-1V4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span class="choose-label" id="chooseLabel">Choose .ess file</span>
+        <input type="file" accept=".ess,.json" id="essInput" hidden>
+      </label>
+    </div>
+    <div class="center">
+      <div class="title-row">
+        <div class="title-line left"></div>
+        <h1>Skyrim</h1>
+        <div class="title-line right"></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="search" id="searchBox">
+        <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input type="text" id="search" placeholder="Search name or ID...">
+      </div>
+    </div>
+  </div>
+
+  <div class="player-panel" id="playerPanel">
+    <div class="avatar"><span class="num" data-len="1">-</span></div>
+    <div class="player-info">
+      <div class="p-row">
+        <span class="pair"><span class="p-icon" title="Location"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 6.7c0 4-5.5 8-5.5 8s-5.5-4-5.5-8a5.5 5.5 0 0 1 11 0Z"/><circle cx="8" cy="6.7" r="1.8"/></svg></span><span class="p-k">Location:</span><span class="p-v">-</span></span>
+        <span class="pair"><span class="p-icon" title="Playtime"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.8h8M4 14.2h8"/><path d="M4.8 1.8c0 3.2 3.2 4.2 3.2 6.2s-3.2 3-3.2 6.2M11.2 1.8c0 3.2-3.2 4.2-3.2 6.2s3.2 3 3.2 6.2"/><path d="M6.4 12.6h3.2"/></svg></span><span class="p-k">Playtime:</span><span class="p-v">-</span></span>
+      </div>
+      <div class="p-row">
+        <span class="pair"><span class="p-icon" title="Player"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="5" r="2.5"/><path d="M3 14c0-2.8 2.2-5 5-5s5 2.2 5 5"/></svg></span><span class="p-k">Player:</span><span class="p-v">-</span></span>
+        <span class="pair"><span class="p-icon" title="Race"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.5c0 3.5 8 3.5 8 6.5s-8 3-8 6.5"/><path d="M12 1.5c0 3.5-8 3.5-8 6.5s8 3 8 6.5"/><path d="M5.5 4h5M5.5 12h5"/></svg></span><span class="p-k">Race:</span><span class="p-v">-</span></span>
+        <span class="pair"><span class="p-icon" title="Game date"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="11" height="10" rx="1"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/><path d="M5 9h1.5M7.25 9h1.5M9.5 9H11M5 11h1.5M7.25 11h1.5"/></svg></span><span class="p-k">Date:</span><span class="p-v">-</span></span>
+      </div>
+      <div class="p-row player-vitals" aria-label="Player attributes">
+        <span class="pair" data-vital="magicka"><span class="p-icon" title="Magicka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg></span><span class="p-k">Magicka:</span><span class="p-v">—</span></span>
+        <span class="pair" data-vital="health"><span class="p-icon" title="Health"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h4v4h4v4h-4v4H6v-4H2V6h4Z"/></svg></span><span class="p-k">Health:</span><span class="p-v">—</span></span>
+        <span class="pair" data-vital="stamina"><span class="p-icon" title="Stamina"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="2.7" r="1.3"/><path d="m8 5-2.2 2H2.5M8 5l2 3h3.5M8 5 6.8 9l2.7 2-1 3M6.8 9l-2 4H2"/></svg></span><span class="p-k">Stamina:</span><span class="p-v">—</span></span>
+      </div>
+      <div class="p-row">
+        <span class="pair"><span class="p-icon" title="Plugins"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h4v2.5a1.5 1.5 0 1 0 3 0V3h4v4h-2.5a1.5 1.5 0 1 0 0 3H14v4H3z"/></svg></span><span class="p-k">Plugins:</span><span class="p-v">-</span></span>
+        <span class="pair"><span class="p-icon" title="Light"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="12" height="8" rx="1.5"/><path d="M2 7h12M5 4V2.5M11 4V2.5"/></svg></span><span class="p-k">Light:</span><span class="p-v">-</span></span>
+        <span class="pair"><span class="p-icon" title="Save version"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h8l3 3v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/><path d="M5 2v3h5V2"/><path d="M4.5 14V9.5h7V14"/></svg></span><span class="p-k">Save v:</span><span class="p-v">-</span></span>
+        <span class="pair"><span class="p-icon" title="Form version"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2 2 5l6 3 6-3z"/><path d="m2 8 6 3 6-3M2 11l6 3 6-3"/></svg></span><span class="p-k">Form v:</span><span class="p-v">-</span></span>
+        <span class="pair"><span class="p-icon" title="Save number"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 2 4 14M12 2 10.5 14M2 5.5h12M2 10.5h12"/></svg></span><span class="p-v">-</span></span>
+      </div>
+      <!-- level and XP of the loaded save -->
+      <div class="level-bar" id="levelBar" hidden data-level="" data-xp="0" data-xp-max="0"></div>
+      <!-- USSEP compatibility warning -->
+      <span class="ste-warn">!</span>
+    </div>
+    <div class="stats">
+      <div class="stat" data-go="skyrim" title="Open Quests"><span class="stat-name">Quests</span><span class="stat-val" data-stat><span class="done">129</span><span class="sep">/</span><span class="total">241</span></span><span class="sbar"><i></i></span></div>
+      <div class="stat" data-go="perks" title="Open Perks"><span class="stat-name">Perks</span><span class="stat-val" data-stat><span class="done">0</span><span class="sep">/</span><span class="total">281</span></span><span class="sbar"><i></i></span></div>
+      <div class="stat" data-go="spells" title="Open Spells"><span class="stat-name">Spells</span><span class="stat-val" data-stat><span class="done">164</span><span class="sep">/</span><span class="total">167</span></span><span class="sbar"><i></i></span></div>
+      <div class="stat" data-go="shouts" title="Open Shouts"><span class="stat-name">Shouts</span><span class="stat-val" data-stat><span class="done">3</span><span class="sep">/</span><span class="total">5</span></span><span class="sbar"><i></i></span></div>
+      <div class="stat" data-go="enchanting" title="Open Enchanting"><span class="stat-name">Enchanting</span><span class="stat-val" data-stat><span class="done">3</span><span class="sep">/</span><span class="total">6</span></span><span class="sbar"><i></i></span></div>
+      <div class="stat" data-go="collectibles" title="Open Collectibles"><span class="stat-name">Collectibles</span><span class="stat-val" data-stat><span class="done">0</span><span class="sep">/</span><span class="total">44</span></span><span class="sbar"><i></i></span></div>
+      <div class="stat" data-go="locations" title="Open Locations"><span class="stat-name">Locations</span><span class="stat-val" data-stat><span class="done">59</span><span class="sep">/</span><span class="total">327</span></span><span class="sbar"><i></i></span></div>
+      <div class="stat" data-go="reagents" title="Open Ingredients"><span class="stat-name">Ingredients</span><span class="stat-val" data-stat><span class="done">3</span><span class="sep">/</span><span class="total">5</span></span><span class="sbar"><i></i></span></div>
+    </div>
+  </div>
+  <div class="tabs-row">
+    <div class="icon-group left">
+      <button class="icon-pill" title="Enchanting" data-tab="enchanting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg></button>
+      <button class="icon-pill" title="Ingredients" data-tab="reagents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></button>
+      <button class="icon-pill" title="Spells" data-tab="spells"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8L3 12l7.1 3.2L12 21l1.9-5.8L21 12l-7.1-3.2z"/></svg></button>
+      <button class="icon-pill" title="Shouts" data-tab="shouts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 8 12l-5 2.5z" fill="currentColor"/><path d="M11 8.5a5 5 0 0 1 0 7"/><path d="M14.5 5.5a9.5 9.5 0 0 1 0 13"/><path d="M18 2.5a13.5 13.5 0 0 1 0 19M21.5 15h.5"/></svg></button>
+      <button class="icon-pill" id="scrollBottomBtn" type="button" title="Scroll to bottom" aria-label="Scroll to bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 7 7 7-7"/><path d="m5 12 7 7 7-7"/></svg></button>
+    </div>
+    <div class="tabs-center">
+      <div class="tab" data-tab-color="dawnguard" data-tab="dawnguard">Dawnguard</div>
+      <div class="tab active" data-tab-color="skyrim" data-tab="skyrim">Skyrim</div>
+      <div class="tab" data-tab-color="dragonborn" data-tab="dragonborn">Dragonborn</div>
+    </div>
+    <div class="icon-group right">
+      <button class="icon-pill" id="scrollTopBtn" type="button" title="Scroll to top" aria-label="Scroll to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="m5 19 7-7 7 7"/></svg></button>
+      <button class="icon-pill" title="Locations" data-tab="locations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></button>
+      <button class="icon-pill" title="Perks" data-tab="perks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="1.5" d="M4.5 19.5 9.5 11l7.5 3.5L19.5 4.5"/><circle cx="4.5" cy="19.5" r="2.4" fill="currentColor" stroke="none"/><circle cx="9.5" cy="11" r="2.4" fill="currentColor" stroke="none"/><circle cx="17" cy="14.5" r="2.4" fill="currentColor" stroke="none"/><circle cx="19.5" cy="4.5" r="2.4" fill="currentColor" stroke="none"/></svg></button>
+      <button class="icon-pill" title="Collectibles" data-tab="collectibles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></button>
+      <button class="icon-pill" title="Books" data-tab="books"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Preloader (no save / loading / error) -->
+<div class="pre-card" id="preCard" data-state="empty">
+  <div class="pre-icon"><svg viewBox="0 0 100 100" fill="none"><defs><linearGradient id="plRollTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4423"/><stop offset="0.5" stop-color="#a06030"/><stop offset="1" stop-color="#4a2e15"/></linearGradient><linearGradient id="plRollBot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2e15"/><stop offset="0.5" stop-color="#a06030"/><stop offset="1" stop-color="#6b4423"/></linearGradient><linearGradient id="plParch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5e6c8"/><stop offset="0.5" stop-color="#e8d3a8"/><stop offset="1" stop-color="#d4b98a"/></linearGradient><linearGradient id="plShadeL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a08050" stop-opacity="0.45"/><stop offset="1" stop-color="#a08050" stop-opacity="0"/></linearGradient><linearGradient id="plShadeR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#a08050" stop-opacity="0.45"/><stop offset="1" stop-color="#a08050" stop-opacity="0"/></linearGradient><linearGradient id="plCap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5a2b"/><stop offset="1" stop-color="#5c3a1e"/></linearGradient></defs><rect x="12" y="14" width="76" height="12" rx="6" fill="url(#plRollTop)"/><circle cx="14" cy="20" r="7" fill="url(#plCap)"/><circle cx="14" cy="20" r="3" fill="#a06030"/><circle cx="14" cy="20" r="1.5" fill="#d4a060"/><circle cx="86" cy="20" r="7" fill="url(#plCap)"/><circle cx="86" cy="20" r="3" fill="#a06030"/><circle cx="86" cy="20" r="1.5" fill="#d4a060"/><rect x="16" y="26" width="68" height="48" rx="2" fill="url(#plParch)"/><rect x="16" y="26" width="6" height="48" fill="url(#plShadeL)"/><rect x="78" y="26" width="6" height="48" fill="url(#plShadeR)"/><line x1="26" y1="36" x2="74" y2="36" stroke="#a08050" stroke-width="1.4" opacity="0.55"/><line x1="26" y1="44" x2="74" y2="44" stroke="#a08050" stroke-width="1.4" opacity="0.55"/><line x1="26" y1="52" x2="62" y2="52" stroke="#a08050" stroke-width="1.4" opacity="0.55"/><line x1="26" y1="60" x2="74" y2="60" stroke="#a08050" stroke-width="1.4" opacity="0.55"/><line x1="26" y1="68" x2="56" y2="68" stroke="#a08050" stroke-width="1.4" opacity="0.55"/><rect x="12" y="74" width="76" height="12" rx="6" fill="url(#plRollBot)"/><circle cx="14" cy="80" r="7" fill="url(#plCap)"/><circle cx="14" cy="80" r="3" fill="#a06030"/><circle cx="14" cy="80" r="1.5" fill="#d4a060"/><circle cx="86" cy="80" r="7" fill="url(#plCap)"/><circle cx="86" cy="80" r="3" fill="#a06030"/><circle cx="86" cy="80" r="1.5" fill="#d4a060"/></svg><span class="seal"><svg viewBox="0 0 34 34"><defs><radialGradient id="sealFill" cx="35%" cy="30%" r="75%"><stop offset="0" style="stop-color:color-mix(in srgb,var(--c-fail) 80%,#000)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--c-fail) 40%,#000)"/></radialGradient></defs><circle cx="17" cy="17" r="17" fill="url(#sealFill)"/><path d="M13.5 13.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></span></div>
+  <div class="pre-st st-empty"><strong>No save loaded</strong>Choose a .ess file to see your progress</div>
+  <div class="pre-st st-loading">
+    <strong>Reading your save</strong>
+    <div class="pre-file" id="preFile"></div>
+    <div class="pre-bar"><i id="preBar"></i></div>
+    <div class="pre-row"><div class="pre-stage" id="preStage"></div><div class="pre-pct" id="prePct">0%</div></div>
+    <div class="pre-steps" id="preSteps"><span class="stp"><svg class="ic-wait" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/></svg><svg class="ic-run" viewBox="0 0 16 16" fill="none"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="ic-done" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="ic-fail" viewBox="0 0 16 16" fill="none"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Reading save</span></span><span class="stp"><svg class="ic-wait" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/></svg><svg class="ic-run" viewBox="0 0 16 16" fill="none"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="ic-done" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="ic-fail" viewBox="0 0 16 16" fill="none"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Decompressing</span></span><span class="stp"><svg class="ic-wait" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/></svg><svg class="ic-run" viewBox="0 0 16 16" fill="none"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="ic-done" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="ic-fail" viewBox="0 0 16 16" fill="none"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Plugins</span></span><span class="stp"><svg class="ic-wait" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/></svg><svg class="ic-run" viewBox="0 0 16 16" fill="none"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="ic-done" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="ic-fail" viewBox="0 0 16 16" fill="none"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Change forms</span></span><span class="stp"><svg class="ic-wait" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/></svg><svg class="ic-run" viewBox="0 0 16 16" fill="none"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="ic-done" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="ic-fail" viewBox="0 0 16 16" fill="none"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Quests</span></span><span class="stp"><svg class="ic-wait" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/></svg><svg class="ic-run" viewBox="0 0 16 16" fill="none"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="ic-done" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="ic-fail" viewBox="0 0 16 16" fill="none"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Locations</span></span><span class="stp"><svg class="ic-wait" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/></svg><svg class="ic-run" viewBox="0 0 16 16" fill="none"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="ic-done" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="ic-fail" viewBox="0 0 16 16" fill="none"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Spells</span></span><span class="stp"><svg class="ic-wait" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/></svg><svg class="ic-run" viewBox="0 0 16 16" fill="none"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="ic-done" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="ic-fail" viewBox="0 0 16 16" fill="none"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Shouts</span></span><span class="stp"><svg class="ic-wait" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/></svg><svg class="ic-run" viewBox="0 0 16 16" fill="none"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="ic-done" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="ic-fail" viewBox="0 0 16 16" fill="none"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Enchanting</span></span><span class="stp"><svg class="ic-wait" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/></svg><svg class="ic-run" viewBox="0 0 16 16" fill="none"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="ic-done" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="ic-fail" viewBox="0 0 16 16" fill="none"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Ingredients</span></span><span class="stp"><svg class="ic-wait" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/></svg><svg class="ic-run" viewBox="0 0 16 16" fill="none"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="ic-done" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="ic-fail" viewBox="0 0 16 16" fill="none"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Perks</span></span><span class="stp"><svg class="ic-wait" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/></svg><svg class="ic-run" viewBox="0 0 16 16" fill="none"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="ic-done" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="ic-fail" viewBox="0 0 16 16" fill="none"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Collectibles</span></span><span class="stp"><svg class="ic-wait" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/></svg><svg class="ic-run" viewBox="0 0 16 16" fill="none"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="ic-done" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="ic-fail" viewBox="0 0 16 16" fill="none"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Books</span></span><span class="stp"><svg class="ic-wait" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/></svg><svg class="ic-run" viewBox="0 0 16 16" fill="none"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="ic-done" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="ic-fail" viewBox="0 0 16 16" fill="none"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Building tracker</span></span></div>
+  </div>
+  <div class="pre-st st-error">
+    <strong id="erTitle"></strong>
+    <div class="er-msg" id="erMsg"></div>
+    <div class="pre-file" id="erFile"></div>
+    <div class="pre-steps" id="erSteps"></div>
+    <div class="er-actions">
+      <button class="btn-main" id="erChoose" type="button"><svg viewBox="0 0 16 16" fill="none"><path d="M2 4a1 1 0 011-1h3l1.5 1.5H13a1 1 0 011 1V12a1 1 0 01-1 1H3a1 1 0 01-1-1V4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Choose another file</button>
+      <button class="btn-main btn-sec" id="erBack" type="button">Back to current save</button>
+    </div>
+    <div class="er-keep">Your previously loaded save is still open - nothing was lost.</div>
+  </div>
+  <div class="pre-st st-done"><strong>Save loaded</strong>Opening your tracker&hellip;</div>
+</div>
+
+
+<div class="pills-row">
+  <div class="pill" data-tab="enchanting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg>Enchanting</div>
+  <div class="pill" data-tab="reagents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>Ingredients</div>
+  <div class="pill" data-tab="spells"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>Spells</div>
+  <div class="pill" data-tab="shouts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 8 12l-5 2.5z" fill="currentColor"/><path d="M11 8.5a5 5 0 0 1 0 7"/><path d="M14.5 5.5a9.5 9.5 0 0 1 0 13"/><path d="M18 2.5a13.5 13.5 0 0 1 0 19M21.5 15h.5"/></svg>Shouts</div>
+  <div class="pill" data-tab="locations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Locations</div>
+  <div class="pill" data-tab="perks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="1.5" d="M4.5 19.5 9.5 11l7.5 3.5L19.5 4.5"/><circle cx="4.5" cy="19.5" r="2.4" fill="currentColor" stroke="none"/><circle cx="9.5" cy="11" r="2.4" fill="currentColor" stroke="none"/><circle cx="17" cy="14.5" r="2.4" fill="currentColor" stroke="none"/><circle cx="19.5" cy="4.5" r="2.4" fill="currentColor" stroke="none"/></svg>Perks</div>
+  <div class="pill" data-tab="collectibles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Collectibles</div>
+  <div class="pill" data-tab="books"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Books</div>
+</div>
+
+<div class="filters-row">
+  <div class="filters" id="filters"></div>
+</div>
+<!-- Skyrim panel -->
+<div class="panel active" data-panel="skyrim"></div>
+<!-- Dawnguard panel -->
+<div class="panel" data-panel="dawnguard"></div>
+
+<!-- Dragonborn panel -->
+<div class="panel" data-panel="dragonborn"></div>
+<!-- Spells -->
+<div class="panel" data-panel="spells">
+  <div class="sec"><div class="sec-t">SPELLS<span class="tip-host"><button class="tip-icon" aria-label="Annotation" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg></button><div class="tip-box"><div class="tip-head"><span class="tip-title"><span class="tip-cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg></span>Spells</span></div><div class="tip-body">A spell is bound to the mind through study, not chance - read a Spell Tome, or be taught it directly, to register it <span class="chip-glue">as <span class="chip-inline"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Obtained</span>.</span></div></div></span></div>
+  </div>
+</div>
+
+<!-- Enchanting -->
+<div class="panel" data-panel="enchanting">
+  <div class="sec"><div class="sec-t">ENCHANTING EFFECTS<span class="tip-host"><button class="tip-icon" aria-label="Annotation" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg></button><div class="tip-box"><div class="tip-head"><span class="tip-title"><span class="tip-cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg></span>Enchanting Effects</span></div><div class="tip-body">Knowledge of an enchantment is earned through destruction, not discovery - disenchant an item bearing the effect at an Arcane Enchanter to register it <span class="chip-glue">as <span class="chip-inline"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Learned</span>.</span></div></div></span></div>
+  </div>
+</div>
+
+<!-- Books -->
+<div class="panel" data-panel="books">
+  <div class="sec"><div class="sec-t">BOOKS<span class="tip-host"><button class="tip-icon" aria-label="Annotation" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg></button><div class="tip-box"><div class="tip-head"><span class="tip-title"><span class="tip-cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>Books</span></div><div class="tip-body">A library is proven by its shelf, not its reading - place the book in one of your tracked homes to register it <span class="chip-glue">as <span class="chip-inline"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Obtained</span>.</span></div></div></span></div>
+  </div>
+</div>
+
+<!-- Shouts -->
+<div class="panel" data-panel="shouts">
+  <div class="sec"><div class="sec-t">DRAGON SHOUTS<span class="tip-host"><button class="tip-icon" aria-label="Annotation" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg></button><div class="tip-box"><div class="tip-head"><span class="tip-title"><span class="tip-cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 8 12l-5 2.5z" fill="currentColor"/><path d="M11 8.5a5 5 0 0 1 0 7"/><path d="M14.5 5.5a9.5 9.5 0 0 1 0 13"/><path d="M18 2.5a13.5 13.5 0 0 1 0 19M21.5 15h.5"/></svg></span>Dragon Shouts</span></div><div class="tip-body">A Word of Power only settles into memory once proven - learn it at a Word Wall, unlock it with a dragon soul, and shout it at least once to register it <span class="chip-glue">as <span class="chip-inline"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Learned</span>.</span></div></div></span></div>
+  </div>
+</div>
+
+<!-- Perks -->
+<div class="panel" data-panel="perks">
+  <div class="sec"><div class="sec-t">PERKS<span class="tip-host"><button class="tip-icon" aria-label="Annotation" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg></button><div class="tip-box"><div class="tip-head"><span class="tip-title"><span class="tip-cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="1.5" d="M4.5 19.5 9.5 11l7.5 3.5L19.5 4.5"/><circle cx="4.5" cy="19.5" r="2.4" fill="currentColor" stroke="none"/><circle cx="9.5" cy="11" r="2.4" fill="currentColor" stroke="none"/><circle cx="17" cy="14.5" r="2.4" fill="currentColor" stroke="none"/><circle cx="19.5" cy="4.5" r="2.4" fill="currentColor" stroke="none"/></svg></span>Perks</span></div><div class="tip-body">Most perks demand a point spent once the skill is high enough, but a handful answer to deeds alone - the matching quest perk registers <span class="chip-glue">as <span class="chip-inline"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Obtained</span></span> simply by finishing its quest, no perk point required.</div></div></span></div>
+  </div>
+</div>
+
+<!-- Collectibles -->
+<div class="panel" data-panel="collectibles">
+  <div class="sec"><div class="sec-t">COLLECTIBLE ITEMS<span class="tip-host"><button class="tip-icon" aria-label="Annotation" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg></button><div class="tip-box"><div class="tip-head"><span class="tip-title"><span class="tip-cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>Collectible Items</span></div><div class="tip-body">A collection is proven by its display, not its discovery - place the item in one of your tracked homes to register it <span class="chip-glue">as <span class="chip-inline"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Obtained</span>.</span></div></div></span></div>
+  </div>
+</div>
+
+<!-- Locations -->
+<div class="panel" data-panel="locations">
+  <div class="sec"><div class="sec-t">LOCATIONS<span class="tip-host"><button class="tip-icon" aria-label="Annotation" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg></button><div class="tip-box"><div class="tip-head"><span class="tip-title"><span class="tip-cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>Locations</span></div><div class="tip-body">The map remembers only what you have seen - travel within sight of the location to register it <span class="chip-glue">as <span class="chip-inline"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Discovered</span>.</span></div></div></span></div>
+  </div>
+</div>
+<!-- Ingredients -->
+<div class="panel" data-panel="reagents">
+  <div class="sec"><div class="sec-t">INGREDIENTS<span class="tip-host"><button class="tip-icon" aria-label="Annotation" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg></button><div class="tip-box"><div class="tip-head"><span class="tip-title"><span class="tip-cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>Ingredients</span></div><div class="tip-body">Nature reveals her secrets one bite at a time - consume the ingredient raw or brew it into a potion to learn its properties, all 4 must be tasted before it registers <span class="chip-glue">as <span class="chip-inline"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Discovered</span>.</span></div></div></span></div>
+  </div>
+</div>
+
+<!-- Townsfolk Requests -->
+<div class="panel" data-panel="subquests"></div>
+
+<!-- Hidden Bosses -->
+<div class="panel" data-panel="bosses"></div>
+
+<!-- Treasures -->
+<div class="panel" data-panel="treasures"></div>
+
+<!-- Statistics -->
+<div class="panel" data-panel="stats"><div class="stx"></div></div>
+
+
+</div>
+
+<script src="rules.js"></script>
+<script>
+{{include
+  js/tables.js
+}}</script>
+
+<script>
+{{include
+  js/rows.js
+  js/quests.js
+  js/locations.js
+  js/spells.js
+  js/perks.js
+  js/collectibles.js
+  js/books.js
+  js/shouts.js
+  js/enchanting.js
+  js/ingredients.js
+  js/filters.js
+  js/navigation.js
+  js/progress.js
+  js/plugins.js
+  js/keyboard.js
+  js/sticky-header.js
+  js/theme.js
+  js/save.js
+  js/initialize.js
+  js/loader.js
+  js/mini-profile.js
+  js/compact.js
+  js/tooltips.js
+  js/marks.js
+  js/optional-quests.js
+}}</script>
+
+<div class="zoom-badge" id="zoomBadge" aria-live="polite"><div class="zb-row"><span class="zb-l">Zoom</span><span class="zb-v">100%</span></div><div class="zb-bar"><i></i><b></b></div></div>
+<script>
+{{include
+  js/zoom.js
+  js/progress-changed.js
+  js/save-details.js
+  js/settings.js
+}}</script>
+
+<script>
+{{include
+  js/animations.js
+}}</script>
+
+<script>
+{{include
+  js/collapse.js
+}}</script>
+<script>
+/* statistics tab, one-click copy, languages */
+(function(){
+{{include
+  js/copy.js
+  js/statistics.js
+  js/languages.js
+}}})();
+</script>
+
+</body>
+</html>

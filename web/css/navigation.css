@@ -1,0 +1,182 @@
+/* tabs, the pills under them and the scroll buttons beside them */
+.sticky-shell .tabs-row{margin-bottom:0}
+.tabs-row{
+  display:grid;
+  align-items:center;
+  gap:16px;
+  position:sticky;
+  z-index:61;
+  margin-left:-24px;
+  margin-right:-24px;
+  padding:14px 24px 12px;
+  transition:background-color .25s,box-shadow .25s
+}
+@media(max-width:880px){
+  .tabs-row{grid-template-columns:minmax(0,1fr)}
+  .topbar,.tabs-row{position:relative;top:auto}
+}
+@media(max-width:760px){
+  .topbar,.tabs-row{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+}
+@media(min-width:881px){
+  .tabs-row{top:calc(var(--tb-h,68px) - 1px);grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+}
+.tabs-center{display:flex;justify-content:center;gap:7px;flex-wrap:nowrap}
+@media(max-width:480px){
+  .tabs-center{gap:5px}
+}
+@media(max-width:400px){
+  .tabs-center{flex-wrap:wrap;row-gap:5px}
+}
+.icon-pill.active,.pill.active{transition:box-shadow .22s cubic-bezier(.4,0,.2,1)}
+.tab{
+  text-transform:uppercase;
+  cursor:var(--cur-hand);
+  user-select:none;
+  position:relative;
+  font-family:var(--f-title);
+  font-weight:700;
+  font-size:27px;
+  letter-spacing:.12em;
+  line-height:1;
+  padding:12px 28px 14px;
+  background:none;
+  box-shadow:none
+}
+.tab[data-tab-color="dawnguard"]{--tab-c:var(--c-dg)}
+.tab[data-tab-color="dragonborn"]{--tab-c:var(--c-db)}
+.tab.active::after{
+  content:'';
+  position:absolute;
+  left:16%;
+  right:16%;
+  bottom:2px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--tab-c),transparent)
+}
+.tab.active::before{
+  content:'';
+  position:absolute;
+  left:50%;
+  bottom:-1px;
+  width:6px;
+  height:6px;
+  margin-left:-3px;
+  transform:rotate(45deg);
+  background:var(--tab-c)
+}
+.tab[data-tab-color="skyrim"]{--tab-c:var(--nh-gold)}
+/* tab colour: dim, brighter on hover, full when active */
+body:where(:not(.theme-parchment)) .tab{color:color-mix(in srgb,var(--tab-c) 30%,var(--nh-dim))}
+body:where(:not(.theme-parchment)) .tab:not(.active):hover{color:color-mix(in srgb,var(--tab-c) 65%,var(--nh-ink))}
+body:where(.theme-parchment) .tab{color:color-mix(in srgb,var(--tab-c) 35%,var(--nh-faint))}
+body:where(.theme-parchment) .tab:not(.active):hover{color:color-mix(in srgb,var(--tab-c) 70%,var(--nh-ink))}
+.tab.active{color:var(--tab-c)}
+@media(max-width:1299px){
+  .tab{padding:11px 14px 13px;font-size:23px;letter-spacing:.09em}
+}
+@media(max-width:1099px){
+  .tab{padding:10px 10px 12px;font-size:20px;letter-spacing:.07em}
+}
+@media(max-width:999px){
+  .tab{padding:10px 8px 12px;font-size:17.5px;letter-spacing:.05em}
+}
+@media(max-width:480px){
+  .tab{padding:9px 7px 11px;font-size:17px;letter-spacing:.05em}
+}
+@media(max-width:380px){
+  .tab{padding:9px 4px 11px;font-size:15px;letter-spacing:.02em}
+}
+@media(min-width:1100px){
+  .sticky-shell.stuck .tab{font-size:20px;padding:10px 16px 12px;letter-spacing:.1em}
+}
+.icon-group{display:flex;align-items:center;gap:6px;pointer-events:none;opacity:0;transition:opacity .3s cubic-bezier(.4,0,.2,1)}
+.icon-group.left{justify-self:start;transform-origin:left center}
+.icon-group.right{justify-self:end;transform-origin:right center}
+.sticky-shell.stuck .icon-group{opacity:1;pointer-events:auto}
+.icon-group.left,.icon-group.right,.sticky-shell.stuck .icon-group{transform:none}
+@media(max-width:1099px){
+  .icon-group{gap:5px}
+}
+@media(max-width:880px){
+  .icon-group,.sticky-shell.stuck .icon-group{display:none}
+}
+.icon-pill svg{display:block;width:16px;height:16px;shape-rendering:geometricPrecision;vector-effect:non-scaling-stroke}
+.sec-tools .icon-pill{width:32px;height:32px}
+.sec-tools .icon-pill svg{width:16px;height:16px}
+.icon-pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:36px;
+  height:36px;
+  padding:0;
+  flex-shrink:0;
+  border:none;
+  cursor:var(--cur-hand);
+  user-select:none;
+  transition:background-color .2s,color .2s,box-shadow .2s;
+  border-radius:2px;
+  background:color-mix(in srgb,var(--nh-panel) 70%,transparent);
+  color:var(--nh-dim);
+  box-shadow:inset 0 0 0 1px var(--nh-line)
+}
+.icon-pill:hover{background:var(--nh-panel2);color:var(--nh-gold-hi);box-shadow:inset 0 0 0 1px var(--nh-line2)}
+.icon-pill.active{background:var(--nh-act);background-image:none;color:var(--nh-gold-hi);box-shadow:inset 0 0 0 1px var(--nh-gold)}
+@media(max-width:1099px){
+  .icon-pill{width:32px;height:32px}
+}
+.pills-row{display:flex;justify-content:center;align-items:center;gap:10px;margin-bottom:12px;padding:0 4px;flex-wrap:wrap;row-gap:8px}
+.pill svg{
+  display:block;
+  width:16px;
+  height:16px;
+  flex:0 0 16px;
+  color:currentColor;
+  opacity:.88;
+  transition:opacity .22s cubic-bezier(.4,0,.2,1);
+  shape-rendering:geometricPrecision;
+  vector-effect:non-scaling-stroke
+}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  height:34px;
+  line-height:1;
+  white-space:nowrap;
+  cursor:var(--cur-hand);
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color .22s cubic-bezier(.4,0,.2,1),color .22s cubic-bezier(.4,0,.2,1),box-shadow .22s cubic-bezier(.4,0,.2,1);
+  font-family:var(--f-ui);
+  font-weight:500;
+  font-size:14.5px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  border-radius:2px;
+  background:none;
+  color:var(--nh-dim);
+  box-shadow:none;
+  padding:0 13px
+}
+.pill:hover{background:var(--nh-hover);color:var(--nh-ink);box-shadow:none}
+.pill.active,.pill.active:hover{background:var(--nh-act);background-image:none;color:var(--nh-gold-hi);box-shadow:inset 0 0 0 1px var(--nh-gold)}
+.pill.active svg{opacity:1}
+.icon-group.right #scrollTopBtn{margin-right:8px;position:relative}
+.icon-group.right #scrollTopBtn::after{right:-8px}
+.icon-group.left #scrollBottomBtn{margin-left:8px;position:relative}
+.icon-group.left #scrollBottomBtn::before{left:-8px}
+.icon-group.left #scrollBottomBtn::before,.icon-group.right #scrollTopBtn::after{
+  content:"";
+  position:absolute;
+  width:1px;
+  background:currentColor;
+  pointer-events:none;
+  top:calc(50% - 10px);
+  bottom:auto;
+  height:20px;
+  opacity:.3
+}
+

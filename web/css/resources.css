@@ -1,0 +1,6 @@
+/* Player resources use the existing row spacing and icon dimensions. */
+@container (min-width:511px){
+  .p-row.player-vitals{column-gap:18px}
+}
+.player-vitals .vital-separator{margin:0 4px;color:var(--nh-gold);font-weight:700}
+.player-vitals .pair[data-vital] > .p-v > .vital-separator{position:relative;top:-1px}

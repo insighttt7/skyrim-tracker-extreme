@@ -1,0 +1,171 @@
+/* chips, flasks (.retort) and gems; --c: chip colour, --pl-*: fill, edge, text strength */
+.inner .chip .ic{flex:0 0 12px}
+.chip > span{display:block;line-height:1}
+.chip.m-toggle{
+  cursor:var(--cur-hand);
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color .22s cubic-bezier(.4,0,.2,1),color .22s cubic-bezier(.4,0,.2,1),box-shadow .22s cubic-bezier(.4,0,.2,1),transform .12s
+}
+.chip.m-toggle:active{transform:scale(.96)}
+.chip{
+  display:inline-grid;
+  grid-auto-flow:column;
+  align-items:center;
+  justify-content:center;
+  line-height:1;
+  white-space:nowrap;
+  transition:background-color .2s cubic-bezier(.4,0,.2,1),color .2s cubic-bezier(.4,0,.2,1);
+  --c:var(--c-not);
+  gap:6px;
+  font-family:var(--f-ui);
+  font-weight:600;
+  letter-spacing:.07em;
+  text-transform:uppercase
+}
+body .inner .chip{height:24px;padding:0 9px;font-size:12px}
+.chip .ic{display:block;shape-rendering:geometricPrecision;vector-effect:non-scaling-stroke;width:12px;height:12px;flex-basis:12px}
+.chip.done,.chip.obtained,.chip.discovered{--c:var(--c-done)}
+.chip.opt{--c:var(--c-opt)}
+.chip.alt{--c:var(--c-alt)}
+.chip.failed{--c:var(--c-fail)}
+.chip.mark{--c:var(--c-mark)}
+.chip.dawnguard{--c:var(--c-dg)}
+.chip.dragonborn{--c:var(--c-db)}
+.chip.necromantic{--c:var(--c-nec)}
+.chip.hearthfire{--c:var(--c-hf)}
+.chip.rarecurios{--c:var(--c-rc)}
+body.dense .chip{height:21px;padding:0 8px;font-size:11.5px}
+.chip.dawnguard,.chip.dragonborn,.chip.necromantic,.chip.hearthfire,.chip.rarecurios,.chip.ae{--pl-fill:44%;--pl-text:20%}
+.chip.not,.chip.notobtained,.chip.notdiscovered{--c:var(--c-not);--pl-fill:22%;--pl-edge:50%;--pl-text:55%}
+.chip.rarecurios,.chip.hearthfire,.chip.ae{--pl-fill:36%;--pl-text:15%}
+.chip.ae{--c:var(--c-ae);min-width:0;letter-spacing:.12em;--pl-fill:46%;--pl-text:22%}
+.chip.addon{--c:var(--c-addon);--pl-fill:36%;--pl-text:15%;letter-spacing:.1em}
+.chip.mark.m-toggle:hover,.chip.done.m-toggle:hover,.ma:hover,.ma.all:hover{--pl-fill:52%;--pl-edge:90%;--pl-text:22%}
+.q .s > .chip + .chip{margin-left:12px}
+body :is(.chip:not(.retort),.tip-body .chip-inline,.ma,.stp){padding:0 2px;font-weight:700}
+body:where(:not(.theme-parchment)) .chip,
+body:where(:not(.theme-parchment)) .tip-body .chip-inline,
+body:where(:not(.theme-parchment)) .ma,
+body:where(:not(.theme-parchment)) .stp.run,
+body:where(:not(.theme-parchment)) .stp.done,
+body:where(:not(.theme-parchment)) .stp.fail{
+  color:color-mix(in srgb,var(--c) var(--pl-text),#fff)
+}
+body:where(:not(.theme-parchment)) .chip.mark.m-toggle:hover,
+body:where(:not(.theme-parchment)) .chip.done.m-toggle:hover,
+body:where(:not(.theme-parchment)) .ma:hover,
+body:where(:not(.theme-parchment)) .ma.all:hover{
+  color:color-mix(in srgb,var(--c) 70%,#fff)
+}
+body :is(.chip.not,.chip.notobtained,.chip.notdiscovered,.stp:not(.run):not(.done):not(.fail)){color:var(--c-not);font-weight:600}
+body:where(:not(.theme-parchment)) :is(.chip.not,.chip.notobtained,.chip.notdiscovered,.stp:not(.run):not(.done):not(.fail)){
+  background-color:transparent;
+  box-shadow:none
+}
+body:where(:not(.theme-parchment)) :is(.chip.mark.m-toggle,.chip.done.m-toggle,.ma,.ma.all):hover{
+  background-color:transparent;
+  box-shadow:inset 0 -1.5px 0 currentColor
+}
+body:where(.theme-parchment) .chip,
+body:where(.theme-parchment) .tip-body .chip-inline,
+body:where(.theme-parchment) .ma,
+body:where(.theme-parchment) .stp.run,
+body:where(.theme-parchment) .stp.done,
+body:where(.theme-parchment) .stp.fail{
+  color:color-mix(in srgb,var(--c) var(--pl-text),var(--j-pole))
+}
+body:where(.theme-parchment) :is(.chip.not,.chip.notobtained,.chip.notdiscovered,.stp:not(.run):not(.done):not(.fail)){
+  background-color:transparent;
+  box-shadow:none
+}
+body:where(.theme-parchment) :is(.chip.mark.m-toggle,.chip.done.m-toggle,.ma,.ma.all):hover{
+  background-color:transparent;
+  box-shadow:inset 0 -1.5px 0 currentColor;
+  color:color-mix(in srgb,var(--c) 80%,var(--j-pole))
+}
+.chip.retort{display:inline-grid;grid-auto-flow:column;align-items:center;justify-content:center}
+.chip.retort.part,.gem-widget.part{
+  background:color-mix(in srgb,var(--c-opt) 8%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c-opt) 45%,transparent)
+}
+.chip.retort.full,.gem-widget.full{
+  background:color-mix(in srgb,var(--c-done) 8%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c-done) 50%,transparent)
+}
+.chip.retort,.gem-widget{height:30px;padding:0 12px;gap:6px;border-radius:2px;box-shadow:inset 0 0 0 1px var(--nh-line)}
+body:where(:not(.theme-parchment)) .chip.retort,body:where(:not(.theme-parchment)) .gem-widget{
+  background:color-mix(in srgb,var(--nh-panel) 60%,transparent)
+}
+body:where(:not(.theme-parchment)) :is(.chip:not(.retort),.tip-body .chip-inline,.ma,.stp){
+  background-color:transparent;
+  box-shadow:none;
+  color:color-mix(in srgb,var(--c) 90%,#fff)
+}
+body:where(.theme-parchment) .chip.retort,body:where(.theme-parchment) .gem-widget{background:color-mix(in srgb,#fff 25%,transparent)}
+body:where(.theme-parchment) :is(.chip:not(.retort),.tip-body .chip-inline,.ma,.stp){
+  background-color:transparent;
+  box-shadow:none;
+  color:color-mix(in srgb,var(--c) 92%,var(--j-pole))
+}
+.chip.retort .rt{display:inline-block;flex:0 0 auto;width:16px;height:18px}
+.chip.retort .rt svg{display:block;width:100%;height:100%;overflow:visible}
+.q > .rt-slot{margin-left:auto;display:inline-flex;align-items:center}
+.chip.retort .rt .glass{stroke-width:1;transition:fill .25s,stroke .25s}
+.gem-widget .gem .glass{stroke-linejoin:round;stroke-linecap:round;transition:fill .25s,stroke .25s;stroke-width:1.4}
+.part .rt.on .glass,.part .gem.on .glass{fill:rgba(245,158,11,.10)}
+body:where(:not(.theme-parchment)) .chip.retort .rt:not(.on) .glass,
+body:where(:not(.theme-parchment)) .gem-widget .gem:not(.on) .glass{
+  fill:color-mix(in srgb,var(--nh-brz) 6%,transparent);
+  stroke:color-mix(in srgb,var(--nh-gold) 40%,transparent)
+}
+body:where(.theme-parchment) .part .rt.on .glass,body:where(.theme-parchment) .part .gem.on .glass{fill:rgba(234,179,8,.14)}
+body .chip.retort .rt.on .glass,body .gem-widget .gem.on .glass{fill:color-mix(in srgb,var(--nh-gold) 8%,transparent);stroke:var(--nh-gold-hi)}
+body:where(:not(.theme-parchment)) .part .rt.on .glass,body:where(:not(.theme-parchment)) .part .gem.on .glass{
+  stroke:color-mix(in srgb,var(--c-opt) 70%,#fff)
+}
+body:where(:not(.theme-parchment)) .full .rt.on .glass,body:where(:not(.theme-parchment)) .full .gem.on .glass{
+  stroke:color-mix(in srgb,var(--c-done) 60%,#fff)
+}
+body:where(.theme-parchment) .chip.retort .rt:not(.on) .glass,
+body:where(.theme-parchment) .gem-widget .gem:not(.on) .glass,
+body:where(.theme-parchment) .rt:not(.on) .cork{
+  fill:color-mix(in srgb,var(--nh-brz) 8%,transparent);
+  stroke:color-mix(in srgb,var(--nh-brz) 45%,transparent)
+}
+body:where(.theme-parchment) .part .rt.on .glass,body:where(.theme-parchment) .part .gem.on .glass{stroke:var(--c-opt)}
+body:where(.theme-parchment) .full .rt.on .glass,body:where(.theme-parchment) .full .gem.on .glass{stroke:var(--c-done)}
+.gem-widget .gem .liquid{transition:fill .25s,filter .25s}
+.chip.retort .rt .liquid{transition:fill .25s,filter .25s}
+body:where(:not(.theme-parchment)) .chip.retort .rt:not(.on) .liquid,
+body:where(:not(.theme-parchment)) .gem-widget .gem:not(.on) .liquid{
+  fill:color-mix(in srgb,var(--nh-brz) 12%,transparent)
+}
+body:where(:not(.theme-parchment)) .chip.retort.full .rt.on .liquid,
+body:where(:not(.theme-parchment)) .gem-widget.full .gem.on .liquid{
+  fill:url(#g-ok);
+  filter:none
+}
+body .chip.retort.part .rt.on .liquid,body .gem-widget.part .gem.on .liquid{fill:url(#g-mid);filter:none}
+body:where(.theme-parchment) .chip.retort .rt:not(.on) .liquid,
+body:where(.theme-parchment) .gem-widget .gem:not(.on) .liquid{
+  fill:color-mix(in srgb,var(--nh-brz) 14%,transparent)
+}
+body:where(.theme-parchment) .chip.retort.part .rt.on .liquid,body:where(.theme-parchment) .gem-widget.part .gem.on .liquid{fill:url(#g-mid-lt)}
+body:where(.theme-parchment) .chip.retort.full .rt.on .liquid,
+body:where(.theme-parchment) .gem-widget.full .gem.on .liquid{
+  filter:none;
+  fill:url(#g-ok-lt)
+}
+.part .rt.on .cork{fill:#b45309;stroke:#fcd34d}
+.rt .cork{
+  stroke-width:1;
+  transition:fill .25s,stroke .25s;
+  fill:color-mix(in srgb,var(--nh-gold-lo) 35%,transparent);
+  stroke:color-mix(in srgb,var(--nh-gold) 45%,transparent)
+}
+body:where(.theme-parchment) .part .rt.on .cork{fill:#92400e;stroke:#a16207}
+.gem-widget{display:inline-grid;grid-auto-flow:column;align-items:center;justify-content:center}
+.gem-widget .gem{display:inline-block;flex:0 0 auto;width:14px;height:20px}
+.gem-widget .gem svg{display:block;width:100%;height:100%;overflow:visible}
+

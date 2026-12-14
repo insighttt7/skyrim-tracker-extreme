@@ -1,0 +1,78 @@
+function clearSearch(){
+  currentSearch='';searchInput.value='';searchBox.classList.remove('has-query');
+  if(globalSearch){globalSearch=false;buildFilters(document.querySelector('.panel.active').dataset.panel);}
+  applyAllFilters();
+}
+// Esc clears the search and leaves the field
+searchInput.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){clearSearch();searchInput.blur();}
+});
+// use physical keys so the shortcuts also work with a cyrillic layout
+function ctrlShortcut(e,code){
+  return (e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.code===code;
+}
+(function(){
+  const hotkeys=new Set(['Escape','F4','F5','F6','F7','F11']);
+  const commands=['KeyF','KeyO','Comma'];
+  const zoomKeys=new Set(['Equal','Minus','Digit0','NumpadAdd','NumpadSubtract','Numpad0']);
+  const editKeys=new Set(['Backspace','Delete','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End']);
+  const editCommands=new Set(['KeyA','KeyC','KeyV','KeyX','KeyZ','KeyY']);
+  document.addEventListener('keydown',e=>{
+    const field=e.target?.closest?.('input:not([type="file"]),textarea,[contenteditable="true"]');
+    const control=e.ctrlKey||e.metaKey;
+    const plain=!control&&!e.altKey&&!e.shiftKey;
+    if(e.altKey&&!control&&!e.shiftKey&&e.key==='F4')return;
+    const appHotkey=(plain&&hotkeys.has(e.key))
+      ||commands.some(code=>ctrlShortcut(e,code))
+      ||(control&&!e.altKey&&zoomKeys.has(e.code)&&(!e.shiftKey||e.code==='Equal'));
+    if(appHotkey)return;
+    const composing=e.isComposing||e.key==='Process'||e.key==='Dead'
+      ||(e.getModifierState('AltGraph')&&e.key.length===1);
+    const editCommand=control&&!e.altKey&&editCommands.has(e.code)
+      &&(!e.shiftKey||e.code==='KeyV'||e.code==='KeyZ');
+    const textKey=field&&e.key!=='Tab'&&(composing||editCommand||(!e.altKey&&(
+      editKeys.has(e.key)||(!control&&(e.key.length===1
+        ||(e.key==='Enter'&&field.matches('textarea,[contenteditable="true"]')))))));
+    if(textKey)return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  },true);
+  document.addEventListener('dragstart',e=>e.preventDefault(),true);
+  // suppress autoscroll and back/forward without intercepting left clicks or wheel zoom
+  for(const type of ['mousedown','mouseup','auxclick']){
+    document.addEventListener(type,e=>{
+      if(e.button===1||e.button===3||e.button===4)e.preventDefault();
+    },true);
+  }
+})();
+document.addEventListener('keydown',e=>{
+  if(ctrlShortcut(e,'KeyF')){
+    e.preventDefault();
+    const input=document.querySelector('.adv-box.on .adv-search')||searchInput;
+    input.focus();input.select();
+  }
+  if((e.key==='F4'&&!e.altKey)||ctrlShortcut(e,'KeyO')){
+    e.preventDefault();
+    if(!e.repeat)essInput.click();
+  }
+});
+/* F11: full screen on and off (the app's window; in a browser, the page) */
+document.addEventListener('keydown',e=>{
+  if(e.key!=='F11'||e.repeat) return;
+  e.preventDefault();
+  const core=window.__TAURI__&&window.__TAURI__.core;
+  if(core&&core.invoke){core.invoke('toggle_fullscreen').catch(()=>{});return}
+  if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+  else document.documentElement.requestFullscreen().catch(()=>{});
+});
+/* annotation icons use focus to keep their tooltip open */
+document.addEventListener('mousedown',e=>{
+  const el=e.target.closest('button,label');
+  if(el&&!el.closest('.tip-host')) e.preventDefault();
+});
+/* a double click on empty space selects nothing */
+document.addEventListener('mousedown',e=>{
+  if(e.detail<2||e.target.closest('input,textarea')) return;
+  if(![...e.target.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())) e.preventDefault();
+});
+

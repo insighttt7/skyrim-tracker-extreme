@@ -1,0 +1,158 @@
+/* loading card: waiting, loading steps, error, done */
+body:not(.app-pre) .pre-card{display:none}
+.pre-card.pre-fast *,
+.pre-card.pre-fast *::before,
+.pre-card.pre-fast *::after{animation:none!important;transition:none!important}
+.pre-card strong{
+  display:block;
+  text-transform:uppercase;
+  margin-bottom:8px;
+  font-family:var(--f-title);
+  font-weight:600;
+  letter-spacing:.14em;
+  color:var(--nh-gold-hi)
+}
+.pre-card[data-state="done"]{border-color:color-mix(in srgb,var(--c-done) 60%,transparent)}
+.pre-card[data-state="error"]{border-color:color-mix(in srgb,var(--c-fail) 60%,transparent)}
+.pre-card{
+  color:var(--nh-dim);
+  font-size:15px;
+  position:relative;
+  margin:4px 0 24px;
+  padding:56px 24px;
+  text-align:center;
+  letter-spacing:.5px;
+  min-height:330px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  border:1px dashed var(--pre-line);
+  box-shadow:none
+}
+body:where(:not(.theme-parchment)) .pre-card{background:color-mix(in srgb,var(--nh-panel) 60%,transparent)}
+.pre-row{width:min(460px,100%);display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:13px}
+.pre-steps{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:20px;max-width:620px}
+.pre-st{display:none;flex-direction:column;align-items:center;width:100%;animation:preFade .45s ease}
+.pre-stage{color:var(--nh-ink);font-size:14px}
+.pre-stage span{color:var(--nh-dim)}
+.st-error .pre-file{margin-bottom:0}
+.pre-file{
+  margin-bottom:22px;
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-family:var(--f-ui);
+  font-size:14px;
+  color:var(--nh-dim)
+}
+.pre-file b{color:var(--nh-ink);font-weight:600}
+.pre-icon{position:relative;width:100px;height:100px;margin:0 auto 22px;animation:preFloat 4s ease-in-out infinite}
+.pre-icon > svg{width:100%;height:100%;display:block}
+.pre-card[data-state="loading"] .pre-icon{animation:preFloat 1.6s ease-in-out infinite}
+.pre-card[data-state="error"] .pre-icon{animation:none}
+.pre-icon line{stroke:#5c3a1a;opacity:.7}
+body:where(:not(.theme-parchment)) .pre-icon > svg{
+  filter:drop-shadow(1px 0 0 #c9a46a) drop-shadow(-1px 0 0 #c9a46a) drop-shadow(0 1px 0 #c9a46a) drop-shadow(0 -1px 0 #c9a46a) drop-shadow(0 8px 14px rgba(0,0,0,.6))
+}
+body:where(.theme-parchment) .pre-icon > svg{
+  filter:drop-shadow(1px 0 0 #2a1a0c) drop-shadow(-1px 0 0 #2a1a0c) drop-shadow(0 1px 0 #2a1a0c) drop-shadow(0 -1px 0 #2a1a0c) drop-shadow(0 8px 12px rgba(60,35,10,.35))
+}
+.pre-bar i::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);
+  background-size:60px 100%;
+  background-repeat:no-repeat;
+  animation:preShine 1.2s linear infinite
+}
+.pre-bar{width:min(460px,100%);position:relative;overflow:hidden;height:5px;background:color-mix(in srgb,var(--nh-brz) 16%,transparent)}
+/* fast bar; also beats the first-paint rule above */
+.pre-bar i{
+  position:absolute;
+  inset:0 auto 0 0;
+  width:0;
+  transition:width .35s cubic-bezier(.4,0,.2,1);
+  transition-duration:.15s !important;
+  background:linear-gradient(90deg,var(--nh-gold-lo),var(--nh-gold) 60%,var(--nh-gold-hi));
+  box-shadow:none
+}
+@media(prefers-reduced-motion: reduce){
+  .pre-bar i::after{display:none}
+}
+.pre-pct{font-family:var(--f-ui);font-weight:600;font-size:15px;color:var(--nh-gold-hi)}
+body:where(.theme-parchment) .pre-pct{letter-spacing:.5px}
+.stp.run{--c:var(--c-opt)}
+.stp.done{--c:var(--c-done)}
+.stp.fail{--c:var(--c-fail)}
+.stp{
+  display:inline-flex;
+  align-items:center;
+  line-height:1;
+  white-space:nowrap;
+  transition:background-color .25s,color .25s;
+  background:color-mix(in srgb,var(--c-not) 6%,transparent);
+  height:25px;
+  gap:6px;
+  font-family:var(--f-ui);
+  font-size:12.5px;
+  letter-spacing:.07em;
+  text-transform:uppercase
+}
+.stp svg{width:12px;height:12px}
+.pre-card[data-state="empty"] .st-empty,
+.pre-card[data-state="loading"] .st-loading,
+.pre-card[data-state="error"] .st-error,
+.pre-card[data-state="done"] .st-done{
+  display:flex
+}
+.st-empty strong,.st-loading strong{color:var(--pre-title)}
+.st-error strong{color:var(--c-fail)}
+.st-done strong{color:var(--c-done)}
+body.has-save .er-keep{display:block}
+.er-keep{display:none;margin-top:14px;color:var(--nh-dim);font-size:14px}
+.er-msg{max-width:520px;line-height:1.55;margin-bottom:8px;color:var(--nh-ink);font-family:var(--f-text)}
+.er-msg b{color:var(--nh-gold-hi)}
+.er-actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;justify-content:center}
+body:not(.has-save) #erBack{display:none}
+.pre-icon .seal svg{display:block;width:38px;height:38px}
+.pre-card[data-state="error"] .pre-icon .seal{display:flex}
+.pre-icon .seal{
+  position:absolute;
+  right:-6px;
+  bottom:0;
+  width:38px;
+  height:38px;
+  display:none;
+  color:#fff;
+  animation:prePop .35s cubic-bezier(.3,1.6,.5,1)
+}
+.btn-main svg{width:15px;height:15px}
+.btn-main{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:10px 18px;
+  border:none;
+  cursor:var(--cur-hand);
+  text-transform:uppercase;
+  transition:background-color .2s,color .2s,box-shadow .2s;
+  border-radius:2px;
+  font-family:var(--f-ui);
+  font-weight:500;
+  font-size:14px;
+  letter-spacing:.08em;
+  background:var(--nh-act);
+  color:var(--nh-gold-hi);
+  box-shadow:inset 0 0 0 1px var(--nh-gold)
+}
+.btn-main:hover{background:color-mix(in srgb,var(--nh-brz) 26%,transparent);color:var(--nh-gold-hi);box-shadow:inset 0 0 0 1px var(--nh-gold-hi)}
+.btn-sec{background:color-mix(in srgb,var(--nh-panel) 70%,transparent);color:var(--nh-ink);box-shadow:inset 0 0 0 1px var(--nh-line)}
+.btn-sec:hover{background:var(--nh-panel2);color:var(--nh-gold-hi);box-shadow:inset 0 0 0 1px var(--nh-line2)}
+.stp.run .ic-wait,.stp.done .ic-wait,.stp.fail .ic-wait{display:none}
+.stp.run .ic-run{display:block;animation:preSpin 1s linear infinite}
+.stp .ic-done,.stp .ic-run,.stp .ic-fail{display:none}
+.stp.done .ic-done{display:block}
+.stp.fail .ic-fail{display:block}
