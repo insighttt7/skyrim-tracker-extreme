@@ -80,7 +80,7 @@ function applyRules(d){
     model[cat]=rows.map(q=>({key:q.dataset.key,addon:q.dataset.addon||'',plugin:q.dataset.plugin||'',
       rawKey:q.dataset.addon?q.dataset.key.slice(q.dataset.addon.length+1):q.dataset.key}));
   });
-  const result=window.SteRules.evaluate(TABLE_RULES,d,model,{branches:window.__QUEST_TAGS__.branches});
+  const result=window.SteRules.evaluate(TABLE_RULES,d,model);
   RULE_EFFECTS=result.effects;
   if(result.errors.length&&window.SteApp?.ruleErrors) window.SteApp.ruleErrors(result.errors);
   const sets={quests:QUEST_DONE,locations:DISCOVERED_LOCATIONS,spells:LEARNED_SPELLS,
