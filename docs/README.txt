@@ -159,7 +159,8 @@ Top bar
     you pick is remembered.
   - Choose .ess file: loads a save. After loading it shows the save's name.
   - SKYRIM title.
-  - Search: searches every category at once by name or by FormID / Editor ID.
+  - Search: find entries across all categories by English or translated
+    name. You can also search for quests by Editor ID.
   - Settings button (the gear next to the search, or F6): opens the
     Settings box, see below.
 
@@ -231,7 +232,7 @@ Settings box (gear button or F6)
     save is loaded. The button asks "Sure?" first: click it again within
     3 seconds.
   - VIEW
-      Show Editor IDs         Show or hide row IDs. Search still finds them.
+      Show Editor IDs         Show or hide quest Editor IDs.
       Fast loading            Skip loading animations (see chapter 4).
   - TOOLS
       Save Details (F7)       Inspect quest stages and item storage.
@@ -251,7 +252,8 @@ Settings box (gear button or F6)
 Save Details (Settings > Tools, or F7)
   Load a save with F4, then choose Collectibles, Quests or Books in F7.
   Press Ctrl + F to search the selected list by English or translated name,
-  ID or plugin. For stored items you can also search by house or storage ID.
+  Editor ID, FormID or plugin name. For stored items you can also search
+  by house or storage ID.
   Each list remembers its search and selection as you switch between them.
 
   Select a row on the left to inspect it. Click an ID or plugin name on the
@@ -343,8 +345,8 @@ Content tags
   A teal tag with a short name - the entry comes from an add-on (see
   chapter 12).
 
-To see the available Editor IDs and FormIDs beside entries, enable
-Show Editor IDs in Settings (F6) > View. Search works with IDs hidden.
+To see Editor IDs next to quest names, turn on Show Editor IDs in
+Settings (F6) > View. You can search by Editor ID even when it is hidden.
 
 
 ==============================================================================
@@ -727,8 +729,8 @@ Installing translations
 
 The selected language changes entry names. The interface stays in
 English, and untranslated entries keep their English names. You can
-search by English or translated name, FormID or Editor ID. Save Details
-also displays and sorts names in the selected language.
+search by either name. Save Details also displays and sorts names in
+the selected language.
 
 If a language is missing, check for an extra folder such as lang\lang\.
 Move the .json files directly into lang\ and restart STE. STE skips
