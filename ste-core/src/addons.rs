@@ -440,19 +440,6 @@ fn hex(s: &str, col: &str) -> Result<(), String> {
     Ok(())
 }
 
-fn tags(r: &Row) -> Result<(), String> {
-    for t in r.get("Tags").unwrap_or("").split(LIST_SEPARATOR) {
-        let t = t.trim();
-        if let Some(b) = t.strip_prefix("Branch=") {
-            match b.split_once(':') {
-                Some((g, x)) if !g.trim().is_empty() && !x.trim().is_empty() => {}
-                _ => return Err(format!("tag {t} is not Branch=group:branch")),
-            }
-        }
-    }
-    Ok(())
-}
-
 /// the values of one row; `vanilla` tells new rows from replaced ones
 fn check_row(file: &str, r: &Row, vanilla: &HashSet<String>) -> Result<(), String> {
     let g = |c: &str| r.get(c).unwrap_or("").trim();
@@ -483,7 +470,6 @@ fn check_row(file: &str, r: &Row, vanilla: &HashSet<String>) -> Result<(), Strin
     }
     match file {
         "quests_tracker.csv" => {
-            tags(r)?;
             if new_row && (g("Tab").is_empty() || g("Section").is_empty()) {
                 return Err(format!("{} is a new row and has no Tab or Section", g("Key")));
             }
@@ -517,7 +503,6 @@ fn check_row(file: &str, r: &Row, vanilla: &HashSet<String>) -> Result<(), Strin
             }
         }
         "locations_tracker.csv" => {
-            tags(r)?;
             let ms: Vec<&str> = g("MarkerFormIDs").split(LIST_SEPARATOR).map(str::trim).filter(|m| !m.is_empty()).collect();
             if ms.is_empty() {
                 return Err("no MarkerFormIDs".into());
@@ -528,7 +513,6 @@ fn check_row(file: &str, r: &Row, vanilla: &HashSet<String>) -> Result<(), Strin
         }
         "spells_tracker.csv" | "shouts_tracker.csv" | "enchanting_tracker.csv" | "ingredients_tracker.csv"
         | "perks_tracker.csv" => {
-            tags(r)?;
             if g("Plugin").is_empty() {
                 return Err("no Plugin".into());
             }
@@ -540,7 +524,6 @@ fn check_row(file: &str, r: &Row, vanilla: &HashSet<String>) -> Result<(), Strin
             }
         }
         "books_tracker.csv" | "collectibles_tracker.csv" => {
-            tags(r)?;
             let bs: Vec<&str> = g("BaseKeys").split(LIST_SEPARATOR).map(str::trim).filter(|m| !m.is_empty()).collect();
             if bs.is_empty() {
                 return Err("no BaseKeys".into());
