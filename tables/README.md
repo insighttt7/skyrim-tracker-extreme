@@ -99,7 +99,7 @@ The category names are `QUEST`, `LOCATION`, `SPELL`, `SHOUT`, `ENCHANTMENT`, `IN
 | `failed` | The source quest has its failure flag set. |
 | `stage` | The highest reached stage of the source quest equals `StageFB`. |
 
-Only quests support `failed` and `stage`. For `stage`, enter a decimal number from 0 to 65535 in `StageFB`. Leave it empty for all other conditions.
+Only quests support `failed` and `stage`. For `stage`, run [`ExportAddonQuests.pas`](https://github.com/insighttt7/ste-addons-kit/blob/main/scripts/ExportAddonQuests.pas) in SSEEdit to generate `quests_info.csv`. Find the source quest by matching `Plugin` and `LocalID` to `PluginFB` and `LocalIDFB`. From the `~`-separated list in `AllStages`, copy the single stage number you want the rule to match into `StageFB`. Leave `StageFB` empty for all other conditions.
 
 For `INGREDIENT`, `BOOK` and `COLLECTIBLE` sources, a matching `KeyFB` checks the tracked row, including its alternate records or item requirements. Without a matching key, the rule checks `PluginFB` and `LocalIDFB` directly. For an ingredient row, `done` requires a fully learned version. Two partial versions cannot complete it. `QUEST` conditions read the source record's own saved flags and stages, before any `OverrideMap` thresholds or rule effects. `SHOUT` refers to an individual Word of Power.
 
