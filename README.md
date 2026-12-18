@@ -2,7 +2,7 @@
 
 Skyrim Tracker Extreme (STE) is a Windows desktop app that tracks completion in Skyrim Special Edition and Anniversary Edition. It reads Skyrim save files (`.ess`) without modifying them and compares progress between saves. This repository contains the Rust parser, Tauri desktop app, web interface and tracking tables.
 
-[Downloads](https://www.nexusmods.com/skyrimspecialedition/mods/193801) | [User manual](docs/README.txt) | [Build requirements](BUILD.md) | [Changelog](CHANGELOG.md)
+[Downloads](https://www.nexusmods.com/skyrimspecialedition/mods/193801) · [User manual](docs/README.txt) · [Build requirements](BUILD.md) · [Changelog](CHANGELOG.md) · [Add-on Kit](https://github.com/insighttt7/ste-addons-kit)
 
 ## Repository guide
 
@@ -76,6 +76,8 @@ The [table reference](tables/README.md) lists the headers, key formats and rule 
 Entries have stable keys shared by the parser and interface. Their displayed names and positions are separate from those identities. The CSV sequence and grouping fields determine how the lists are arranged.
 
 Rules are evaluated against facts from the save. Each rule describes one action, and a stage condition matches the exact saved stage.
+
+To track a mod's quests, locations or other content without editing the base tables, use the [STE Add-on Kit](https://github.com/insighttt7/ste-addons-kit). The kit includes SSEEdit export scripts and CSV templates. See the [example add-on](https://github.com/insighttt7/ste-addons-kit/blob/main/example/addons/ste-test/readme.txt) to get started.
 
 ## File formats
 
