@@ -212,7 +212,7 @@ Skyrim;Regions;Eastmarch;Miscellaneous Quests;Find the Thalmor Assassin;MQ201Mal
 Skyrim;Regions;Eastmarch;Miscellaneous Quests;That Was Always There;Favor019;Favor019;;Skyrim.esm:03F4EC=Favor019;;20;;flag;;
 Skyrim;Regions;Eastmarch;Miscellaneous Quests;Extracting an Argonian;DarkwaterCrossingDerkeethusRescueQuest;DarkwaterCrossingDerkeethusRescueQuest;;Skyrim.esm:076B4A=DarkwaterCrossingDerkeethusRescueQuest;;200;;flag;;
 Skyrim;Regions;Eastmarch;Miscellaneous Quests;Dravynea's Frost Salts;FreeformKynesgroveA;FreeformKynesgroveA;;Skyrim.esm:069043=FreeformKynesgroveA;FreeformKynesgroveA:200;;;override;;
-Skyrim;Regions;Eastmarch;Miscellaneous Quests;Harsh Master;FreeformShipsWindhelm;FreeformShipsWindhelm;;Skyrim.esm:094158=FreeformShipsWindhelm;FreeformShipsWindhelm:200;20;;override;;
+Skyrim;Regions;Eastmarch;Miscellaneous Quests;Harsh Master;FreeformShipsWindhelm;FreeformShipsWindhelm;;Skyrim.esm:094158=FreeformShipsWindhelm;FreeformShipsWindhelm:20;20;;override;;
 Skyrim;Regions;Eastmarch;Miscellaneous Quests;Thane of Eastmarch;Favor254;Favor254;;;;;;handle;;
 Skyrim;Regions;Hjaalmarch;Other Quests;Laid to Rest;MS14;MS14;;Skyrim.esm:025F3E=MS14;;200;;flag;;
 Skyrim;Regions;Hjaalmarch;Other Quests;Rising at Dawn;VC01;VC01;;Skyrim.esm:05C625=VC01;;200;;flag;;
@@ -294,7 +294,7 @@ Skyrim;Regions;Whiterun Hold;Miscellaneous Quests;Thane of Whiterun;Favor253;Fav
 Skyrim;Regions;Falkreath Hold;;Dark Ancestor;FreeformFalkreathQuest03~FreeformFalkreathQuest03B;FreeformFalkreathQuest03|FreeformFalkreathQuest03B;;Skyrim.esm:0B83C3=FreeformFalkreathQuest03~Skyrim.esm:0D6986=FreeformFalkreathQuest03B;;200;;flag;;
 Skyrim;Regions;Falkreath Hold;;Composure, Speed, and Precision;dunArcherQST;dunArcherQST;;Skyrim.esm:0CAB3C=dunArcherQST;dunArcherQST:100;;;override;;
 Skyrim;Regions;Falkreath Hold;;Thane of Falkreath;Favor258;Favor258;;;;;;handle;;
-Skyrim;Regions;The Pale;;Salty Sea-Dogs;FreeformShipsDawnstar;FreeformShipsDawnstar;;Skyrim.esm:094152=FreeformShipsDawnstar;FreeformShipsDawnstar:200;20;;override;;
+Skyrim;Regions;The Pale;;Salty Sea-Dogs;FreeformShipsDawnstar;FreeformShipsDawnstar;;Skyrim.esm:094152=FreeformShipsDawnstar;FreeformShipsDawnstar:20;20;;override;;
 Skyrim;Regions;The Pale;;Thane of the Pale;Favor256;Favor256;;;;;;handle;;
 Skyrim;Regions;Winterhold;;Drowned Sorrows;FreeformWinterholdC;FreeformWinterholdC;;Skyrim.esm:064EA8=FreeformWinterholdC;FreeformWinterholdC:40;;;override;;
 Skyrim;Regions;Winterhold;;Thane of Winterhold;Favor257;Favor257;;;;;;handle;;
