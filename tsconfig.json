@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target":"ES2022",
+    "module":"ESNext",
+    "moduleDetection":"legacy",
+    "lib":["ES2022","DOM","DOM.Iterable"],
+    "strict":true,
+    "noEmitOnError":true,
+    "removeComments":true,
+    "rootDir":".",
+    "outDir":".ste-js",
+    "types":[]
+  },
+  "include":["web/**/*.ts","src-tauri/src/*.ts"]
+}

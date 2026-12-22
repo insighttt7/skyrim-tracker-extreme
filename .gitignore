@@ -1,6 +1,7 @@
 # Build output
 target/
 dist/
+/out/
 src-tauri/gen/
 src-tauri/gen-web/
 
@@ -11,9 +12,13 @@ data/
 *.tracker.json
 settings.json
 error.log
+settings.json.*.tmp
 
 # OS / editor
 Thumbs.db
 Desktop.ini
 .vscode/
 .idea/
+
+node_modules/
+.ste-js/

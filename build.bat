@@ -6,6 +6,10 @@ title Skyrim Tracker Extreme - build
 echo Skyrim Tracker Extreme: building the exe
 echo.
 where cargo >nul 2>&1 || (echo Rust ^(cargo^) was not found. Install Rust first - see BUILD.md. & goto fail)
+where node >nul 2>&1 || (echo Install Node.js - see BUILD.md. & goto fail)
+where npm >nul 2>&1 || (echo Install npm - see BUILD.md. & goto fail)
+node --version
+call npm --version
 cargo --version
 echo.
 
@@ -14,7 +18,7 @@ call :remap "%USERPROFILE%" "~"
 if defined CARGO_HOME call :remap "%CARGO_HOME%" "cargo"
 
 echo [1/3] Compiling...
-cargo build --release || goto fail
+cargo build --release --locked || goto fail
 echo.
 
 echo [2/3] Collecting dist\...

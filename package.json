@@ -1,0 +1,12 @@
+{
+  "name": "ste-ui",
+  "private": true,
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "node src-tauri/build_support/ui.cjs",
+    "test": "npm run build && node tests/ui.test.cjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

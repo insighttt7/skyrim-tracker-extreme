@@ -10,8 +10,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+      - run: npm test
       - name: Build
-        run: cargo build --release
+        run: cargo build --release --locked
 
       - name: Collect
         shell: pwsh
