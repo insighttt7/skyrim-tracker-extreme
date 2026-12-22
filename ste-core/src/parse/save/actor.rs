@@ -55,9 +55,9 @@ fn find_actor_spells_raw(block: &[u8]) -> Vec<u32> {
 
 /// current and maximum health / magicka / stamina, before display rounding
 #[derive(Debug, PartialEq)]
-pub(in crate::parse) struct PlayerVitals {
-    pub(in crate::parse) current: [f32; 3],
-    pub(in crate::parse) maximum: [f32; 3],
+pub struct PlayerVitals {
+    pub current: [f32; 3],
+    pub maximum: [f32; 3],
 }
 
 /// six actor-value tables, tables 2 and 3 hold current and maximum values

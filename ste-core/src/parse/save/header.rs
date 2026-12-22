@@ -2,19 +2,19 @@ use crate::inflate::zlib_decompress;
 use crate::lz4::decompress_block;
 use crate::reader::{Eof, Reader};
 
-pub(in crate::parse) struct Header {
-    pub(in crate::parse) starting_offset: usize,
-    pub(in crate::parse) comp_type: u16,
-    pub(in crate::parse) version: u32,
-    pub(in crate::parse) save_number: u32,
-    pub(in crate::parse) name: String,
-    pub(in crate::parse) level: u32,
-    pub(in crate::parse) location: String,
-    pub(in crate::parse) game_date: String,
-    pub(in crate::parse) race_eid: String,
-    pub(in crate::parse) sex: u16,
-    pub(in crate::parse) cur_xp: f32,
-    pub(in crate::parse) needed_xp: f32,
+pub struct Header {
+    pub starting_offset: usize,
+    pub comp_type: u16,
+    pub version: u32,
+    pub save_number: u32,
+    pub name: String,
+    pub level: u32,
+    pub location: String,
+    pub game_date: String,
+    pub race_eid: String,
+    pub sex: u16,
+    pub cur_xp: f32,
+    pub needed_xp: f32,
 }
 
 pub(in crate::parse) fn parse_header(f: &mut Reader) -> Result<Header, String> {
