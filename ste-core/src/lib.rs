@@ -1,13 +1,17 @@
-//! Skyrim Tracker Extreme save parser. Standard library only.
+//! skyrim tracker extreme save parser using only the standard library
 
 pub mod addons;
-pub mod merge;
-pub mod rules;
+pub mod engine;
 mod inflate;
 mod lz4;
+pub mod merge;
 mod parse;
 mod pycsv;
 mod pyjson;
 mod reader;
+pub mod rules;
 
-pub use parse::{parse_save, parse_save_with_addons, ParseError, Tables, CSV_ORDER, STAGE_NAMES};
+pub use parse::{
+    CSV_ORDER, ParseError, STAGE_NAMES, Tables, extract_facts, model, parse_save, parse_save_with_addons,
+    parse_save_with_diagnostics,
+};

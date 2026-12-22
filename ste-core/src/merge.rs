@@ -384,8 +384,8 @@ mod tests {
     #[test]
     fn explicit_keys_preserve_order_and_translations() {
         let manifest = br#"{"format":"ste-addon/1","id":"ussep-compatibility","name":"Compatibility","version":"1.0.0","author":"Tests","tracker":"2.2.0","plugin":"Patch.esp","tag":"TEST"}"#;
-        let items = b"Block;Name;Tags;Mode;Required;BaseKeys;BaseEditorIDs;Key;PersistentRefs;After\nItems;Notched Pickaxe;;ANY;1;Skyrim.esm:1019D4;dunVolunruudPickaxe;dunVolunruudPickaxe;;";
-        let places = b"Block;SubBlock;Name;Tags;MarkerFormIDs;Key;After\nCaves;;The Chill;;unofficial skyrim special edition patch.esp:028852;unofficial skyrim special edition patch.esp:028852;Skyrim.esm:015D4D";
+        let items = b"Block;Name;Tags;MatchMode;RequiredCount;BaseIDs;BaseEditorIDs;Key;PersistentRefIDs;After\nItems;Notched Pickaxe;;ANY;1;Skyrim.esm:1019D4;dunVolunruudPickaxe;dunVolunruudPickaxe;;";
+        let places = b"Block;SubBlock;Name;Tags;MarkerIDs;Key;After\nCaves;;The Chill;;unofficial skyrim special edition patch.esp:028852;unofficial skyrim special edition patch.esp:028852;Skyrim.esm:015D4D";
         let files = [
             ("addon.json".into(), Ok(manifest.to_vec())),
             ("collectibles_tracker.csv".into(), Ok(items.to_vec())),
@@ -419,9 +419,9 @@ mod tests {
     fn location_references_match_keys_without_rewriting_form_ids() {
         let file = "locations_tracker.csv";
         let mut base = Tables::new();
-        base.insert(file.into(), b"Block;SubBlock;Name;Tags;MarkerFormIDs;Key\nCaves;;Alpha;;P.esm:1;P.esm:000001\nCaves;;Beta;;P.esm:2;P.esm:000002".to_vec());
+        base.insert(file.into(), b"Block;SubBlock;Name;Tags;MarkerIDs;Key\nCaves;;Alpha;;P.esm:000001;P.esm:000001\nCaves;;Beta;;P.esm:000002;P.esm:000002".to_vec());
         let manifest = br#"{"format":"ste-addon/1","id":"example","name":"Example","version":"1.0.0","author":"Tests","tracker":"2.2.0","plugin":"P.esm","tag":"TEST"}"#;
-        let locations = b"Block;SubBlock;Name;Tags;MarkerFormIDs;Key;After\nCaves;;Zulu;;P.esm:3~P.esm:4;Z|Key;P.esm:05000001";
+        let locations = b"Block;SubBlock;Name;Tags;MarkerIDs;Key;After\nCaves;;Zulu;;P.esm:000003~P.esm:000004;Z|Key;P.esm:05000001";
         let files = [
             ("addon.json".into(), Ok(manifest.to_vec())),
             (file.into(), Ok(locations.to_vec())),

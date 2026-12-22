@@ -1,10 +1,11 @@
+use crate::parse::model::RowFact;
 use crate::parse::save::actor::{PlayerVitals, parse_achr_actor_data, parse_npc_base_spells};
 use crate::parse::tables::read_table;
-use crate::parse::trackers::{TrackerContext, simple_final};
-use crate::parse::types::{Final, PKSet};
+use crate::parse::trackers::{TrackerContext, learned_rows};
+use crate::parse::types::PKSet;
 
 pub(in crate::parse) struct Spells {
-    pub(in crate::parse) rows: Vec<Final>,
+    pub(in crate::parse) rows: Vec<RowFact>,
     pub(in crate::parse) learned: PKSet,
     pub(in crate::parse) spells_list_ok: bool,
     pub(in crate::parse) player_vitals: Option<PlayerVitals>,
@@ -44,7 +45,7 @@ pub(in crate::parse) fn track_spells(ctx: &TrackerContext) -> Result<Spells, Str
         }
     }
 
-    let spells_final = simple_final(&spells_rows, &learned, "LEARNED", "NOT_LEARNED")?;
+    let spells_final = learned_rows(&spells_rows, &learned)?;
 
     Ok(Spells { rows: spells_final, learned, spells_list_ok, player_vitals })
 }

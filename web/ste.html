@@ -19,9 +19,10 @@
   css/statistics.css
   css/badges.css
   css/panels.css
+  css/progress-changed.css
   css/save-details.css
   css/settings.css
-  css/compatibility.css
+  css/patch-warning.css
   css/loader.css
   css/resources.css
 }}</style>
@@ -29,7 +30,7 @@
 
 </head>
 <body class="app-pre theme-parchment">
-<script>{{include js/initial-theme.js}}</script>
+<script>{{include ts/initial-theme.ts}}</script>
 <!-- Flask gradients (Ingredients retort chip) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -81,6 +82,7 @@
         <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         <input type="text" id="search" placeholder="Search name or ID...">
       </div>
+      <button class="theme-btn set-btn" type="button" title="Settings (F6 or Ctrl+,)" aria-label="Settings" aria-keyshortcuts="F6 Control+,"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.17 5.16L9.87 2.23L14.13 2.23L14.83 5.16L16.5 6.13L19.4 5.27L21.53 8.96L19.34 11.03L19.34 12.97L21.53 15.04L19.4 18.73L16.5 17.87L14.83 18.84L14.13 21.77L9.87 21.77L9.17 18.84L7.5 17.87L4.6 18.73L2.47 15.04L4.66 12.97L4.66 11.03L2.47 8.96L4.6 5.27L7.5 6.13Z"/><circle cx="12" cy="12" r="3.2"/></svg></button>
     </div>
   </div>
 
@@ -97,9 +99,9 @@
         <span class="pair"><span class="p-icon" title="Game date"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="11" height="10" rx="1"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/><path d="M5 9h1.5M7.25 9h1.5M9.5 9H11M5 11h1.5M7.25 11h1.5"/></svg></span><span class="p-k">Date:</span><span class="p-v">-</span></span>
       </div>
       <div class="p-row player-vitals" aria-label="Player attributes">
-        <span class="pair" data-vital="magicka"><span class="p-icon" title="Magicka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg></span><span class="p-k">Magicka:</span><span class="p-v">—</span></span>
-        <span class="pair" data-vital="health"><span class="p-icon" title="Health"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h4v4h4v4h-4v4H6v-4H2V6h4Z"/></svg></span><span class="p-k">Health:</span><span class="p-v">—</span></span>
-        <span class="pair" data-vital="stamina"><span class="p-icon" title="Stamina"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="2.7" r="1.3"/><path d="m8 5-2.2 2H2.5M8 5l2 3h3.5M8 5 6.8 9l2.7 2-1 3M6.8 9l-2 4H2"/></svg></span><span class="p-k">Stamina:</span><span class="p-v">—</span></span>
+        <span class="pair" data-vital="magicka"><span class="p-icon" title="Magicka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg></span><span class="p-k">Magicka:</span><span class="p-v">вЂ”</span></span>
+        <span class="pair" data-vital="health"><span class="p-icon" title="Health"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h4v4h4v4h-4v4H6v-4H2V6h4Z"/></svg></span><span class="p-k">Health:</span><span class="p-v">вЂ”</span></span>
+        <span class="pair" data-vital="stamina"><span class="p-icon" title="Stamina"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="2.7" r="1.3"/><path d="m8 5-2.2 2H2.5M8 5l2 3h3.5M8 5 6.8 9l2.7 2-1 3M6.8 9l-2 4H2"/></svg></span><span class="p-k">Stamina:</span><span class="p-v">вЂ”</span></span>
       </div>
       <div class="p-row">
         <span class="pair"><span class="p-icon" title="Plugins"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h4v2.5a1.5 1.5 0 1 0 3 0V3h4v4h-2.5a1.5 1.5 0 1 0 0 3H14v4H3z"/></svg></span><span class="p-k">Plugins:</span><span class="p-v">-</span></span>
@@ -121,13 +123,13 @@
       <div class="stat" data-go="enchanting" title="Open Enchanting"><span class="stat-name">Enchanting</span><span class="stat-val" data-stat><span class="done">3</span><span class="sep">/</span><span class="total">6</span></span><span class="sbar"><i></i></span></div>
       <div class="stat" data-go="collectibles" title="Open Collectibles"><span class="stat-name">Collectibles</span><span class="stat-val" data-stat><span class="done">0</span><span class="sep">/</span><span class="total">44</span></span><span class="sbar"><i></i></span></div>
       <div class="stat" data-go="locations" title="Open Locations"><span class="stat-name">Locations</span><span class="stat-val" data-stat><span class="done">59</span><span class="sep">/</span><span class="total">327</span></span><span class="sbar"><i></i></span></div>
-      <div class="stat" data-go="reagents" title="Open Ingredients"><span class="stat-name">Ingredients</span><span class="stat-val" data-stat><span class="done">3</span><span class="sep">/</span><span class="total">5</span></span><span class="sbar"><i></i></span></div>
+      <div class="stat" data-go="ingredients" title="Open Ingredients"><span class="stat-name">Ingredients</span><span class="stat-val" data-stat><span class="done">3</span><span class="sep">/</span><span class="total">5</span></span><span class="sbar"><i></i></span></div>
     </div>
   </div>
   <div class="tabs-row">
     <div class="icon-group left">
       <button class="icon-pill" title="Enchanting" data-tab="enchanting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg></button>
-      <button class="icon-pill" title="Ingredients" data-tab="reagents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></button>
+      <button class="icon-pill" title="Ingredients" data-tab="ingredients"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></button>
       <button class="icon-pill" title="Spells" data-tab="spells"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8L3 12l7.1 3.2L12 21l1.9-5.8L21 12l-7.1-3.2z"/></svg></button>
       <button class="icon-pill" title="Shouts" data-tab="shouts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 8 12l-5 2.5z" fill="currentColor"/><path d="M11 8.5a5 5 0 0 1 0 7"/><path d="M14.5 5.5a9.5 9.5 0 0 1 0 13"/><path d="M18 2.5a13.5 13.5 0 0 1 0 19M21.5 15h.5"/></svg></button>
       <button class="icon-pill" id="scrollBottomBtn" type="button" title="Scroll to bottom" aria-label="Scroll to bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 7 7 7-7"/><path d="m5 12 7 7 7-7"/></svg></button>
@@ -176,7 +178,7 @@
 
 <div class="pills-row">
   <div class="pill" data-tab="enchanting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg>Enchanting</div>
-  <div class="pill" data-tab="reagents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>Ingredients</div>
+  <div class="pill" data-tab="ingredients"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>Ingredients</div>
   <div class="pill" data-tab="spells"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>Spells</div>
   <div class="pill" data-tab="shouts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 8 12l-5 2.5z" fill="currentColor"/><path d="M11 8.5a5 5 0 0 1 0 7"/><path d="M14.5 5.5a9.5 9.5 0 0 1 0 13"/><path d="M18 2.5a13.5 13.5 0 0 1 0 19M21.5 15h.5"/></svg>Shouts</div>
   <div class="pill" data-tab="locations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Locations</div>
@@ -237,7 +239,7 @@
   </div>
 </div>
 <!-- Ingredients -->
-<div class="panel" data-panel="reagents">
+<div class="panel" data-panel="ingredients">
   <div class="sec"><div class="sec-t">INGREDIENTS<span class="tip-host"><button class="tip-icon" aria-label="Annotation" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg></button><div class="tip-box"><div class="tip-head"><span class="tip-title"><span class="tip-cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>Ingredients</span></div><div class="tip-body">Nature reveals her secrets one bite at a time - consume the ingredient raw or brew it into a potion to learn its properties, all 4 must be tasted before it registers <span class="chip-glue">as <span class="chip-inline"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Discovered</span>.</span></div></div></span></div>
   </div>
 </div>
@@ -260,63 +262,64 @@
 <script src="rules.js"></script>
 <script>
 {{include
-  js/tables.js
+  ts/dom.ts
+  ts/load-state.ts
+  ts/tables.ts
 }}</script>
 
 <script>
 {{include
-  js/rows.js
-  js/quests.js
-  js/locations.js
-  js/spells.js
-  js/perks.js
-  js/collectibles.js
-  js/books.js
-  js/shouts.js
-  js/enchanting.js
-  js/ingredients.js
-  js/filters.js
-  js/navigation.js
-  js/progress.js
-  js/plugins.js
-  js/keyboard.js
-  js/sticky-header.js
-  js/theme.js
-  js/save.js
-  js/initialize.js
-  js/loader.js
-  js/mini-profile.js
-  js/compact.js
-  js/tooltips.js
-  js/marks.js
-  js/optional-quests.js
+  ts/rows.ts
+  ts/engine.ts
+  ts/quests.ts
+  ts/locations.ts
+  ts/spells.ts
+  ts/perks.ts
+  ts/collectibles.ts
+  ts/books.ts
+  ts/shouts.ts
+  ts/enchanting.ts
+  ts/ingredients.ts
+  ts/search.ts
+  ts/filters.ts
+  ts/navigation.ts
+  ts/progress.ts
+  ts/plugin-filter.ts
+  ts/keyboard.ts
+  ts/sticky-header.ts
+  ts/animations.ts
+  ts/theme.ts
+  ts/comparison.ts
+  ts/save.ts
+  ts/initialize.ts
+  ts/loader.ts
+  ts/mini-profile.ts
+  ts/compact-rows.ts
+  ts/tooltips.ts
+  ts/marks.ts
+  ts/optional-quests.ts
 }}</script>
 
 <div class="zoom-badge" id="zoomBadge" aria-live="polite"><div class="zb-row"><span class="zb-l">Zoom</span><span class="zb-v">100%</span></div><div class="zb-bar"><i></i><b></b></div></div>
 <script>
 {{include
-  js/zoom.js
-  js/progress-changed.js
-  js/save-details.js
-  js/settings.js
+  ts/zoom.ts
+  ts/progress-changed.ts
+  ts/save-details.ts
+  ts/export.ts
+  ts/settings.ts
 }}</script>
 
 <script>
 {{include
-  js/animations.js
-}}</script>
-
-<script>
-{{include
-  js/collapse.js
+  ts/collapse.ts
 }}</script>
 <script>
-/* statistics tab, one-click copy, languages */
 (function(){
 {{include
-  js/copy.js
-  js/statistics.js
-  js/languages.js
+  ts/copy.ts
+  ts/statistics.ts
+  ts/languages.ts
 }}})();
 </script>
 

@@ -1,3 +1,4 @@
+use crate::parse::model::{RowFact, Status};
 pub(super) mod books;
 pub(super) mod collectibles;
 pub(super) mod enchanting;
@@ -22,7 +23,7 @@ use crate::parse::Tables;
 use crate::parse::save::changeforms::{ChangeForm, ChangeForms};
 use crate::parse::save::plugins::Plugins;
 use crate::parse::tables::{inner_key, read_table};
-use crate::parse::types::{Final, PKSet, fin};
+use crate::parse::types::PKSet;
 use crate::pycsv::{Row, py_int16};
 use crate::rules::Rule;
 
@@ -47,16 +48,17 @@ pub(super) struct TrackerResults {
 }
 
 pub(super) struct Learned {
-    pub(super) rows: Vec<Final>,
+    pub(super) rows: Vec<RowFact>,
     pub(super) keys: PKSet,
 }
 
-fn simple_final(rows: &[Row], set: &PKSet, yes: &'static str, no: &'static str) -> Result<Vec<Final>, String> {
+fn learned_rows(rows: &[Row], set: &PKSet) -> Result<Vec<RowFact>, String> {
     let mut out = Vec::new();
     for row in rows {
         let p = row.req("Plugin")?.trim().to_lowercase();
         let l = py_int16(row.req("LocalID")?.trim())?;
-        out.push(fin(&inner_key(row, row.req("EditorID")?), if set.contains(&p, l) { yes } else { no }));
+        let status = if set.contains(&p, l) { Status::Learned } else { Status::Incomplete };
+        out.push(RowFact::new(&inner_key(row, row.req("EditorID")?), status));
     }
     Ok(out)
 }
@@ -70,5 +72,5 @@ fn learned_forms(ctx: &TrackerContext, name: &str, forms: &[ChangeForm]) -> Resu
             keys.add(p, l);
         }
     }
-    Ok(Learned { rows: simple_final(&rows, &keys, "LEARNED", "NOT_LEARNED")?, keys })
+    Ok(Learned { rows: learned_rows(&rows, &keys)?, keys })
 }

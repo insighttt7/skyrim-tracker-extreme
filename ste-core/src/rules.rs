@@ -5,20 +5,20 @@ use crate::pycsv::{decode_utf8_sig, dict_reader, header, Row, LIST_SEPARATOR};
 use std::collections::{HashMap, HashSet};
 
 pub const COLUMNS: &[&str] = &[
-    "RuleID", "TypeFB", "PluginFB", "EditorIDFB", "LocalIDFB", "KeyFB",
-    "ConditionFB", "StageFB", "TypeRL", "KeyRL", "StatusRL", "CountRL",
+    "RuleID", "SourceType", "SourcePlugin", "SourceEditorID", "SourceLocalID", "SourceKey",
+    "Condition", "Stage", "TargetType", "TargetKeys", "TargetStatus", "TargetCount",
 ];
 
 pub const TYPES: &[(&str, &str, &str)] = &[
-    ("QUEST", "quests", "quests_tracker.csv"),
-    ("LOCATION", "locations", "locations_tracker.csv"),
-    ("SPELL", "spells", "spells_tracker.csv"),
-    ("SHOUT", "shouts", "shouts_tracker.csv"),
-    ("ENCHANTMENT", "enchanting", "enchanting_tracker.csv"),
-    ("INGREDIENT", "ingredients", "ingredients_tracker.csv"),
+    ("QUST", "quests", "quests_tracker.csv"),
+    ("LCTN", "locations", "locations_tracker.csv"),
+    ("SPEL", "spells", "spells_tracker.csv"),
+    ("WOOP", "shouts", "shouts_tracker.csv"),
+    ("ENCH", "enchanting", "enchanting_tracker.csv"),
+    ("INGR", "ingredients", "ingredients_tracker.csv"),
     ("PERK", "perks", "perks_tracker.csv"),
     ("BOOK", "books", "books_tracker.csv"),
-    ("COLLECTIBLE", "collectibles", "collectibles_tracker.csv"),
+    ("COLL", "collectibles", "collectibles_tracker.csv"),
 ];
 
 pub struct Rule {
@@ -36,6 +36,7 @@ pub struct Rule {
     pub addon: String,
 }
 
+#[derive(Clone, Copy)]
 pub struct Fact {
     pub done: Option<bool>,
     pub failed: Option<bool>,
@@ -50,12 +51,15 @@ impl Fact {
 }
 
 pub fn facts_json(rules: &[Rule], mut fact: impl FnMut(&Rule) -> Fact) -> String {
+    write_facts(rules.iter().map(|rule| (rule, fact(rule))))
+}
+
+pub(crate) fn write_facts<'a>(facts: impl Iterator<Item = (&'a Rule, Fact)>) -> String {
     let mut out = String::from("{");
-    for (i, rule) in rules.iter().enumerate() {
+    for (i, (rule, f)) in facts.enumerate() {
         if i > 0 { out.push(','); }
         let id = if rule.addon.is_empty() { rule.id.clone() } else { format!("{}:{}", rule.addon, rule.id) };
         crate::pyjson::string(&mut out, &id);
-        let f = fact(rule);
         let boolean = |v: Option<bool>| match v { Some(true) => "true", Some(false) => "false", None => "null" };
         out.push_str(&format!(":{{\"done\":{},\"failed\":{},\"stage\":{}}}",
             boolean(f.done), boolean(f.failed), f.stage.map(|n| n.to_string()).unwrap_or_else(|| "null".into())));
@@ -100,59 +104,59 @@ fn parse_row(r: &Row) -> Result<Rule, String> {
     if id.is_empty() || !id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-') {
         return Err("RuleID must use letters, digits, _ or -".into());
     }
-    let source_type = get("TypeFB");
-    let target_type = get("TypeRL");
+    let source_type = get("SourceType");
+    let target_type = get("TargetType");
     if category(&source_type).is_none() || category(&target_type).is_none() {
-        return Err("unknown TypeFB or TypeRL".into());
+        return Err("unknown SourceType or TargetType".into());
     }
-    let plugin = get("PluginFB");
+    let plugin = get("SourcePlugin");
     if plugin.is_empty() || plugin.chars().any(|c| matches!(c, ';' | ':' | '|' | '\n' | '\r')) {
-        return Err("PluginFB must name one plugin".into());
+        return Err("SourcePlugin must name one plugin".into());
     }
-    let local_text = get("LocalIDFB");
+    let local_text = get("SourceLocalID");
     if local_text.is_empty() || local_text.len() > 8 || !local_text.bytes().all(|b| b.is_ascii_hexdigit()) {
-        return Err("LocalIDFB must be a local hex ID".into());
+        return Err("SourceLocalID must be a local hex ID".into());
     }
-    let local = i64::from_str_radix(&local_text, 16).map_err(|_| "bad LocalIDFB")?;
-    if local > 0xFF_FFFF { return Err("LocalIDFB includes a load-order prefix".into()); }
-    let condition = get("ConditionFB");
+    let local = i64::from_str_radix(&local_text, 16).map_err(|_| "bad SourceLocalID")?;
+    if local > 0xFF_FFFF { return Err("SourceLocalID includes a load-order prefix".into()); }
+    let condition = get("Condition");
     if !["done", "not_done", "failed", "stage"].contains(&condition.as_str()) {
-        return Err("unknown ConditionFB".into());
+        return Err("unknown Condition".into());
     }
-    if ["stage", "failed"].contains(&condition.as_str()) && source_type != "QUEST" {
-        return Err("stage and failed require TypeFB=QUEST".into());
+    if ["stage", "failed"].contains(&condition.as_str()) && source_type != "QUST" {
+        return Err("stage and failed require SourceType=QUST".into());
     }
-    let stage_text = get("StageFB");
+    let stage_text = get("Stage");
     let stage = if condition == "stage" {
         if stage_text.is_empty() || !stage_text.bytes().all(|b| b.is_ascii_digit()) {
-            return Err("stage requires an integer StageFB".into());
+            return Err("stage requires an integer Stage".into());
         }
-        let n = stage_text.parse::<u16>().map_err(|_| "stage requires StageFB between 0 and 65535")?;
+        let n = stage_text.parse::<u16>().map_err(|_| "stage requires Stage between 0 and 65535")?;
         Some(i64::from(n))
     } else {
-        if !stage_text.is_empty() { return Err("StageFB must be empty unless ConditionFB=stage".into()); }
+        if !stage_text.is_empty() { return Err("Stage must be empty unless Condition=stage".into()); }
         None
     };
-    let source_key = get("KeyFB");
-    if get("EditorIDFB").contains(['|', LIST_SEPARATOR]) { return Err("EditorIDFB must contain at most one Editor ID".into()); }
-    if source_key.contains(LIST_SEPARATOR) { return Err("KeyFB must contain at most one key".into()); }
-    let targets: Vec<String> = get("KeyRL").split(LIST_SEPARATOR).map(|k| k.trim().to_string()).collect();
+    let source_key = get("SourceKey");
+    if get("SourceEditorID").contains(['|', LIST_SEPARATOR]) { return Err("SourceEditorID must contain at most one Editor ID".into()); }
+    if source_key.contains(LIST_SEPARATOR) { return Err("SourceKey must contain at most one key".into()); }
+    let targets: Vec<String> = get("TargetKeys").split(LIST_SEPARATOR).map(|k| k.trim().to_string()).collect();
     let mut seen = HashSet::new();
     for k in &targets {
-        if k.contains("||") { return Err("KeyRL uses ~ between keys, not ||".into()); }
+        if k.contains("||") { return Err("TargetKeys uses ~ between keys, not ||".into()); }
         if k.is_empty() || !seen.insert(k.to_lowercase()) {
-            return Err("KeyRL contains an empty or duplicate target".into());
+            return Err("TargetKeys contains an empty or duplicate target".into());
         }
     }
-    let status = get("StatusRL");
-    let count = get("CountRL");
+    let status = get("TargetStatus");
+    let count = get("TargetCount");
     if !["normal", "alternative", "done", "failed"].contains(&status.as_str()) {
-        return Err("unknown StatusRL".into());
+        return Err("unknown TargetStatus".into());
     }
-    if status == "failed" && target_type != "QUEST" {
-        return Err("StatusRL=failed requires TypeRL=QUEST".into());
+    if status == "failed" && target_type != "QUST" {
+        return Err("TargetStatus=failed requires TargetType=QUST".into());
     }
-    if !["keep", "include", "exclude"].contains(&count.as_str()) { return Err("unknown CountRL".into()); }
+    if !["keep", "include", "exclude"].contains(&count.as_str()) { return Err("unknown TargetCount".into()); }
     Ok(Rule { id, source_type, plugin, local, source_key, condition, stage,
         target_type, targets, status, count, addon: get("_Addon") })
 }
@@ -223,7 +227,7 @@ mod tests {
     #[test]
     fn addon_replaces_a_rule_and_off_restores_it() {
         let base = builtin_tables();
-        let a = addon(&base, &csv("cw_imperial_quests;QUEST;Skyrim.esm;CW02A;02D75C;CW02A;done;;QUEST;MQ101;done;keep"), None);
+        let a = addon(&base, &csv("cw_imperial_quests;QUST;Skyrim.esm;CW02A;02D75C;CW02A;done;;QUST;MQ101;done;keep"), None);
         assert!(a.error.is_none(), "{:?}", a.problems);
         let all = vec![a];
         let on = crate::merge::save_tables(&base, &all, &["patch".into()]);
@@ -247,7 +251,7 @@ mod tests {
         let rules = read(&merged.tables).unwrap();
         assert_eq!(rules.len(), 37);
         assert!(rules.iter().all(|r| r.id != "cw_imperial_quests"));
-        let broken = addon(&base, &csv("bad;QUEST;Skyrim.esm;CW02A;02D75C;CW02A;stage;;QUEST;MQ101;done;keep"), None);
+        let broken = addon(&base, &csv("bad;QUST;Skyrim.esm;CW02A;02D75C;CW02A;stage;;QUST;MQ101;done;keep"), None);
         assert!(broken.error.is_some());
     }
 
@@ -255,23 +259,31 @@ mod tests {
 
     #[test]
     fn preserves_composite_keys() {
-        let rules = parse(&csv("one;QUEST;Skyrim.esm;MQ1;000001;MQ1;done;;QUEST;MQ2|Title~MQ3;done;keep")).unwrap();
+        let rules = parse(&csv("one;QUST;Skyrim.esm;MQ1;000001;MQ1;done;;QUST;MQ2|Title~MQ3;done;keep")).unwrap();
         assert_eq!(rules[0].targets, ["MQ2|Title", "MQ3"]);
+    }
+
+    #[test]
+    fn rejects_invalid_category_codes() {
+        for code in ["QUEST", "SPELL", "REFR", "SHOU"] {
+            let body = format!("one;QUST;Skyrim.esm;MQ1;000001;MQ1;done;;{code};MQ2;done;keep");
+            assert!(parse(&csv(&body)).is_err());
+        }
     }
 
     #[test]
     fn rejects_bad_conditions() {
         for body in [
-            "one;QUEST;Skyrim.esm;MQ1;000001;MQ1;obtained;;QUEST;MQ2;done;keep",
-            "one;QUEST;Skyrim.esm;MQ1;000001;MQ1;not_obtained;;QUEST;MQ2;done;keep",
-            "one;QUEST;Skyrim.esm;MQ1;000001;MQ1;not_done;40;QUEST;MQ2;done;keep",
-            "one;QUEST;Skyrim.esm;MQ1;000001;MQ1;stage;;QUEST;MQ2;done;keep",
-            "one;QUEST;Skyrim.esm;MQ1;000001;MQ1;done;40;QUEST;MQ2;done;keep",
-            "one;SPELL;Skyrim.esm;Spell;000001;Spell;stage;40;QUEST;MQ2;done;keep",
-            "one;QUEST;Skyrim.esm;MQ1;01000001;MQ1;done;;QUEST;MQ2;done;keep",
-            "one;QUEST;Skyrim.esm;MQ1;000001;MQ1;done;;QUEST;MQ2~~MQ3;done;keep",
-            "one;QUEST;Skyrim.esm;MQ1;000001;MQ1;done;;QUEST;MQ2||MQ3;done;keep",
-            "one;QUEST;Skyrim.esm;MQ1;000001;MQ1;done;;SPELL;Spell;failed;keep",
+            "one;QUST;Skyrim.esm;MQ1;000001;MQ1;obtained;;QUST;MQ2;done;keep",
+            "one;QUST;Skyrim.esm;MQ1;000001;MQ1;not_obtained;;QUST;MQ2;done;keep",
+            "one;QUST;Skyrim.esm;MQ1;000001;MQ1;not_done;40;QUST;MQ2;done;keep",
+            "one;QUST;Skyrim.esm;MQ1;000001;MQ1;stage;;QUST;MQ2;done;keep",
+            "one;QUST;Skyrim.esm;MQ1;000001;MQ1;done;40;QUST;MQ2;done;keep",
+            "one;SPEL;Skyrim.esm;Spell;000001;Spell;stage;40;QUST;MQ2;done;keep",
+            "one;QUST;Skyrim.esm;MQ1;01000001;MQ1;done;;QUST;MQ2;done;keep",
+            "one;QUST;Skyrim.esm;MQ1;000001;MQ1;done;;QUST;MQ2~~MQ3;done;keep",
+            "one;QUST;Skyrim.esm;MQ1;000001;MQ1;done;;QUST;MQ2||MQ3;done;keep",
+            "one;QUST;Skyrim.esm;MQ1;000001;MQ1;done;;SPEL;Spell;failed;keep",
         ] { assert!(parse(&csv(body)).is_err(), "{body}"); }
     }
 
@@ -279,7 +291,7 @@ mod tests {
     fn completion_conditions_work_for_every_source_type() {
         for (kind, _, _) in TYPES {
             for condition in ["done", "not_done"] {
-                let body = format!("one;{kind};Skyrim.esm;Source;000001;Source;{condition};;QUEST;MQ2;done;keep");
+                let body = format!("one;{kind};Skyrim.esm;Source;000001;Source;{condition};;QUST;MQ2;done;keep");
                 let rules = parse(&csv(&body)).unwrap();
                 assert_eq!(rules[0].condition, condition);
                 assert_eq!(rules[0].stage, None);
@@ -289,7 +301,7 @@ mod tests {
 
     #[test]
     fn facts_preserve_false_and_unknown_without_duplicate_completion_fields() {
-        let rules = parse(&csv("one;QUEST;Skyrim.esm;MQ1;000001;MQ1;not_done;;QUEST;MQ2;done;keep")).unwrap();
+        let rules = parse(&csv("one;QUST;Skyrim.esm;MQ1;000001;MQ1;not_done;;QUST;MQ2;done;keep")).unwrap();
         assert_eq!(facts_json(&rules, |_| Fact::unknown()),
             "{\"one\":{\"done\":null,\"failed\":null,\"stage\":null}}");
         for (value, literal) in [(Some(true), "true"), (Some(false), "false"), (None, "null")] {

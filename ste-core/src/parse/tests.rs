@@ -32,6 +32,39 @@ fn empty_save_reports_all_stages_in_order() {
 }
 
 #[test]
+fn plugin_size_warnings_do_not_change_the_export() {
+    let mut raw = empty_save();
+    let tables = empty_tables();
+    let expected = parse_save(&raw, "test.ess", &tables, &mut |_| {}).unwrap();
+    // signature, header length, header and form version precede the size field
+    let offset = 13 + 4 + 48 + 1;
+    for declared in [3u32, 0, 5, u32::MAX] {
+        raw[offset..offset + 4].copy_from_slice(&declared.to_le_bytes());
+        let mut warnings = Vec::new();
+        let json = parse_save_with_diagnostics(
+            &raw, "test.ess", &tables, &[], &HashSet::new(), &mut |_| {}, &mut |s| warnings.push(s.to_owned()),
+        ).unwrap();
+        assert_eq!(json, expected);
+        if declared == 3 {
+            assert!(warnings.is_empty());
+        } else {
+            assert_eq!(warnings.len(), 1);
+            assert!(warnings[0].contains(&format!("declared {declared} bytes, read 3 bytes")));
+        }
+    }
+}
+
+#[test]
+fn truncated_plugin_list_still_fails_at_stage_two() {
+    let mut raw = empty_save();
+    raw.truncate(13 + 4 + 48 + 1 + 4 + 2);
+    let err = parse_save_with_diagnostics(
+        &raw, "test.ess", &empty_tables(), &[], &HashSet::new(), &mut |_| {}, &mut |_| panic!("unexpected warning"),
+    ).unwrap_err();
+    assert_eq!(err.stage, 2);
+}
+
+#[test]
 fn missing_tables_keep_their_original_error_stages() {
     for (name, stage, last) in
         [("quests_tracker.csv", 0, 3), ("perks_tracker.csv", 10, 10), ("books_tracker.csv", 12, 12)]
@@ -52,7 +85,7 @@ fn unreadable_quest_is_distinct_from_absent_quest() {
     let mut raw = empty_save();
     let mut tables = empty_tables();
     tables.insert("quests_tracker.csv".into(),
-        b"Key;FormIDCandidates;OverrideMap;Category\nBroken;P:1=A;;flag\nAbsent;P:2=B;;flag".to_vec());
+        b"Key;Candidates;StageOverrides;TrackingMode\nBroken;P:1=A;;flag\nAbsent;P:2=B;;flag".to_vec());
 
     // replace the empty plugin list and layout with a single truncated quest payload
     raw.truncate(raw.len() - (4 + 3 + 25 * 4 + 4));
@@ -78,23 +111,47 @@ fn unreadable_quest_is_distinct_from_absent_quest() {
 #[test]
 fn item_rules_do_not_require_a_synthetic_tracker_key() {
     let mut tables = empty_tables();
-    tables.insert("books_tracker.csv".into(), b"Key;BaseKeys;PersistentRefs\nTarget;Skyrim.esm:123;".to_vec());
+    tables.insert("books_tracker.csv".into(), b"Key;BaseIDs;PersistentRefIDs\nTarget;Skyrim.esm:123;".to_vec());
     let mut rules = crate::rules::COLUMNS.join(";");
-    for kind in ["BOOK", "COLLECTIBLE"] {
+    for kind in ["BOOK", "COLL"] {
         rules.push_str(&format!("\n{kind};{kind};Skyrim.esm;;456;;done;;BOOK;Target;done;keep"));
     }
     tables.insert("rules.csv".into(), rules.into_bytes());
     let json = parse_save(&empty_save(), "test.ess", &tables, &mut |_| {}).unwrap();
     assert!(json.contains(r#""ruleFacts":{"BOOK":{"done":null"#));
-    assert!(json.contains(r#""COLLECTIBLE":{"done":null"#));
+    assert!(json.contains(r#""COLL":{"done":null"#));
+}
+
+#[test]
+fn kagrumez_gems_count_individually_in_totals() {
+    use crate::engine::{Catalog, Category, Snapshot, Total};
+
+    let mut tables = empty_tables();
+    tables.insert("collectibles_tracker.csv".into(),
+        b"Block;Key;BaseIDs;PersistentRefIDs;MatchMode;RequiredCount\nItems;Gems;Dragonborn.esm:02145A;;COUNT;5".to_vec());
+    let catalog = std::sync::Arc::new(Catalog::from_page_tables(&tables).unwrap());
+    for done in [5, 2, 0] {
+        let mut facts = extract_facts(
+            &empty_save(), "test.ess", &tables, &[], &HashSet::new(), &mut |_| {}, &mut |_| {},
+        ).unwrap();
+        let gems = &mut facts.categories.collectibles[0];
+        gems.progress.as_mut().unwrap().have = done;
+        gems.status = if done == 5 { model::Status::Obtained } else { model::Status::Incomplete };
+        let snapshot = Snapshot::new(catalog.clone(), facts).unwrap();
+        let report = snapshot.progress(&HashSet::new());
+        let expected = Total { done, total: 5 };
+        assert_eq!(report.blocks[0], expected);
+        assert_eq!(report.panels["collectibles"], expected);
+        assert_eq!(report.totals[&Category::Collectibles], expected);
+    }
 }
 
 #[test]
 fn collectible_errors_take_precedence_over_book_errors() {
     let mut tables = empty_tables();
-    tables.insert("collectibles_tracker.csv".into(), b"Key;BaseKeys;PersistentRefs\nItem;Skyrim.esm:123;".to_vec());
+    tables.insert("collectibles_tracker.csv".into(), b"Key;BaseIDs;PersistentRefIDs\nItem;Skyrim.esm:123;".to_vec());
     tables.remove("books_tracker.csv");
     let err = parse_save(&empty_save(), "test.ess", &tables, &mut |_| {}).unwrap_err();
     assert_eq!(err.stage, 11);
-    assert_eq!(err.message, "column Mode missing");
+    assert_eq!(err.message, "column MatchMode missing");
 }

@@ -1,12 +1,13 @@
+use crate::parse::model::{RowFact, Status};
 use crate::parse::tables::{inner_key, read_table};
 use crate::parse::trackers::TrackerContext;
-use crate::parse::types::{Final, PKMap, fin};
+use crate::parse::types::PKMap;
 use crate::pycsv::{LIST_SEPARATOR, py_int16};
 
 const INGR_OBSERVED_FLAGS: u32 = 0x8000_0000;
 
 pub(in crate::parse) struct Ingredients {
-    pub(in crate::parse) rows: Vec<Final>,
+    pub(in crate::parse) rows: Vec<RowFact>,
     pub(in crate::parse) masks: PKMap<Option<u32>>,
 }
 
@@ -37,9 +38,9 @@ pub(in crate::parse) fn track_ingredients(ctx: &TrackerContext) -> Result<Ingred
         let l = py_int16(row.req("LocalID")?.trim())?;
         let mut candidates = vec![(p, l)];
         for candidate in
-            row.get("AltCandidates").unwrap_or("").split(LIST_SEPARATOR).map(str::trim).filter(|s| !s.is_empty())
+            row.req("AlternateCandidates")?.split(LIST_SEPARATOR).map(str::trim).filter(|s| !s.is_empty())
         {
-            let (plugin, rest) = candidate.split_once(':').ok_or("invalid ingredient AltCandidates")?;
+            let (plugin, rest) = candidate.split_once(':').ok_or("invalid ingredient AlternateCandidates")?;
             let local = py_int16(rest.split('=').next().unwrap_or("").trim())?;
             candidates.push((plugin.trim().to_lowercase(), local));
         }
@@ -58,25 +59,8 @@ pub(in crate::parse) fn track_ingredients(ctx: &TrackerContext) -> Result<Ingred
             }
         }
         let mask = if unknown && known != 15 { None } else { Some(known) };
-        let (status, known) = match mask {
-            None => ("UNKNOWN", "????".to_string()),
-            Some(m) => {
-                let bits: String = (0..4).map(|n| if m & (1 << n) != 0 { 'Y' } else { 'N' }).collect();
-                let k = bits.matches('Y').count();
-                (
-                    if k == 4 {
-                        "DISCOVERED"
-                    } else if k > 0 {
-                        "PARTIAL"
-                    } else {
-                        "NOT DISCOVERED"
-                    },
-                    bits,
-                )
-            }
-        };
-        let mut f = fin(&inner_key(row, row.req("EditorID")?), status);
-        f.known = Some(known);
+        let status = mask.map_or(Status::Unknown, |m| Status::Effects(m as u8));
+        let f = RowFact::new(&inner_key(row, row.req("EditorID")?), status);
         out.push(f);
     }
 

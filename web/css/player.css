@@ -244,3 +244,21 @@ body:where(.theme-parchment) .mini-prof .mav{
 .mini-prof.full .mpc{color:var(--c-done)}
 .mini-prof .mpc{margin-left:8px}
 
+
+/* keep the first panel and sticky transition paintable outside the page flow */
+body.app-pre .warm-panel,
+body.app-pre .warm-header{
+  display:block !important;
+  position:fixed;
+  inset:0;
+  max-width:1080px;
+  margin:auto;
+  overflow:clip;
+  opacity:.001;
+  pointer-events:none
+}
+body.app-pre .warm-header .player-panel,
+body.app-pre .warm-header .tabs-row{display:grid !important}
+body.app-pre .warm-header .pills-row,
+body.app-pre .warm-header .filters-row{display:flex !important}
+body.app-pre .warm-header .topbar .search{opacity:1;visibility:visible}

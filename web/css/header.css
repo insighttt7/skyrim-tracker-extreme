@@ -20,6 +20,11 @@
 body:where(:not(.theme-parchment)) .topbar.tb-stuck,body:where(:not(.theme-parchment)) .sticky-shell.stuck .tabs-row{box-shadow:0 8px 22px rgba(0,0,0,.55)}
 body:where(.theme-parchment) .topbar.tb-stuck,body:where(.theme-parchment) .sticky-shell.stuck .tabs-row{box-shadow:0 8px 20px rgba(90,60,25,.28)}
 .sticky-shell.stuck .topbar{box-shadow:none}
+/* prepare the sticky layers when transitions are disabled */
+@media(min-width:881px){
+  body.no-ui-animations .topbar,
+  body.no-ui-animations .tabs-row{will-change:transform}
+}
 @media(max-width:1099px){
   .topbar{grid-template-columns:auto 1fr;grid-template-areas:"c c" "l r";row-gap:14px}
   .topbar .center{grid-area:c}
@@ -94,9 +99,8 @@ body:where(.theme-parchment) .topbar .choose-btn.has-file:hover{color:color-mix(
 .search{display:flex;align-items:center;gap:10px;padding:11px 17px}
 .search svg{width:17px;height:17px;flex-shrink:0;color:currentColor}
 .search input{flex:1;min-width:0;background:transparent;border:none;outline:none;color:currentColor;text-transform:uppercase}
-body.app-pre .topbar .search{opacity:0;visibility:hidden}
-.topbar .search{transition:opacity .45s,visibility .45s,background-color .2s,color .2s,box-shadow .2s,background-image .2s}
-body.app-hold .topbar .search{opacity:0;visibility:hidden}
+body.app-pre .topbar .search{opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.topbar .search{transition:background-color .2s,color .2s,box-shadow .2s,background-image .2s}
 .search input::placeholder{text-transform:uppercase;letter-spacing:1px;color:var(--nh-dim);opacity:1}
 .topbar .search:focus-within{background:var(--nh-panel2);color:var(--nh-ink);box-shadow:inset 0 0 0 1px var(--nh-gold)}
 /* with a query the search keeps one look in every state */
@@ -109,7 +113,6 @@ body.app-hold .topbar .search{opacity:0;visibility:hidden}
   color:var(--nh-gold-hi);
   box-shadow:inset 0 0 0 1px var(--nh-gold)
 }
-.topbar .search.woke{animation:nhWake .9s ease}
 .topbar > .right .search{flex:1;min-width:0}
 body:where(.theme-parchment) :is(.theme-btn,.choose-btn,.search,.icon-pill,.btn-sec,.tf-btn):not(:hover):not(.active):not(:focus-within){
   background-color:rgba(230,216,181,.8)

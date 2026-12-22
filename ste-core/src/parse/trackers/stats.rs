@@ -4,7 +4,6 @@ use crate::parse::save::globals::global_block;
 use crate::parse::save::plugins::{Kind, Plugins};
 use crate::parse::tables::read_table;
 use crate::pycsv::Row;
-use crate::pyjson;
 use crate::reader::Reader;
 use std::collections::HashMap;
 
@@ -17,8 +16,12 @@ struct StatForm {
 fn load_stats_forms(rows: &[Row]) -> HashMap<(String, i64), StatForm> {
     let mut out = HashMap::new();
     for r in rows {
-        let (Some(p), Some(id)) = (r.get("Plugin"), r.get("LocalID")) else { continue };
-        let Ok(local) = i64::from_str_radix(id.trim(), 16) else { continue };
+        let (Some(p), Some(id)) = (r.get("Plugin"), r.get("LocalID")) else {
+            continue;
+        };
+        let Ok(local) = i64::from_str_radix(id.trim(), 16) else {
+            continue;
+        };
         out.insert(
             (p.trim().to_lowercase(), local),
             StatForm {
@@ -31,26 +34,44 @@ fn load_stats_forms(rows: &[Row]) -> HashMap<(String, i64), StatForm> {
     out
 }
 
-fn misc_stats_json(block: &[u8]) -> Option<String> {
+pub struct MiscStat {
+    pub name: String,
+    pub category: u8,
+    pub value: i32,
+}
+
+pub struct Favorite {
+    pub plugin: Option<String>,
+    pub local: i64,
+    pub editor_id: Option<String>,
+    pub name: Option<String>,
+    pub uses: usize,
+}
+
+pub struct Favorites {
+    pub weapon: Option<Favorite>,
+    pub spell: Option<Favorite>,
+    pub school: Option<(String, usize)>,
+    pub shout: Option<Favorite>,
+}
+
+pub struct Stats {
+    pub misc: Option<Vec<MiscStat>>,
+    pub favorites: Option<Favorites>,
+}
+
+fn misc_stats(block: &[u8]) -> Option<Vec<MiscStat>> {
     let mut r = Reader::new(block);
     let n = r.u32().ok()?;
-    let mut o = String::from("[");
-    for i in 0..n {
-        let name = r.wstring().ok()?;
-        let cat = r.u8().ok()?;
-        let value = r.i32().ok()?;
-        if i > 0 {
-            o.push(',');
-        }
-        o.push_str("{\"name\":");
-        pyjson::string(&mut o, &name);
-        o.push_str(&format!(",\"category\":{cat},\"value\":{value}}}"));
+    let mut rows = Vec::new();
+    for _ in 0..n {
+        rows.push(MiscStat {
+            name: r.wstring().ok()?,
+            category: r.u8().ok()?,
+            value: r.i32().ok()?,
+        });
     }
-    if r.pos != block.len() {
-        return None;
-    }
-    o.push(']');
-    Some(o)
+    (r.pos == block.len()).then_some(rows)
 }
 
 /// the three lists of the last uses: weapons, spells (and scrolls), shouts
@@ -91,31 +112,22 @@ fn most_used<K: PartialEq + Clone>(items: &[K]) -> Option<(K, usize)> {
     leader.map(|l| counts[l].clone())
 }
 
-fn favourite_json(pl: &Plugins, forms: &HashMap<(String, i64), StatForm>, list: &[u32]) -> String {
-    let Some((raw, uses)) = most_used(list) else { return "null".into() };
+fn favorite(pl: &Plugins, forms: &HashMap<(String, i64), StatForm>, list: &[u32]) -> Option<Favorite> {
+    let (raw, uses) = most_used(list)?;
     let (p, local, kind) = pl.resolve(raw);
-    let mut o = String::from("{\"plugin\":");
-    match p {
-        Some(name) if kind != Kind::Created => pyjson::string(&mut o, name),
-        _ => o.push_str("null"),
-    }
-    o.push_str(&format!(",\"id\":\"{:06X}\"", local.max(0)));
     let (lc, _, _) = pl.resolve_lc(raw);
-    match forms.get(&(lc.to_string(), local)).filter(|_| kind != Kind::Created) {
-        Some(f) => {
-            o.push_str(",\"editorId\":");
-            pyjson::string(&mut o, &f.editor_id);
-            o.push_str(",\"name\":");
-            pyjson::string(&mut o, &f.name);
-        }
-        None => o.push_str(",\"editorId\":null,\"name\":null"),
-    }
-    o.push_str(&format!(",\"uses\":{uses}}}"));
-    o
+    let form = forms.get(&(lc.to_string(), local)).filter(|_| kind != Kind::Created);
+    Some(Favorite {
+        plugin: p.filter(|_| kind != Kind::Created).map(str::to_owned),
+        local,
+        editor_id: form.map(|f| f.editor_id.clone()),
+        name: form.map(|f| f.name.clone()),
+        uses,
+    })
 }
 
 /// school with the most casts, spells without a school are left out
-fn favourite_school(pl: &Plugins, forms: &HashMap<(String, i64), StatForm>, list: &[u32]) -> String {
+fn favorite_school(pl: &Plugins, forms: &HashMap<(String, i64), StatForm>, list: &[u32]) -> Option<(String, usize)> {
     let mut schools = Vec::new();
     for &raw in list {
         let (lc, local, kind) = pl.resolve_lc(raw);
@@ -128,53 +140,22 @@ fn favourite_school(pl: &Plugins, forms: &HashMap<(String, i64), StatForm>, list
             schools.push(f.school.clone());
         }
     }
-    match most_used(&schools) {
-        Some((s, uses)) => {
-            let mut o = String::from("{\"name\":");
-            pyjson::string(&mut o, &s);
-            o.push_str(&format!(",\"uses\":{uses}}}"));
-            o
-        }
-        None => "null".into(),
-    }
+    most_used(&schools)
 }
 
-fn stats_json(
-    body: &[u8],
-    starting_offset: usize,
-    t1_offset: u32,
-    t1_count: u32,
-    t2_offset: u32,
-    t2_count: u32,
-    pl: &Plugins,
-    forms: &HashMap<(String, i64), StatForm>,
-) -> String {
-    let misc = global_block(body, t1_offset, t1_count, starting_offset, 0)
-        .and_then(misc_stats_json)
-        .unwrap_or_else(|| "null".into());
-    let fav = match global_block(body, t2_offset, t2_count, starting_offset, 102).and_then(usage_lists) {
-        Some([w, s, h]) => format!(
-            "{{\"weapon\":{},\"spell\":{},\"school\":{},\"shout\":{}}}",
-            favourite_json(pl, forms, &w),
-            favourite_json(pl, forms, &s),
-            favourite_school(pl, forms, &s),
-            favourite_json(pl, forms, &h)
-        ),
-        None => "null".into(),
-    };
-    format!("{{\"misc\":{misc},\"favorites\":{fav}}}")
-}
-
-pub(in crate::parse) fn track_stats(save: &SaveData, tables: &Tables) -> String {
-    let Ok(rows) = read_table(tables, "stats_forms.csv", true) else { return "null".into() };
-    stats_json(
-        save.body,
-        save.header.starting_offset,
-        save.table1_offset,
-        save.table1_count,
-        save.table2_offset,
-        save.table2_count,
-        &save.pl,
-        &load_stats_forms(&rows),
-    )
+pub(in crate::parse) fn track_stats(save: &SaveData, tables: &Tables) -> Option<Stats> {
+    let rows = read_table(tables, "stats_forms.csv", true).ok()?;
+    let forms = load_stats_forms(&rows);
+    let pl = &save.pl;
+    let offset = save.header.starting_offset;
+    let misc = global_block(save.body, save.table1_offset, save.table1_count, offset, 0).and_then(misc_stats);
+    let favorites = global_block(save.body, save.table2_offset, save.table2_count, offset, 102)
+        .and_then(usage_lists)
+        .map(|[w, s, h]| Favorites {
+            weapon: favorite(pl, &forms, &w),
+            spell: favorite(pl, &forms, &s),
+            school: favorite_school(pl, &forms, &s),
+            shout: favorite(pl, &forms, &h),
+        });
+    Some(Stats { misc, favorites })
 }

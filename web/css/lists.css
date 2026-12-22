@@ -17,7 +17,7 @@ body.searching .sec-t,body.searching .sec-tools{display:none}
 body :is(.sec-t,.cat-t,.res-h .nm,.tip-title){font-weight:400;color:var(--nh-head);letter-spacing:.07em}
 body:where(.theme-parchment) .sec-t::first-letter{color:var(--nh-gold)}
 .sec-tools{position:absolute;top:-7px;right:0;display:flex;gap:6px;z-index:2}
-.sec-tools .dn-btn.on{background:var(--nh-act);color:var(--nh-gold-hi);box-shadow:inset 0 0 0 1px var(--nh-gold)}
+.sec-tools .compact-button.on{background:var(--nh-act);color:var(--nh-gold-hi);box-shadow:inset 0 0 0 1px var(--nh-gold)}
 .title-line{flex:0 0 90px;position:relative}
 .title-line::after{content:'';position:absolute}
 .stx .top .title-line{width:220px;flex:none}
@@ -75,7 +75,7 @@ body :is(.cat .cat,.inner .cat){background:transparent}
   transition:background-color .2s cubic-bezier(.4,0,.2,1);
   gap:12px
 }
-body.dense .inner .cat-h{padding-top:10px;padding-bottom:10px}
+body.compact-rows .inner .cat-h{padding-top:10px;padding-bottom:10px}
 .cat-h:hover{background:var(--nh-hover)}
 @media(max-width:420px){
   .cat-h{padding-left:16px;padding-right:16px}
@@ -96,13 +96,13 @@ body.dense .inner .cat-h{padding-top:10px;padding-bottom:10px}
 .cat.open > .cat-h > .cat-t > .ar{transform:rotate(90deg)}
 .ar{display:inline-block;line-height:1;transition:transform .15s cubic-bezier(.4,0,.2,1);order:-1;color:var(--nh-gold);font-size:11px}
 .cat:not(.open) > .cat-b > .inner{display:none}
-body.dense .inner{padding-top:8px;padding-bottom:12px}
+body.compact-rows .inner{padding-top:8px;padding-bottom:12px}
 .inner{padding:12px 17px 17px;background-color:transparent;display:flex;flex-direction:column;gap:6px}
 
 /* rows: name, id, chips; the font follows the language (lang on the name) */
 .inner .q{padding:8px 17px}
 .q.hidden{display:none}
-body.dense .inner .q,body.dense .q{padding-top:3px;padding-bottom:3px}
+body.compact-rows .inner .q,body.compact-rows .q{padding-top:3px;padding-bottom:3px}
 .q{
   display:flex;
   align-items:center;
@@ -123,30 +123,30 @@ body.dense .inner .q,body.dense .q{padding-top:3px;padding-bottom:3px}
 }
 .q .q-n:hover,.q .q-id .qp:hover{text-decoration-color:currentColor}
 /* row names: Latin languages in the title font; others in their own font with the title-font space */
-html :is(.q .q-n,.pg-list .n):not([lang]),
-html :is(.q .q-n,.pg-list .n):lang(de),
-html :is(.q .q-n,.pg-list .n):lang(es),
-html :is(.q .q-n,.pg-list .n):lang(fr),
-html :is(.q .q-n,.pg-list .n):lang(it){
+html :is(.q .q-n,.progress-changed-list .n):not([lang]),
+html :is(.q .q-n,.progress-changed-list .n):lang(de),
+html :is(.q .q-n,.progress-changed-list .n):lang(es),
+html :is(.q .q-n,.progress-changed-list .n):lang(fr),
+html :is(.q .q-n,.progress-changed-list .n):lang(it){
   font-family:var(--f-entry);
   font-weight:400
 }
-html :is(.q .q-n,.pg-list .n,.adv-quest > span,.adv-title):is(:lang(pl),:lang(ja),:lang(zh-Hant)){font-family:var(--name-digits,'STE Digits'),'STE Title Strut',var(--f-text);font-weight:400}
-html :is(.q .q-n,.pg-list .n,.adv-quest > span,.adv-title):lang(ru){font-family:var(--name-digits,'STE Digits'),'STE Title Strut','STE Cyrillic Serif',var(--f-text)}
+html :is(.q .q-n,.progress-changed-list .n,.save-details-quest > span,.save-details-title):is(:lang(pl),:lang(ja),:lang(zh-Hant)){font-family:var(--name-digits,'STE Digits'),'STE Title Strut',var(--f-text);font-weight:400}
+html :is(.q .q-n,.progress-changed-list .n,.save-details-quest > span,.save-details-title):lang(ru){font-family:var(--name-digits,'STE Digits'),'STE Title Strut','STE Cyrillic Serif',var(--f-text)}
 /* the page is zoomed by 1.05 on wide screens: the text of rows and notes keeps 19px */
 @media(min-width:1400px){
-  :is(.q-n,body.dense .q-n,body.dense .inner .q-n,.tip-body,.er-msg){font-size:calc(19px / 1.05)}
+  :is(.q-n,body.compact-rows .q-n,body.compact-rows .inner .q-n,.tip-body,.er-msg){font-size:calc(19px / 1.05)}
 }
 @media(max-width:1399px){
-  :is(.q-n,body.dense .q-n,body.dense .inner .q-n,.tip-body,.er-msg){font-size:19px}
+  :is(.q-n,body.compact-rows .q-n,body.compact-rows .inner .q-n,.tip-body,.er-msg){font-size:19px}
 }
 .q-id{margin-left:auto;font-family:var(--f-ui);font-size:14px;letter-spacing:.04em}
 body.no-eid .q-id{display:none}
-body.dense .q-id{font-size:12.5px}
+body.compact-rows .q-id{font-size:12.5px}
 body:where(:not(.theme-parchment)) .q-id{color:color-mix(in srgb,var(--nh-faint) 60%,var(--nh-dim))}
 body:where(.theme-parchment) .q .q-id{color:#5a4730}
 /* dragon words in shouts */
-:is(.q .q-n,.pg-list .n) .dw{text-transform:uppercase;letter-spacing:.05em;font-family:var(--f-entry);font-weight:400}
+:is(.q .q-n,.progress-changed-list .n) .dw{text-transform:uppercase;letter-spacing:.05em;font-family:var(--f-entry);font-weight:400}
 .ma svg{width:15px;height:15px}
 .cat-h:hover > .ma,.ma:focus-visible{opacity:1}
 .ma{

@@ -1,5 +1,5 @@
-/* Progress Changed box, top left; Settings box, top right */
-.pg-box,.st-box{
+/* side panels and shared controls */
+.progress-changed-box,.settings-box{
   position:fixed;
   top:14px;
   left:14px;
@@ -13,27 +13,14 @@
   visibility:hidden;
   transition:opacity .25s,visibility .25s
 }
-.st-box{left:auto;right:14px;transform-origin:top right}
-.pg-box.on,.st-box.on{opacity:1;visibility:visible}
-:is(.pg-box,.st-box) .tip-head{flex:none}
-.pg-empty{flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px}
-.pg-box.empty-on .pg-list{display:none}
-.pg-box.empty-on .pg-empty{display:flex}
-.pg-list{flex:1;list-style:none;margin:0;padding:6px 0;overflow-y:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:none}
-.pg-list::-webkit-scrollbar{display:none}
-.pg-list li{display:flex;align-items:center;gap:11px;padding:6px 16px;color:var(--c)}
-.pg-list li.failed{--c:var(--c-fail)}
-.pg-list li.done{--c:var(--c-done)}
-.pg-list li.not{--c:var(--c-not)}
-.pg-list li .ic{flex:none;width:15px;height:15px}
-.pg-list .t{display:flex;flex-direction:column;gap:2px;min-width:0}
-.pg-list .n{font-size:18px;color:var(--nh-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pg-list .s{font-family:var(--f-ui);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--nh-dim)}
-.pg-foot,.st-foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 16px;border-top:1px solid var(--nh-line)}
+.settings-box{left:auto;right:14px;transform-origin:top right}
+.progress-changed-box.on,.settings-box.on{opacity:1;visibility:visible}
+:is(.progress-changed-box,.settings-box) .tip-head{flex:none}
+.progress-changed-foot,.settings-foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 16px;border-top:1px solid var(--nh-line)}
 .vs{display:flex;flex-direction:column;gap:3px;min-width:0;font-family:var(--f-ui)}
 .vs b{font-size:14px;font-weight:600;color:var(--nh-ink)}
 .vs span{font-size:13px;color:var(--nh-dim)}
-.pg-hide,.st-btn{
+.panel-button{
   padding:5px 12px;
   font-family:var(--f-ui);
   font-size:12.5px;
@@ -47,5 +34,5 @@
   cursor:var(--cur-hand,pointer);
   transition:color .15s,border-color .15s
 }
-.pg-hide:hover,.st-btn:hover{color:var(--nh-ink);border-color:var(--hide-hi)}
+.panel-button:hover{color:var(--nh-ink);border-color:var(--hide-hi)}
 

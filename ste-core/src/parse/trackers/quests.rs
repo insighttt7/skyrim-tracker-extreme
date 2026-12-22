@@ -1,9 +1,10 @@
+use crate::parse::model::{RowFact, Status};
 use crate::parse::Tables;
 use crate::parse::save::extradata::has_bit;
 use crate::parse::save::plugins::Plugins;
 use crate::parse::tables::{inner_key, read_table};
 use crate::parse::trackers::TrackerContext;
-use crate::parse::types::{Final, PKMap, PKSet, fin};
+use crate::parse::types::{PKMap, PKSet};
 use crate::pycsv::{LIST_SEPARATOR, Row, py_int10, py_int16};
 use crate::reader::{Eof, Reader};
 use crate::rules::Rule;
@@ -45,14 +46,14 @@ struct QRow {
     key: String,
     candidates: Vec<(String, i64, String)>,
     overrides: HashMap<String, i64>,
-    handle: bool,
+    manual: bool,
 }
 
 fn load_quest_tracker(rows: &[Row]) -> Result<Vec<QRow>, String> {
     let mut out = Vec::new();
     for row in rows {
         let mut candidates = Vec::new();
-        for entry in row.req("FormIDCandidates")?.split(LIST_SEPARATOR) {
+        for entry in row.req("Candidates")?.split(LIST_SEPARATOR) {
             let entry = entry.trim();
             if entry.is_empty() {
                 continue;
@@ -63,7 +64,7 @@ fn load_quest_tracker(rows: &[Row]) -> Result<Vec<QRow>, String> {
             candidates.push((plugin.trim().to_string(), local, sub.trim().to_string()));
         }
         let mut overrides = HashMap::new();
-        for entry in row.req("OverrideMap")?.split(LIST_SEPARATOR) {
+        for entry in row.req("StageOverrides")?.split(LIST_SEPARATOR) {
             let entry = entry.trim();
             if entry.is_empty() {
                 continue;
@@ -71,34 +72,34 @@ fn load_quest_tracker(rows: &[Row]) -> Result<Vec<QRow>, String> {
             let (sub, thr) = entry.rsplit_once(':').ok_or("not enough values to unpack")?;
             overrides.insert(sub.trim().to_string(), py_int10(thr.trim())?);
         }
-        let cat = match row.get("Category") {
-            Some(c) if !c.is_empty() => c,
-            _ => "flag",
-        }
-        .trim()
-        .to_lowercase();
-        let handle = cat == "handle";
-        if handle {
+        let manual = match row.req("TrackingMode")?.trim() {
+            "manual" => true,
+            "flag" => false,
+            "override" if !overrides.is_empty() => false,
+            "override" => return Err("TrackingMode override has no StageOverrides".into()),
+            mode => return Err(format!("invalid TrackingMode {mode}")),
+        };
+        if manual {
             candidates.clear();
             overrides.clear();
         } else if candidates.is_empty() {
             return Err(format!(
-                "quests_tracker.csv: row {} ({}) has no FormIDCandidates",
+                "quests_tracker.csv: row {} ({}) has no Candidates",
                 row.req("Key")?,
                 row.req("Name")?
             ));
         }
-        out.push(QRow { key: inner_key(row, row.req("Key")?), candidates, overrides, handle });
+        out.push(QRow { key: inner_key(row, row.req("Key")?), candidates, overrides, manual });
     }
     Ok(out)
 }
 
-pub(in crate::parse) struct QStat {
-    pub(in crate::parse) bit1: Option<bool>,
-    pub(in crate::parse) bit6: Option<bool>,
-    pub(in crate::parse) max_reached: Option<u16>,
-    pub(in crate::parse) stages: Vec<u16>,
-    pub(in crate::parse) stage_status: Vec<(u16, u8)>,
+pub struct QStat {
+    pub bit1: Option<bool>,
+    pub bit6: Option<bool>,
+    pub max_reached: Option<u16>,
+    pub stages: Vec<u16>,
+    pub stage_status: Vec<(u16, u8)>,
 }
 
 pub(in crate::parse) struct QuestIndex {
@@ -107,7 +108,7 @@ pub(in crate::parse) struct QuestIndex {
 }
 
 pub(in crate::parse) struct Quests {
-    pub(in crate::parse) rows: Vec<Final>,
+    pub(in crate::parse) rows: Vec<RowFact>,
     pub(in crate::parse) qstat: PKMap<QStat>,
     pub(in crate::parse) quest_unknown: PKSet,
 }
@@ -122,7 +123,7 @@ pub(in crate::parse) fn prepare_quests(tables: &Tables, rules: &[Rule], pl: &Plu
         }
     }
     for rule in rules {
-        if rule.source_type == "QUEST"
+        if rule.source_type == "QUST"
             && let Some(plugin) = pl.full.iter().chain(pl.lite.iter()).find(|p| p.eq_ignore_ascii_case(&rule.plugin))
         {
             quest_filter.add(plugin, rule.local);
@@ -169,34 +170,34 @@ pub(in crate::parse) fn track_quests(ctx: &TrackerContext, index: QuestIndex) ->
     }
     let mut quest_final = Vec::new();
     for qt in &quest_tracker {
-        if qt.handle {
-            quest_final.push(fin(&qt.key, "HANDLE"));
+        if qt.manual {
+            quest_final.push(RowFact::new(&qt.key, Status::Manual));
             continue;
         }
         let mut statuses = Vec::new();
         for (p, l, sub) in &qt.candidates {
             let s = match qstat.get(p, *l) {
-                None if quest_unknown.get(p, *l).is_some() => "UNKNOWN",
-                None => "NOT_IN_SAVE",
+                None if quest_unknown.get(p, *l).is_some() => Status::Unknown,
+                None => Status::Absent,
                 Some(st) => {
                     if st.bit6 == Some(true) {
-                        "FAILED"
+                        Status::Failed
                     } else if st.bit1 == Some(true) {
-                        "DONE (flag)"
+                        Status::DoneFlag
                     } else if matches!((qt.overrides.get(sub), st.max_reached), (Some(t), Some(m)) if m as i64 >= *t) {
-                        "DONE (stage override)"
+                        Status::DoneOverride
                     } else if st.bit1 == Some(false) {
-                        "NOT DONE"
+                        Status::Incomplete
                     } else {
-                        "UNKNOWN"
+                        Status::Unknown
                     }
                 }
             };
             statuses.push(s);
         }
-        let prio = ["DONE (flag)", "DONE (stage override)", "FAILED", "UNKNOWN", "NOT DONE", "NOT_IN_SAVE"];
-        let final_status = prio.iter().find(|p| statuses.contains(p)).copied().unwrap_or("NOT_IN_SAVE");
-        quest_final.push(fin(&qt.key, final_status));
+        let prio = [Status::DoneFlag, Status::DoneOverride, Status::Failed, Status::Unknown, Status::Incomplete, Status::Absent];
+        let final_status = prio.iter().find(|p| statuses.contains(p)).copied().unwrap_or(Status::Absent);
+        quest_final.push(RowFact::new(&qt.key, final_status));
     }
 
     Quests { rows: quest_final, qstat, quest_unknown }

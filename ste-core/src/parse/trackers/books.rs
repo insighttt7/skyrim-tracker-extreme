@@ -1,5 +1,5 @@
+use crate::parse::model::{RowFact, Status};
 use super::storage::{CollRow, Items, Matches, found_nonempty, item_result};
-use crate::parse::types::fin;
 
 pub(in crate::parse) fn track_books(rows: &[CollRow], hits: Matches) -> Items {
     let Matches { found, unknown } = hits;
@@ -7,13 +7,13 @@ pub(in crate::parse) fn track_books(rows: &[CollRow], hits: Matches) -> Items {
     for row in rows {
         let any = row.bases.iter().any(|(p, l)| found_nonempty(&found, p, *l));
         let status = if any {
-            "OBTAINED"
+            Status::Obtained
         } else if unknown {
-            "UNKNOWN"
+            Status::Unknown
         } else {
-            "NOT OBTAINED"
+            Status::Incomplete
         };
-        out.push(fin(&row.key, status));
+        out.push(RowFact::new(&row.key, status));
     }
     item_result(out, rows, &found)
 }

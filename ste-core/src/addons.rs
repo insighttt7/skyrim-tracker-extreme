@@ -10,20 +10,20 @@ pub const ADDON_FORMAT: &str = "ste-addon/1";
 /// the files an add-on may have, with the columns each must have
 pub const ADDON_FILES: [(&str, &[&str]); 14] = [
     ("rules.csv", crate::rules::COLUMNS),
-    ("quests_tracker.csv", &["Tab", "Section", "Block", "SubBlock", "Name", "EditorIDs", "Key", "NoCount",
-        "FormIDCandidates", "OverrideMap", "Category", "ContentPlugin", "After", "Tags"]),
-    ("locations_tracker.csv", &["Block", "SubBlock", "Name", "Tags", "MarkerFormIDs", "Key", "After"]),
+    ("quests_tracker.csv", &["Tab", "Section", "Block", "SubBlock", "Name", "Tags", "EditorIDs", "Key", "ExcludeFromTotal",
+        "Candidates", "StageOverrides", "CompletionStages", "FailureStages", "TrackingMode", "ContentPlugin", "After"]),
+    ("locations_tracker.csv", &["Block", "SubBlock", "Name", "Tags", "MarkerIDs", "Key", "After"]),
     ("spells_tracker.csv", &["Block", "SubBlock", "Name", "Tags", "Plugin", "LocalID", "EditorID", "After"]),
     ("shouts_tracker.csv", &["Block", "Name", "Tags", "Plugin", "LocalID", "EditorID", "After"]),
     ("enchanting_tracker.csv", &["Block", "Name", "Tags", "Plugin", "LocalID", "EditorID", "After"]),
-    ("ingredients_tracker.csv", &["Block", "Name", "Tags", "Plugin", "LocalID", "EditorID", "AltCandidates",
+    ("ingredients_tracker.csv", &["Block", "Name", "Tags", "Plugin", "LocalID", "EditorID", "AlternateCandidates",
         "ContentPlugin", "After"]),
-    ("perks_tracker.csv", &["Block", "SubBlock", "Name", "Tags", "Plugin", "LocalID", "EditorID", "Source", "After"]),
-    ("books_tracker.csv", &["Block", "SubBlock", "Name", "Tags", "BaseKeys", "BaseEditorIDs", "Key", "PersistentRefs", "After"]),
-    ("collectibles_tracker.csv", &["Block", "Name", "Tags", "Mode", "Required", "BaseKeys", "BaseEditorIDs", "Key", "PersistentRefs", "After"]),
+    ("perks_tracker.csv", &["Block", "SubBlock", "Name", "Tags", "Plugin", "LocalID", "EditorID", "Signature", "After"]),
+    ("books_tracker.csv", &["Block", "SubBlock", "Name", "Tags", "BaseIDs", "BaseEditorIDs", "Key", "PersistentRefIDs", "After"]),
+    ("collectibles_tracker.csv", &["Block", "Name", "Tags", "MatchMode", "RequiredCount", "BaseIDs", "BaseEditorIDs", "Key", "PersistentRefIDs", "After"]),
     ("stats_forms.csv", &["Signature", "Plugin", "LocalID", "EditorID", "Name", "School"]),
-    ("collectibles_houses.csv", &["Kind", "House", "Plugin", "LocalID"]),
-    ("map_markers.csv", &["FormID", "Plugin", "CanTravelTo"]),
+    ("collectibles_houses.csv", &["StorageType", "House", "Plugin", "LocalID"]),
+    ("map_markers.csv", &["Plugin", "LocalID", "Name", "CanTravelTo"]),
     ("remove.csv", &["Category", "Key"]),
 ];
 
@@ -233,9 +233,10 @@ mod table_tests {
 
     #[test]
     fn marker_table_requires_current_name_and_travel_column() {
-        let csv = "FormID;Plugin;CanTravelTo\n000123;P.esm;";
+        let csv = "Plugin;LocalID;Name;CanTravelTo\nP.esm;000123;Place;";
         assert!(load("map_markers.csv", csv).error.is_none());
         assert!(load("MapMarkerExport.csv", csv).error.unwrap().contains("map_markers.csv"));
+        assert!(load("map_markers.csv", &csv.replace("000123", "00000123")).error.is_some());
         let old = csv.replace("CanTravelTo", "AlwaysVisible");
         assert!(load("map_markers.csv", &old).error.unwrap().contains("CanTravelTo"));
     }
@@ -243,22 +244,23 @@ mod table_tests {
     #[test]
     fn location_keys_do_not_depend_on_marker_order() {
         let name = "locations_tracker.csv";
-        let csv = "Block;SubBlock;Name;Tags;MarkerFormIDs;Key;After\nCaves;;Place;;P:1~P:2;Stable|Place;";
-        for markers in ["P:1~P:2", "P:2~P:1"] {
-            let addon = load(name, &csv.replace("P:1~P:2", markers));
+        let csv = "Block;SubBlock;Name;Tags;MarkerIDs;Key;After\nCaves;;Place;;P:000001~P:000002;Stable|Place;";
+        for markers in ["P:000001~P:000002", "P:000002~P:000001"] {
+            let addon = load(name, &csv.replace("P:000001~P:000002", markers));
             assert!(addon.error.is_none(), "{:?}", addon.problems);
             let rows = dict_reader(std::str::from_utf8(&addon.tables[name]).unwrap());
             assert_eq!(row_key(name, &rows[0]).as_deref(), Some("Stable|Place"));
         }
-        let old = csv.replace("P:1~P:2", "P:1|P:2");
-        assert!(load(name, &old).error.unwrap().contains("MarkerFormIDs"));
+        assert!(load(name, &csv.replace("P:000001", "P:05000001")).error.is_some());
+        let old = csv.replace("P:000001~P:000002", "P:000001|P:000002");
+        assert!(load(name, &old).error.unwrap().contains("MarkerIDs"));
     }
 
     #[test]
     fn replacements_need_a_known_tab_and_valid_candidates() {
         let vanilla = HashSet::from(["example".to_string()]);
-        for line in [";Example;flag;P:1=A", "Skyrim;Example;handle;invalid"] {
-            let csv = format!("Tab;Key;Category;FormIDCandidates\n{line}");
+        for line in [";Example;flag;P:1=A", "Skyrim;Example;manual;invalid"] {
+            let csv = format!("Tab;Key;TrackingMode;Candidates\n{line}");
             assert!(check_row("quests_tracker.csv", &dict_reader(&csv)[0], &vanilla).is_err());
         }
     }
@@ -266,7 +268,7 @@ mod table_tests {
     #[test]
     fn list_separators_do_not_change_compound_keys() {
         let name = "books_tracker.csv";
-        let csv = "Block;SubBlock;Name;Tags;BaseKeys;BaseEditorIDs;Key;PersistentRefs;After\nBooks;;\"A; B\";;P:1~P:2;A~B;Stable|Key;P:3~P:4;X|Y";
+        let csv = "Block;SubBlock;Name;Tags;BaseIDs;BaseEditorIDs;Key;PersistentRefIDs;After\nBooks;;\"A; B\";;P:1~P:2;A~B;Stable|Key;P:3~P:4;X|Y";
         let addon = load(name, csv);
         assert!(addon.error.is_none(), "{:?}", addon.problems);
         assert_eq!(addon.tables[name].as_slice(), csv.as_bytes());
@@ -279,14 +281,15 @@ mod table_tests {
     #[test]
     fn quest_lists_require_tildes_and_source_labels_use_tags() {
         let name = "quests_tracker.csv";
-        let csv = "Tab;Section;Block;SubBlock;Name;EditorIDs;Key;NoCount;FormIDCandidates;OverrideMap;StageComplete;StageFailed;Category;ContentPlugin;After;Tags\nSkyrim;Main;Group;;Quest;A~B;A|B;;P:1=A~P:2=B;A:10~B:20;10~20;30~40;override;;;Optional~Dawnguard";
+        let csv = "Tab;Section;Block;SubBlock;Name;Tags;EditorIDs;Key;ExcludeFromTotal;Candidates;StageOverrides;CompletionStages;FailureStages;TrackingMode;ContentPlugin;After\nSkyrim;Main;Group;;Quest;Optional~Dawnguard;A~B;A|B;;P:1=A~P:2=B;A:10~B:20;10~20;30~40;override;;";
         let addon = load(name, csv);
         assert!(addon.error.is_none(), "{:?}", addon.problems);
         for list in ["A~B", "P:1=A~P:2=B", "A:10~B:20", "10~20", "30~40", "Optional~Dawnguard"] {
             let invalid = csv.replace(list, &list.replace('~', "|"));
             assert!(load(name, &invalid).error.unwrap().contains("line 2"));
         }
-        let old = csv.replace("After;Tags", "After;Source;Tags");
+        assert!(load(name, &csv.replace("override", "handle")).error.is_some());
+        let old = csv.replace("Name;Tags", "Name;Source;Tags");
         assert!(load(name, &old).error.unwrap().contains("Source"));
     }
 }
@@ -424,7 +427,7 @@ pub fn vanilla_keys(base: &Tables, file: &str) -> HashSet<String> {
 }
 
 fn plugin_local(s: &str) -> Result<(), String> {
-    let (p, l) = s.trim().split_once(':').ok_or_else(|| format!("{s} is not Plugin:FormID"))?;
+    let (p, l) = s.trim().split_once(':').ok_or_else(|| format!("{s} is not Plugin:LocalID"))?;
     if p.trim().is_empty() {
         return Err(format!("{s} has no plugin"));
     }
@@ -446,8 +449,8 @@ fn check_row(file: &str, r: &Row, vanilla: &HashSet<String>) -> Result<(), Strin
     // pipes are valid in compound keys and placement references
     if file.ends_with("_tracker.csv") {
         for column in [
-            "Tags", "EditorIDs", "FormIDCandidates", "OverrideMap", "StageComplete", "StageFailed",
-            "MarkerFormIDs", "AltCandidates", "BaseKeys", "BaseEditorIDs", "PersistentRefs",
+            "Tags", "EditorIDs", "Candidates", "StageOverrides", "CompletionStages", "FailureStages",
+            "MarkerIDs", "AlternateCandidates", "BaseIDs", "BaseEditorIDs", "PersistentRefIDs",
         ] {
             if g(column).contains('|') {
                 return Err(format!("{column}: use {LIST_SEPARATOR} between values instead of |"));
@@ -476,14 +479,14 @@ fn check_row(file: &str, r: &Row, vanilla: &HashSet<String>) -> Result<(), Strin
             if !TABS.contains(&g("Tab")) {
                 return Err(format!("Tab {} is not one of {}", g("Tab"), TABS.join(", ")));
             }
-            let cat = g("Category").to_lowercase();
-            if !["", "flag", "override", "handle"].contains(&cat.as_str()) {
-                return Err(format!("Category {} is not flag, override or handle", g("Category")));
+            let mode = g("TrackingMode");
+            if !["flag", "override", "manual"].contains(&mode) {
+                return Err(format!("TrackingMode {} is not flag, override or manual", g("TrackingMode")));
             }
-            if cat != "handle" || !g("FormIDCandidates").is_empty() {
+            if mode != "manual" || !g("Candidates").is_empty() {
                 let mut any = false;
-                for e in g("FormIDCandidates").split(LIST_SEPARATOR).map(str::trim).filter(|e| !e.is_empty()) {
-                    let (left, sub) = e.rsplit_once('=').ok_or_else(|| format!("{e} is not Plugin:FormID=EditorID"))?;
+                for e in g("Candidates").split(LIST_SEPARATOR).map(str::trim).filter(|e| !e.is_empty()) {
+                    let (left, sub) = e.rsplit_once('=').ok_or_else(|| format!("{e} is not Plugin:LocalID=EditorID"))?;
                     plugin_local(left)?;
                     if sub.trim().is_empty() {
                         return Err(format!("{e} has no Editor ID"));
@@ -491,24 +494,20 @@ fn check_row(file: &str, r: &Row, vanilla: &HashSet<String>) -> Result<(), Strin
                     any = true;
                 }
                 if !any {
-                    return Err("no FormIDCandidates".into());
+                    return Err("no Candidates".into());
                 }
             }
-            for e in g("OverrideMap").split(LIST_SEPARATOR).map(str::trim).filter(|e| !e.is_empty()) {
+            for e in g("StageOverrides").split(LIST_SEPARATOR).map(str::trim).filter(|e| !e.is_empty()) {
                 let (_, thr) = e.rsplit_once(':').ok_or_else(|| format!("{e} is not EditorID:stage"))?;
                 py_int10(thr.trim()).map_err(|_| format!("{e}: stage {thr} is not a number"))?;
             }
-            if cat == "override" && g("OverrideMap").is_empty() {
-                return Err("Category override has no OverrideMap".into());
+            if mode == "override" && g("StageOverrides").is_empty() {
+                return Err("TrackingMode override has no StageOverrides".into());
             }
         }
         "locations_tracker.csv" => {
-            let ms: Vec<&str> = g("MarkerFormIDs").split(LIST_SEPARATOR).map(str::trim).filter(|m| !m.is_empty()).collect();
-            if ms.is_empty() {
-                return Err("no MarkerFormIDs".into());
-            }
-            for m in ms {
-                plugin_local(m)?;
+            for entry in g("MarkerIDs").split(LIST_SEPARATOR) {
+                crate::pycsv::marker_id(entry)?;
             }
         }
         "spells_tracker.csv" | "shouts_tracker.csv" | "enchanting_tracker.csv" | "ingredients_tracker.csv"
@@ -517,29 +516,32 @@ fn check_row(file: &str, r: &Row, vanilla: &HashSet<String>) -> Result<(), Strin
                 return Err("no Plugin".into());
             }
             hex(g("LocalID"), "LocalID")?;
+            if file == "perks_tracker.csv" && !matches!(g("Signature"), "PERK" | "SPEL") {
+                return Err("Signature must be PERK or SPEL".into());
+            }
             if file == "ingredients_tracker.csv" {
-                for candidate in g("AltCandidates").split(LIST_SEPARATOR).map(str::trim).filter(|s| !s.is_empty()) {
+                for candidate in g("AlternateCandidates").split(LIST_SEPARATOR).map(str::trim).filter(|s| !s.is_empty()) {
                     plugin_local(candidate.split('=').next().unwrap_or(""))?;
                 }
             }
         }
         "books_tracker.csv" | "collectibles_tracker.csv" => {
-            let bs: Vec<&str> = g("BaseKeys").split(LIST_SEPARATOR).map(str::trim).filter(|m| !m.is_empty()).collect();
+            let bs: Vec<&str> = g("BaseIDs").split(LIST_SEPARATOR).map(str::trim).filter(|m| !m.is_empty()).collect();
             if bs.is_empty() {
-                return Err("no BaseKeys".into());
+                return Err("no BaseIDs".into());
             }
             for b in bs {
                 plugin_local(b)?;
             }
-            for p in g("PersistentRefs").split(LIST_SEPARATOR).map(str::trim).filter(|m| !m.is_empty()) {
+            for p in g("PersistentRefIDs").split(LIST_SEPARATOR).map(str::trim).filter(|m| !m.is_empty()) {
                 plugin_local(p)?;
             }
             if file == "collectibles_tracker.csv" {
-                if !["ANY", "ALL", "COUNT"].contains(&g("Mode")) {
-                    return Err("Mode must be ANY, ALL or COUNT".into());
+                if !["ANY", "ALL", "COUNT"].contains(&g("MatchMode")) {
+                    return Err("MatchMode must be ANY, ALL or COUNT".into());
                 }
-                if g("Required").parse::<u32>().map_or(true, |n| n == 0) {
-                    return Err("Required must be a positive 32-bit integer".into());
+                if g("RequiredCount").parse::<u32>().map_or(true, |n| n == 0) {
+                    return Err("RequiredCount must be a positive 32-bit integer".into());
                 }
             }
         }
@@ -559,8 +561,8 @@ fn check_row(file: &str, r: &Row, vanilla: &HashSet<String>) -> Result<(), Strin
             }
         }
         "collectibles_houses.csv" => {
-            if !["CELL", "CONTAINER", "MANNEQUIN"].contains(&g("Kind")) {
-                return Err(format!("Kind {} is not CELL, CONTAINER or MANNEQUIN", g("Kind")));
+            if !["CELL", "CONTAINER", "MANNEQUIN"].contains(&g("StorageType")) {
+                return Err(format!("StorageType {} is not CELL, CONTAINER or MANNEQUIN", g("StorageType")));
             }
             if g("House").is_empty() || g("Plugin").is_empty() {
                 return Err("no House or Plugin".into());
@@ -571,7 +573,7 @@ fn check_row(file: &str, r: &Row, vanilla: &HashSet<String>) -> Result<(), Strin
             if g("Plugin").is_empty() {
                 return Err("no Plugin".into());
             }
-            hex(g("FormID"), "FormID")?;
+            crate::pycsv::marker_local_id(g("LocalID"))?;
         }
         "remove.csv" => {
             if !CATEGORIES.iter().any(|(c, _)| *c == g("Category")) {

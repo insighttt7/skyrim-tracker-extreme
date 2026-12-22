@@ -164,3 +164,11 @@ body:where(.theme-parchment){
   .wrap{zoom:1.05}
 }
 
+
+/* keep the loader, theme transition and add-on cover independent */
+body.no-ui-animations :not(.pre-card,.pre-card *,#themeFade,.bg-shutter),
+body.no-ui-animations :not(.pre-card,.pre-card *,#themeFade,.bg-shutter)::before,
+body.no-ui-animations :not(.pre-card,.pre-card *,#themeFade,.bg-shutter)::after{
+  animation:none!important;
+  transition:none!important
+}

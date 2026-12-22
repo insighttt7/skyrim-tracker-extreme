@@ -1,10 +1,12 @@
+mod facts;
+pub mod model;
 mod output;
 mod save;
 mod tables;
 mod trackers;
 mod types;
 
-use self::output::build_tracker;
+use self::model::{AddonSelection, Categories, SaveFacts};
 use self::save::changeforms::read_forms;
 use self::save::header::{decompress_body, parse_header};
 use self::save::plugins::read_plugins;
@@ -65,6 +67,33 @@ pub fn parse_save_with_addons(
     off: &HashSet<String>,
     progress: &mut dyn FnMut(usize),
 ) -> Result<String, ParseError> {
+    parse_save_with_diagnostics(raw, file_name, base, addons, off, progress, &mut |_| {})
+}
+
+/// report nonfatal warnings separately from the tracker json and stage updates
+pub fn parse_save_with_diagnostics(
+    raw: &[u8],
+    file_name: &str,
+    base: &Tables,
+    addons: &[Addon],
+    off: &HashSet<String>,
+    progress: &mut dyn FnMut(usize),
+    warn: &mut dyn FnMut(&str),
+) -> Result<String, ParseError> {
+    let facts = extract_facts(raw, file_name, base, addons, off, progress, warn)?;
+    facts.to_tracker_json()
+}
+
+/// extract owned facts without retaining the save buffer or serializing the result
+pub fn extract_facts(
+    raw: &[u8],
+    file_name: &str,
+    base: &Tables,
+    addons: &[Addon],
+    off: &HashSet<String>,
+    progress: &mut dyn FnMut(usize),
+    warn: &mut dyn FnMut(&str),
+) -> Result<SaveFacts, ParseError> {
     let mut stage: usize;
     let fail = |stage: usize, message: String| ParseError { stage, message, table_error: false };
     let table_error = |message| ParseError { stage: 0, message, table_error: true };
@@ -91,7 +120,7 @@ pub fn parse_save_with_addons(
     let mut b = Reader::new(&body);
 
     st!(2);
-    let plugins = tryst!(read_plugins(&mut b));
+    let plugins = tryst!(read_plugins(&mut b, warn));
 
     st!(3);
     let save = tryst!(read_layout(&mut b, header, plugins));
@@ -155,7 +184,40 @@ pub fn parse_save_with_addons(
         books,
         anchors,
     };
-    build_tracker(file_name, &save, &ctx, &results, merged.as_ref()).map_err(|m| fail(stage, m))
+    let stats = trackers::stats::track_stats(&save, tables);
+    let rules = facts::rule_facts(pl, &results, rules);
+    let categories = Categories {
+        quests: results.quests.rows,
+        locations: results.locations.rows,
+        spells: results.spells.rows,
+        shouts: results.shouts.rows,
+        enchanting: results.enchanting.rows,
+        ingredients: results.ingredients.rows,
+        perks: results.perks.rows,
+        collectibles: results.collectibles.rows,
+        books: results.books.rows,
+    };
+    categories.validate().map_err(|m| fail(stage, m))?;
+    if !save.header.cur_xp.is_finite() || !save.header.needed_xp.is_finite() {
+        return Err(fail(stage, "cannot convert float NaN to integer".into()));
+    }
+    Ok(SaveFacts {
+        file_name: file_name.into(),
+        header: save.header,
+        form_version: save.form_version,
+        calendar: save.calendar,
+        vitals: results.spells.player_vitals,
+        spells_list_ok: results.spells.spells_list_ok,
+        full: save.pl.full,
+        light: save.pl.lite,
+        categories,
+        quest_records: results.quests.qstat.m,
+        stats,
+        rules,
+        collectibles_storage: results.collectibles.storage,
+        books_storage: results.books.storage,
+        addons: merged.map(|m| AddonSelection { active: m.active, hidden: m.hidden }),
+    })
 }
 
 #[cfg(test)]

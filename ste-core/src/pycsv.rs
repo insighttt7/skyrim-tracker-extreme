@@ -167,6 +167,21 @@ pub fn decode_utf8_sig(raw: &[u8], replace: bool) -> Result<String, String> {
     }
 }
 
+pub(crate) fn marker_id(s: &str) -> Result<(&str, i64), String> {
+    let (plugin, id) = s.split_once(':').ok_or("MarkerIDs requires Plugin:LocalID")?;
+    if plugin.trim().is_empty() {
+        return Err("MarkerIDs requires a plugin".into());
+    }
+    Ok((plugin.trim(), marker_local_id(id.trim())?))
+}
+
+pub(crate) fn marker_local_id(s: &str) -> Result<i64, String> {
+    if s.len() != 6 || !s.bytes().all(|b| b.is_ascii_hexdigit()) {
+        return Err(format!("marker LocalID must have six hex digits, got {s}"));
+    }
+    i64::from_str_radix(s, 16).map_err(|e| e.to_string())
+}
+
 /// hex number from a table
 pub fn py_int16(s: &str) -> Result<i64, String> {
     py_int(s, 16)

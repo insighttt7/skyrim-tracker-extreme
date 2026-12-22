@@ -1,4 +1,4 @@
-Block;Name;Tags;Mode;Required;BaseKeys;BaseEditorIDs;Key;PersistentRefs
+Block;Name;Tags;MatchMode;RequiredCount;BaseIDs;BaseEditorIDs;Key;PersistentRefIDs
 Paragons;Amethyst Paragon;Dawnguard;ANY;1;Dawnguard.esm:012F97;PortalGemPurpleKey;PortalGemPurpleKey;
 Paragons;Diamond Paragon;Dawnguard;ANY;1;Dawnguard.esm:012FC3;PortalGemWhiteKey;PortalGemWhiteKey;
 Paragons;Emerald Paragon;Dawnguard;ANY;1;Dawnguard.esm:019ABC;PortalGemGreenKey;PortalGemGreenKey;

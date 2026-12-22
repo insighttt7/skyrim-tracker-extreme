@@ -54,18 +54,6 @@ impl PKSet {
     }
 }
 
-/// one tracker row with its result
-pub(super) struct Final {
-    pub(super) key: String,
-    pub(super) status: &'static str,
-    pub(super) known: Option<String>,    // ingredients
-    pub(super) progress: Option<String>, // collectibles
-}
-
-pub(super) fn fin(key: &str, status: &'static str) -> Final {
-    Final { key: key.to_string(), status, known: None, progress: None }
-}
-
 #[cfg(test)]
 mod rule_anchor_tests {
     use super::*;

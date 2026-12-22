@@ -1,7 +1,8 @@
+use crate::parse::model::{RowFact, Status};
 use crate::parse::tables::{inner_key, read_table};
 use crate::parse::trackers::TrackerContext;
 use crate::parse::trackers::spells::Spells;
-use crate::parse::types::{Final, PKSet, fin};
+use crate::parse::types::PKSet;
 use crate::pycsv::{Row, py_int16};
 use std::collections::HashSet;
 
@@ -83,7 +84,7 @@ fn find_perk_block(payload: &[u8]) -> Vec<Vec<u32>> {
 }
 
 pub(in crate::parse) struct Perks {
-    pub(in crate::parse) rows: Vec<Final>,
+    pub(in crate::parse) rows: Vec<RowFact>,
     pub(in crate::parse) perks_rows: Vec<Row>,
     pub(in crate::parse) perk_keys: Option<PKSet>,
 }
@@ -113,23 +114,26 @@ pub(in crate::parse) fn track_perks(ctx: &TrackerContext, spells: &Spells) -> Re
     for row in &perks_rows {
         let p = row.req("Plugin")?.trim().to_lowercase();
         let l = py_int16(row.req("LocalID")?.trim())?;
-        let source = row.req("Source")?.trim().to_uppercase();
-        let status = if source == "SPEL" {
+        let signature = row.req("Signature")?.trim();
+        if !matches!(signature, "PERK" | "SPEL") {
+            return Err(format!("invalid perk Signature {signature}"));
+        }
+        let status = if signature == "SPEL" {
             if !spells.spells_list_ok {
-                "UNKNOWN"
+                Status::Unknown
             } else if spells.learned.contains(&p, l) {
-                "OBTAINED"
+                Status::Obtained
             } else {
-                "NOT OBTAINED"
+                Status::Incomplete
             }
         } else {
             match &perk_keys {
-                None => "UNKNOWN",
-                Some(s) if s.contains(&p, l) => "OBTAINED",
-                Some(_) => "NOT OBTAINED",
+                None => Status::Unknown,
+                Some(s) if s.contains(&p, l) => Status::Obtained,
+                Some(_) => Status::Incomplete,
             }
         };
-        out.push(fin(&inner_key(row, row.req("EditorID")?), status));
+        out.push(RowFact::new(&inner_key(row, row.req("EditorID")?), status));
     }
 
     Ok(Perks { rows: out, perks_rows, perk_keys })

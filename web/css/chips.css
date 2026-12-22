@@ -2,11 +2,24 @@
 .inner .chip .ic{flex:0 0 12px}
 .chip > span{display:block;line-height:1}
 .chip.m-toggle{
+  position:relative;
   cursor:var(--cur-hand);
   user-select:none;
   -webkit-tap-highlight-color:transparent;
-  transition:background-color .22s cubic-bezier(.4,0,.2,1),color .22s cubic-bezier(.4,0,.2,1),box-shadow .22s cubic-bezier(.4,0,.2,1),transform .12s
+  transition:background-color .22s cubic-bezier(.4,0,.2,1),color .22s cubic-bezier(.4,0,.2,1),transform .12s
 }
+/* inset shadows can leave faint edges when the chip scales */
+.chip.m-toggle::after{
+  content:"";
+  position:absolute;
+  inset:auto 0 0;
+  height:1.5px;
+  background:currentColor;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .22s cubic-bezier(.4,0,.2,1)
+}
+.chip.m-toggle:hover::after{opacity:1}
 .chip.m-toggle:active{transform:scale(.96)}
 .chip{
   display:inline-grid;
@@ -35,7 +48,7 @@ body .inner .chip{height:24px;padding:0 9px;font-size:12px}
 .chip.necromantic{--c:var(--c-nec)}
 .chip.hearthfire{--c:var(--c-hf)}
 .chip.rarecurios{--c:var(--c-rc)}
-body.dense .chip{height:21px;padding:0 8px;font-size:11.5px}
+body.compact-rows .chip{height:21px;padding:0 8px;font-size:11.5px}
 .chip.dawnguard,.chip.dragonborn,.chip.necromantic,.chip.hearthfire,.chip.rarecurios,.chip.ae{--pl-fill:44%;--pl-text:20%}
 .chip.not,.chip.notobtained,.chip.notdiscovered{--c:var(--c-not);--pl-fill:22%;--pl-edge:50%;--pl-text:55%}
 .chip.rarecurios,.chip.hearthfire,.chip.ae{--pl-fill:36%;--pl-text:15%}
@@ -63,7 +76,7 @@ body:where(:not(.theme-parchment)) :is(.chip.not,.chip.notobtained,.chip.notdisc
   background-color:transparent;
   box-shadow:none
 }
-body:where(:not(.theme-parchment)) :is(.chip.mark.m-toggle,.chip.done.m-toggle,.ma,.ma.all):hover{
+body :is(.ma,.ma.all):hover{
   background-color:transparent;
   box-shadow:inset 0 -1.5px 0 currentColor
 }
@@ -80,8 +93,6 @@ body:where(.theme-parchment) :is(.chip.not,.chip.notobtained,.chip.notdiscovered
   box-shadow:none
 }
 body:where(.theme-parchment) :is(.chip.mark.m-toggle,.chip.done.m-toggle,.ma,.ma.all):hover{
-  background-color:transparent;
-  box-shadow:inset 0 -1.5px 0 currentColor;
   color:color-mix(in srgb,var(--c) 80%,var(--j-pole))
 }
 .chip.retort{display:inline-grid;grid-auto-flow:column;align-items:center;justify-content:center}

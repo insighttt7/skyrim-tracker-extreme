@@ -2,8 +2,20 @@
 // strings and regular expressions are left as they are.
 
 const REGEX_AFTER_WORDS: [&str; 14] = [
-    "return", "typeof", "instanceof", "in", "of", "new", "delete", "void", "throw", "case", "do", "else",
-    "yield", "await",
+    "return",
+    "typeof",
+    "instanceof",
+    "in",
+    "of",
+    "new",
+    "delete",
+    "void",
+    "throw",
+    "case",
+    "do",
+    "else",
+    "yield",
+    "await",
 ];
 
 fn is_space(c: char) -> bool {
@@ -29,7 +41,13 @@ fn find_from(s: &[char], from: usize, pat: &str) -> Option<usize> {
     None
 }
 
-fn copy_template(src: &[char], mut i: usize, out: &mut String, stack: &mut Vec<i64>, opener: char) -> Result<usize, String> {
+fn copy_template(
+    src: &[char],
+    mut i: usize,
+    out: &mut String,
+    stack: &mut Vec<i64>,
+    opener: char,
+) -> Result<usize, String> {
     out.push(opener);
     let n = src.len();
     while i < n {
@@ -148,7 +166,11 @@ pub fn strip_js(text: &str) -> Result<String, String> {
                 j += 1;
             }
             let word: String = src[i..j].iter().collect();
-            prev = if REGEX_AFTER_WORDS.contains(&word.as_str()) { word.clone() } else { "id".into() };
+            prev = if REGEX_AFTER_WORDS.contains(&word.as_str()) {
+                word.clone()
+            } else {
+                "id".into()
+            };
             out.push_str(&word);
             i = j;
             continue;
@@ -192,7 +214,11 @@ pub fn strip_css(text: &str) -> Result<String, String> {
 
 fn lower_eq(s: &[char], at: usize, pat: &str) -> bool {
     let p: Vec<char> = pat.chars().collect();
-    at + p.len() <= s.len() && s[at..at + p.len()].iter().zip(&p).all(|(a, b)| a.to_lowercase().eq(b.to_lowercase()))
+    at + p.len() <= s.len()
+        && s[at..at + p.len()]
+            .iter()
+            .zip(&p)
+            .all(|(a, b)| a.to_lowercase().eq(b.to_lowercase()))
 }
 
 fn is_word(c: char) -> bool {
@@ -258,7 +284,11 @@ pub fn strip_html(html: &str) -> Result<String, String> {
                 let body: String = s[open_end..close_start].iter().collect();
                 let tail: String = s[close_start..end].iter().collect();
                 out.push_str(&head);
-                out.push_str(&if tag == "script" { strip_js(&body)? } else { strip_css(&body)? });
+                out.push_str(&if tag == "script" {
+                    strip_js(&body)?
+                } else {
+                    strip_css(&body)?
+                });
                 out.push_str(&tail);
                 i = end;
                 text_start = end;

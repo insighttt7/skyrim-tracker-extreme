@@ -1,4 +1,4 @@
-Block;SubBlock;Name;Tags;BaseKeys;BaseEditorIDs;Key;PersistentRefs
+Block;SubBlock;Name;Tags;BaseIDs;BaseEditorIDs;Key;PersistentRefIDs
 Warrior;Archery;Father Of The Niben;;Skyrim.esm:01B008;SkillMarksman4;SkillMarksman4;
 Warrior;Archery;The Black Arrow, v2;;Skyrim.esm:01B009;SkillMarksman5;SkillMarksman5;
 Warrior;Archery;The Gold Ribbon of Merit;;Skyrim.esm:01B005;SkillMarksman1;SkillMarksman1;

@@ -92,11 +92,15 @@ impl Plugins {
     }
 }
 
-pub(in crate::parse) fn read_plugins(b: &mut Reader) -> Result<(u8, Vec<String>, Vec<String>), String> {
+pub(in crate::parse) fn read_plugins(
+    b: &mut Reader,
+    warn: &mut dyn FnMut(&str),
+) -> Result<(u8, Vec<String>, Vec<String>), String> {
     let e = |x: Eof| x.0;
     let form_version = b.u8().map_err(e)?;
     let supports_esl = form_version >= 78;
-    let _plugin_info_size = b.u32().map_err(e)?;
+    let declared = b.u32().map_err(e)? as usize;
+    let start = b.pos;
     let number_of_full = b.u8().map_err(e)?;
     let mut full = Vec::new();
     for _ in 0..number_of_full {
@@ -110,5 +114,10 @@ pub(in crate::parse) fn read_plugins(b: &mut Reader) -> Result<(u8, Vec<String>,
         }
     }
 
+    // keep the cursor after the parsed lists even when the size field is inconsistent
+    let actual = b.pos - start;
+    if declared != actual {
+        warn(&format!("Plugin block size mismatch: declared {declared} bytes, read {actual} bytes. Continuing with the parsed lists."));
+    }
     Ok((form_version, full, lite))
 }

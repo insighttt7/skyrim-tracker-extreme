@@ -1,8 +1,5 @@
 /* loading card: waiting, loading steps, error, done */
 body:not(.app-pre) .pre-card{display:none}
-.pre-card.pre-fast *,
-.pre-card.pre-fast *::before,
-.pre-card.pre-fast *::after{animation:none!important;transition:none!important}
 .pre-card strong{
   display:block;
   text-transform:uppercase;

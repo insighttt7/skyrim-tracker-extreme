@@ -1,0 +1,23 @@
+.progress-changed-empty{flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.progress-changed-box.empty-on .progress-changed-list{display:none}
+.progress-changed-box.empty-on .progress-changed-empty{display:flex}
+.progress-changed-list{flex:1;list-style:none;margin:0;padding:6px 0;overflow-y:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:none}
+.progress-changed-list::-webkit-scrollbar{display:none}
+.progress-changed-list li{cursor:var(--cur-hand,pointer);display:flex;align-items:center;gap:11px;padding:6px 16px;color:var(--c)}
+.progress-changed-list li.failed{--c:var(--c-fail)}
+.progress-changed-list li.done{--c:var(--c-done)}
+.progress-changed-list li.not{--c:var(--c-not)}
+.progress-changed-list li .ic{flex:none;width:15px;height:15px}
+.progress-changed-list .t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.progress-changed-list .n{
+  font-size:18px;line-height:1.5;color:var(--nh-ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  /* keep the underline inside the clipping area without moving the subtitle */
+  padding-bottom:5px;margin-bottom:-5px
+}
+.progress-changed-list .s{font-family:var(--f-ui);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--nh-dim)}
+.progress-changed-list li:hover .n{
+  text-decoration:underline 1px;
+  text-underline-offset:6px;
+  text-decoration-skip-ink:auto
+}

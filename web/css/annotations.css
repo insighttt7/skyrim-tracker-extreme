@@ -42,7 +42,7 @@
 }
 .tip-host:hover .tip-box,.tip-host:focus-within .tip-box{opacity:1;visibility:visible;pointer-events:auto;transform:none}
 /* one frame for the annotation box and the language box */
-.tip-box,.pg-box,.st-box{box-shadow:none;background:var(--bx-bg);border:1px solid var(--bx-line)}
+.tip-box,.progress-changed-box,.settings-box{box-shadow:none;background:var(--bx-bg);border:1px solid var(--bx-line)}
 @media(max-width:760px){
   .tip-box{left:0;top:100%;width:min(340px,calc(100vw - 32px))}
 }
@@ -52,8 +52,8 @@
 @media(min-width:1400px){
   .tip-box{border-width:calc(1px / 1.05)}
   /* the progress box sits outside the zoomed page: its title matches the other boxes' */
-  :is(.pg-box,.st-box) .tip-head{padding-top:calc(11px * 1.05);padding-bottom:calc(11.5px * 1.05)}
-  :is(.pg-box,.st-box) .tip-title{font-size:calc(18px * 1.05)}
+  :is(.progress-changed-box,.settings-box) .tip-head{padding-top:calc(11px * 1.05);padding-bottom:calc(11.5px * 1.05)}
+  :is(.progress-changed-box,.settings-box) .tip-title{font-size:calc(18px * 1.05)}
 }
 .tip-head{
   display:flex;
@@ -64,7 +64,7 @@
   gap:10px
 }
 .tip-title{display:inline-flex;align-items:center;gap:10px;text-transform:uppercase;line-height:1;font-family:var(--f-title)}
-.tip-title,:is(.empty,.pg-empty) .t,.pre-card strong,.res-h .nm{font-size:18px}
+.tip-title,:is(.empty,.progress-changed-empty) .t,.pre-card strong,.res-h .nm{font-size:18px}
 .tip-body{padding:12px 18px 16px;line-height:1.5}
 .tip-body,.stx .row .k,.stx .tile .v{font-family:var(--f-entry);font-weight:400;color:var(--nh-ink)}
 .tip-cat-icon svg{width:100%;height:100%;display:block;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

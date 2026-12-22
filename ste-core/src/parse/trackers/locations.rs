@@ -1,3 +1,4 @@
+use crate::parse::model::{RowFact, Status};
 use crate::parse::Tables;
 use crate::parse::save::extradata::{
     PErr, has_bit, initial_type, parse_extra_data_element, read_initial, read_vs_count_skip,
@@ -5,8 +6,8 @@ use crate::parse::save::extradata::{
 use crate::parse::save::plugins::{Kind, Plugins};
 use crate::parse::tables::{inner_key, read_table};
 use crate::parse::trackers::TrackerContext;
-use crate::parse::types::{Final, PKMap, PKSet, fin};
-use crate::pycsv::{LIST_SEPARATOR, Row, py_int16};
+use crate::parse::types::{PKMap, PKSet};
+use crate::pycsv::{LIST_SEPARATOR, Row, marker_id, marker_local_id};
 use crate::reader::Reader;
 use crate::rules::Rule;
 
@@ -67,14 +68,9 @@ fn load_location_tracker(rows: &[Row]) -> Result<Vec<LocRow>, String> {
     let mut out = Vec::new();
     for row in rows {
         let mut markers = Vec::new();
-        for entry in row.req("MarkerFormIDs")?.split(LIST_SEPARATOR) {
-            let entry = entry.trim();
-            if let Some((p, f)) = entry.split_once(':') {
-                markers.push((p.trim().to_string(), py_int16(f.trim())? & 0xFF_FFFF));
-            }
-        }
-        if markers.is_empty() {
-            return Err(format!("locations_tracker.csv: row {} has no MarkerFormIDs", row.req("Name")?));
+        for entry in row.req("MarkerIDs")?.split(LIST_SEPARATOR) {
+            let (plugin, local) = marker_id(entry)?;
+            markers.push((plugin.to_owned(), local));
         }
         let raw = crate::addons::row_key("locations_tracker.csv", row)
             .filter(|k| !k.is_empty() && !k.contains(LIST_SEPARATOR))
@@ -85,25 +81,18 @@ fn load_location_tracker(rows: &[Row]) -> Result<Vec<LocRow>, String> {
     Ok(out)
 }
 
-fn load_can_travel_to(rows: &[Row]) -> PKMap<bool> {
+fn load_can_travel_to(rows: &[Row]) -> Result<PKMap<bool>, String> {
     let mut result: PKMap<bool> = PKMap::new();
     for row in rows {
-        let fid = row.get("FormID").unwrap_or("").trim();
-        let plugin = row.get("Plugin").unwrap_or("").trim();
-        if fid.is_empty() || plugin.is_empty() {
-            continue;
-        }
-        let local = match py_int16(fid) {
-            Ok(v) => v & 0xFF_FFFF,
-            Err(_) => continue,
-        };
-        let enabled = row.get("CanTravelTo").unwrap_or("").trim() == "1";
+        let local = marker_local_id(row.req("LocalID")?.trim())?;
+        let plugin = row.req("Plugin")?.trim();
+        let enabled = row.req("CanTravelTo")?.trim() == "1";
         if let Some(true) = result.get(plugin, local) {
             continue;
         }
         result.insert(plugin, local, enabled);
     }
-    result
+    Ok(result)
 }
 
 pub(in crate::parse) struct LocationIndex {
@@ -113,7 +102,7 @@ pub(in crate::parse) struct LocationIndex {
 }
 
 pub(in crate::parse) struct Locations {
-    pub(in crate::parse) rows: Vec<Final>,
+    pub(in crate::parse) rows: Vec<RowFact>,
     pub(in crate::parse) per_marker: PKMap<LocStatus>,
     pub(in crate::parse) can_travel_to: PKMap<bool>,
 }
@@ -132,14 +121,14 @@ pub(in crate::parse) fn prepare_locations(
         }
     }
     for rule in rules {
-        if rule.source_type == "LOCATION"
+        if rule.source_type == "LCTN"
             && let Some(plugin) = pl.full.iter().chain(pl.lite.iter()).find(|p| p.eq_ignore_ascii_case(&rule.plugin))
         {
             marker_filter.add(plugin, rule.local);
         }
     }
     let marker_rows = read_table(tables, "map_markers.csv", true)?;
-    let can_travel_to = load_can_travel_to(&marker_rows);
+    let can_travel_to = load_can_travel_to(&marker_rows)?;
 
     Ok(LocationIndex { loc_tracker, marker_filter, can_travel_to })
 }
@@ -177,13 +166,13 @@ pub(in crate::parse) fn track_locations(ctx: &TrackerContext, index: LocationInd
             effs.push(eff);
         }
         let s = if effs.contains(&LocStatus::Discovered) {
-            "DISCOVERED"
+            Status::Discovered
         } else if effs.contains(&LocStatus::Unknown) {
-            "UNKNOWN"
+            Status::Unknown
         } else {
-            "NOT_DISCOVERED"
+            Status::Incomplete
         };
-        loc_final.push(fin(&loc.key, s));
+        loc_final.push(RowFact::new(&loc.key, s));
     }
 
     Locations { rows: loc_final, per_marker, can_travel_to }

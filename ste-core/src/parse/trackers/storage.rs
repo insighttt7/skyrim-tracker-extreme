@@ -1,12 +1,12 @@
+use crate::parse::model::{RowFact, Storage};
 use crate::parse::save::changeforms::ChangeForm;
 use crate::parse::save::extradata::{initial_type, read_initial};
 use crate::parse::save::inventory::{CollParsed, coll_parse_achr_inventory, coll_parse_refr};
 use crate::parse::save::plugins::{Kind, Plugins};
 use crate::parse::tables::{inner_key, read_table};
 use crate::parse::trackers::TrackerContext;
-use crate::parse::types::{Final, PKMap, PKSet};
+use crate::parse::types::{PKMap, PKSet};
 use crate::pycsv::{LIST_SEPARATOR, Row, py_int16};
-use crate::pyjson;
 use crate::reader::Reader;
 
 const COLL_REFR_EXTRA_BITS_A: &[u32] = &[6, 10, 11, 12, 17, 25, 26, 29, 31];
@@ -37,13 +37,13 @@ pub(in crate::parse) fn load_collectibles_tracker(rows: &[Row]) -> Result<Vec<Co
             return Err(format!("invalid item key: {key}"));
         }
         let mut bases = Vec::new();
-        for x in r.req("BaseKeys")?.split(LIST_SEPARATOR) {
+        for x in r.req("BaseIDs")?.split(LIST_SEPARATOR) {
             if !x.trim().is_empty() {
                 bases.push(coll_key(x)?);
             }
         }
         let mut prefs = Vec::new();
-        for x in r.req("PersistentRefs")?.split(LIST_SEPARATOR) {
+        for x in r.req("PersistentRefIDs")?.split(LIST_SEPARATOR) {
             if !x.trim().is_empty() {
                 prefs.push(coll_key(x)?);
             }
@@ -66,7 +66,7 @@ pub(in crate::parse) fn load_collectibles_houses(rows: &[Row]) -> Result<(PKMap<
     for r in rows {
         let p = r.req("Plugin")?.trim().to_lowercase();
         let l = py_int16(r.req("LocalID")?.trim())?;
-        if r.req("Kind")? == "CELL" {
+        if r.req("StorageType")? == "CELL" {
             cells.insert(&p, l, r.req("House")?.to_string());
         } else {
             holders.insert(
@@ -75,7 +75,7 @@ pub(in crate::parse) fn load_collectibles_houses(rows: &[Row]) -> Result<(PKMap<
                 Holder {
                     plugin: r.req("Plugin")?.trim().to_string(),
                     local_id: l,
-                    kind: r.req("Kind")?.to_string(),
+                    kind: r.req("StorageType")?.to_string(),
                     house: r.req("House")?.to_string(),
                 },
             );
@@ -84,7 +84,8 @@ pub(in crate::parse) fn load_collectibles_houses(rows: &[Row]) -> Result<(PKMap<
     Ok((cells, holders))
 }
 
-enum StorageSource {
+#[derive(Clone)]
+pub enum StorageSource {
     Holder(String, i64),
     Cell(String, u32),
 }
@@ -95,51 +96,14 @@ impl Holder {
     }
 }
 
-pub(in crate::parse) struct StorageHit {
-    house: String,
-    source: StorageSource,
-    pub(in crate::parse) count: i64,
+#[derive(Clone)]
+pub struct StorageHit {
+    pub house: String,
+    pub source: StorageSource,
+    pub count: i64,
 }
 
 type StoredItems = PKMap<Vec<StorageHit>>;
-
-fn storage_json(out: &mut String, rows: &[CollRow], found: &StoredItems) {
-    out.push('{');
-    let mut first = true;
-    for row in rows {
-        let mut hits = row.bases.iter().filter_map(|(p, l)| found.get(p, *l)).flatten().peekable();
-        if hits.peek().is_none() {
-            continue;
-        }
-        if !first {
-            out.push(',');
-        }
-        first = false;
-        pyjson::string(out, &row.key);
-        out.push_str(":[");
-        for (i, hit) in hits.enumerate() {
-            if i > 0 {
-                out.push(',');
-            }
-            out.push_str("{\"house\":");
-            pyjson::string(out, &hit.house);
-            out.push_str(",\"plugin\":");
-            match &hit.source {
-                StorageSource::Holder(plugin, id) => {
-                    pyjson::string(out, plugin);
-                    out.push_str(&format!(",\"localID\":\"{id:06X}\""));
-                }
-                StorageSource::Cell(plugin, id) => {
-                    pyjson::string(out, plugin);
-                    out.push_str(&format!(",\"cellFormID\":\"{id:08X}\""));
-                }
-            }
-            out.push_str(&format!(",\"count\":{}}}", hit.count));
-        }
-        out.push(']');
-    }
-    out.push('}');
-}
 
 pub(in crate::parse) struct Matches {
     pub(in crate::parse) found: StoredItems,
@@ -191,7 +155,7 @@ pub(in crate::parse) fn scan_storage(
     let (cells, holders) = load_collectibles_houses(&houses)?;
     let mut anchors = Search::new(&[]);
     for rule in ctx.rules {
-        if matches!(rule.source_type.as_str(), "BOOK" | "COLLECTIBLE") {
+        if matches!(rule.source_type.as_str(), "BOOK" | "COLL") {
             anchors.base_keys.add(&rule.plugin, rule.local);
         }
     }
@@ -326,24 +290,36 @@ pub(in crate::parse) fn found_nonempty(found: &StoredItems, p: &str, l: i64) -> 
     found.get(p, l).map(|v| !v.is_empty()).unwrap_or(false)
 }
 
-pub(in crate::parse) struct Items {
-    pub(in crate::parse) rows: Vec<Final>,
-    pub(in crate::parse) storage: String,
+fn storage_rows(rows: &[CollRow], found: &StoredItems) -> Storage {
+    let mut storage = Vec::new();
+    for row in rows {
+        let hits: Vec<_> = row.bases.iter()
+            .filter_map(|(p, l)| found.get(p, *l))
+            .flatten().cloned().collect();
+        if !hits.is_empty() {
+            storage.push((row.key.clone(), hits));
+        }
+    }
+    storage
 }
 
-pub(in crate::parse) fn item_result(rows: Vec<Final>, source: &[CollRow], found: &StoredItems) -> Items {
-    let mut storage = String::new();
-    storage_json(&mut storage, source, found);
+pub(in crate::parse) struct Items {
+    pub(in crate::parse) rows: Vec<RowFact>,
+    pub(in crate::parse) storage: Storage,
+}
+
+pub(in crate::parse) fn item_result(rows: Vec<RowFact>, source: &[CollRow], found: &StoredItems) -> Items {
+    let storage = storage_rows(source, found);
     Items { rows, storage }
 }
 
 #[test]
 fn storage_keeps_container_mannequin_and_loose_items_separate() {
     use crate::pycsv::dict_reader;
-    let items = dict_reader("Key;BaseKeys;PersistentRefs;_Key\nBook;Skyrim.esm:123;;mod:Book");
+    let items = dict_reader("Key;BaseIDs;PersistentRefIDs;_Key\nBook;Skyrim.esm:123;;mod:Book");
     let rows = load_collectibles_tracker(&items).unwrap();
     let houses = dict_reader(
-        "Kind;House;Plugin;LocalID\nCONTAINER;A;Home.esl;ABC\nMANNEQUIN;B;Skyrim.esm;ABC\nCELL;C;Skyrim.esm;10\nCELL;C;Home.esl;DEF",
+        "StorageType;House;Plugin;LocalID\nCONTAINER;A;Home.esl;ABC\nMANNEQUIN;B;Skyrim.esm;ABC\nCELL;C;Skyrim.esm;10\nCELL;C;Home.esl;DEF",
     );
     let (cells, holders) = load_collectibles_houses(&houses).unwrap();
     let pl = Plugins {
@@ -375,7 +351,7 @@ fn storage_keeps_container_mannequin_and_loose_items_separate() {
     assert!(books.found.m.is_empty());
     assert_eq!(anchors.found.get("Skyrim.esm", 0x123).unwrap().len(), 4);
     let mut json = String::new();
-    storage_json(&mut json, &rows, &found);
+    crate::parse::output::storage::storage_json(&mut json, &storage_rows(&rows, &found));
     assert_eq!(
         json,
         r#"{"mod:Book":[{"house":"A","plugin":"Home.esl","localID":"000ABC","count":2},{"house":"C","plugin":"Skyrim.esm","cellFormID":"00000010","count":1},{"house":"C","plugin":"Home.esl","cellFormID":"FE000DEF","count":1},{"house":"B","plugin":"Skyrim.esm","localID":"000ABC","count":2}]}"#
