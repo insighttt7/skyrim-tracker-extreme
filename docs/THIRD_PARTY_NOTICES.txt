@@ -103,58 +103,81 @@ Microsoft Edge WebView2
 3. LIBRARIES BUILT INTO THE PROGRAM
 ==============================================================================
 
-The program is written in Rust and built with Tauri. It includes the Rust
-libraries (crates) listed below, each under the license shown. Where a library
-offers a choice of licenses ("OR"), it is used under the MIT License, or under
-the Apache License 2.0 if MIT is not one of the choices. The copyright holders
-are the authors named for each library. License texts are in section 4.
+The program is written in Rust and built with Tauri. The list below covers
+the normal Cargo dependency tree for the Windows x64 application, including
+procedural macros. It excludes build-only dependencies and packages outside
+the selected dependency tree.
+
+Where a library offers a choice of licenses ("OR"), it is used under the
+MIT License, or under the Apache License 2.0 if MIT is not one of the choices.
+For licenses joined by "AND", both apply. Section 4 contains the license texts.
+
+Lines beginning with "by" identify authors listed in the package metadata.
+Copyright notices come from the corresponding licenses and attribution files.
+Some packages supply only dates or omit a separate copyright statement.
 
 adler2 2.0.1  -  0BSD OR MIT OR Apache-2.0
     by Jonas Schievink, oyvindln
     https://github.com/oyvindln/adler2
 aho-corasick 1.1.5  -  Unlicense OR MIT
     by Andrew Gallant
+    Copyright (c) 2015 Andrew Gallant
     https://github.com/BurntSushi/aho-corasick
 alloc-no-stdlib 3.0.0  -  BSD-3-Clause
     by Daniel Reiter Horn
+    Copyright (c) 2016 Dropbox, Inc.
+    All rights reserved.
     https://github.com/dropbox/rust-alloc-no-stdlib
 alloc-stdlib 0.3.0  -  BSD-3-Clause
     by Daniel Reiter Horn
+    Copyright (c) 2016 Dropbox, Inc.
+    All rights reserved.
     https://github.com/dropbox/rust-alloc-no-stdlib
 anyhow 1.0.104  -  MIT OR Apache-2.0
     by David Tolnay
     https://github.com/dtolnay/anyhow
 base64 0.23.1  -  MIT OR Apache-2.0
     by Marshall Pierce
+    Copyright (c) 2025 Alice Maz, Marshall Pierce
     https://github.com/marshallpierce/rust-base64
 bit-set 0.8.0  -  Apache-2.0 OR MIT
     by Alexis Beingessner
+    Copyright (c) 2023 The Rust Project Developers
     https://github.com/contain-rs/bit-set
 bit-vec 0.8.0  -  Apache-2.0 OR MIT
     by Alexis Beingessner
+    Copyright (c) 2023 The Rust Project Developers
     https://github.com/contain-rs/bit-vec
 bitflags 1.3.2  -  MIT OR Apache-2.0
     by The Rust Project Developers
+    Copyright (c) 2014 The Rust Project Developers
     https://github.com/bitflags/bitflags
 bitflags 2.13.2  -  MIT OR Apache-2.0
     by The Rust Project Developers
+    Copyright (c) 2014 The Rust Project Developers
     https://github.com/bitflags/bitflags
 block-buffer 0.10.4  -  MIT OR Apache-2.0
     by RustCrypto Developers
+    Copyright (c) 2018-2019 The RustCrypto Project Developers
     https://github.com/RustCrypto/utils
 brotli 9.0.0  -  BSD-3-Clause AND MIT
     by Daniel Reiter Horn, The Brotli Authors
+    Copyright (c) 2016 Dropbox, Inc.
+    All rights reserved.
+    Copyright (c) 2009, 2010, 2013-2016 by the Brotli Authors.
     https://github.com/dropbox/rust-brotli
 brotli-decompressor 6.0.1  -  BSD-3-Clause OR MIT
     by Daniel Reiter Horn, The Brotli Authors
+    Copyright (c) 2016 Dropbox, Inc.
+    All rights reserved.
     https://github.com/dropbox/rust-brotli-decompressor
-bs58 0.5.1  -  MIT OR Apache-2.0
-    https://github.com/Nullus157/bs58-rs
 byteorder 1.5.0  -  Unlicense OR MIT
     by Andrew Gallant
+    Copyright (c) 2015 Andrew Gallant
     https://github.com/BurntSushi/byteorder
 bytes 1.12.1  -  MIT
     by Carl Lerche, Sean McArthur
+    Copyright (c) 2018 Carl Lerche
     https://github.com/tokio-rs/bytes
 camino 1.2.6  -  MIT OR Apache-2.0
     by Without Boats, Ashley Williams, Steve Klabnik, Rain
@@ -166,27 +189,36 @@ cargo_metadata 0.19.2  -  MIT
     https://github.com/oli-obk/cargo_metadata
 cfb 0.14.0  -  MIT
     by Matthew D. Steele
+    Copyright (c) 2017 Matthew D. Steele
     https://github.com/mdsteele/rust-cfb
 cfg-if 1.0.5  -  MIT OR Apache-2.0
     by Alex Crichton
+    Copyright (c) 2014 Alex Crichton
     https://github.com/rust-lang/cfg-if
-chrono 0.4.45  -  MIT OR Apache-2.0
-    https://github.com/chronotope/chrono
 cookie 0.18.2  -  MIT OR Apache-2.0
     by Sergio Benitez, Alex Crichton
+    Copyright 2017 Sergio Benitez
+    Copyright 2014 Alex Chricton
+    Copyright (c) 2017 Sergio Benitez
+    Copyright (c) 2014 Alex Crichton
     https://github.com/SergioBenitez/cookie-rs
 cpufeatures 0.2.17  -  MIT OR Apache-2.0
     by RustCrypto Developers
+    Copyright (c) 2020-2025 The RustCrypto Project Developers
     https://github.com/RustCrypto/utils
 crc32fast 1.5.2  -  MIT OR Apache-2.0
     by Sam Rijs, Alex Crichton
+    Copyright (c) 2018 Sam Rijs, Alex Crichton and contributors
     https://github.com/srijs/rust-crc32fast
 crossbeam-channel 0.5.17  -  MIT OR Apache-2.0
+    Copyright (c) 2019 The Crossbeam Project Developers
     https://github.com/crossbeam-rs/crossbeam
 crossbeam-utils 0.8.23  -  MIT OR Apache-2.0
+    Copyright (c) 2019 The Crossbeam Project Developers
     https://github.com/crossbeam-rs/crossbeam
 crypto-common 0.1.7  -  MIT OR Apache-2.0
     by RustCrypto Developers
+    Copyright (c) 2021 RustCrypto Developers
     https://github.com/RustCrypto/traits
 cssparser 0.37.0  -  MPL-2.0
     by Simon Sapin
@@ -199,47 +231,65 @@ ctor 1.0.13  -  Apache-2.0 OR MIT
     https://github.com/mmastrac/linktime
 darling 0.24.1  -  MIT
     by Ted Driggs
+    Copyright (c) 2017 Ted Driggs
     https://github.com/TedDriggs/darling
 darling_core 0.24.1  -  MIT
     by Ted Driggs
+    Copyright (c) 2017 Ted Driggs
     https://github.com/TedDriggs/darling
 darling_macro 0.24.1  -  MIT
     by Ted Driggs
+    Copyright (c) 2017 Ted Driggs
     https://github.com/TedDriggs/darling
-defmt 1.2.0  -  MIT OR Apache-2.0
-    by The Knurling-rs developers
-    https://github.com/knurling-rs/defmt
-defmt-macros 1.2.0  -  MIT OR Apache-2.0
-    by The Knurling-rs developers
-    https://github.com/knurling-rs/defmt
-defmt-parser 1.1.0  -  MIT OR Apache-2.0
-    by The Knurling-rs developers
-    https://github.com/knurling-rs/defmt
 deranged 0.5.9  -  MIT OR Apache-2.0
     by Jacob Pratt
+    Copyright 2024 Jacob Pratt et al.
+    Copyright (c) 2024 Jacob Pratt et al.
     https://github.com/jhpratt/deranged
 derive_more 2.1.1  -  MIT
     by Jelte Fennema
+    Copyright (c) 2016 Jelte Fennema
     https://github.com/JelteF/derive_more
 derive_more-impl 2.1.1  -  MIT
     by Jelte Fennema
+    Copyright (c) 2016 Jelte Fennema
     https://github.com/JelteF/derive_more
 digest 0.10.7  -  MIT OR Apache-2.0
     by RustCrypto Developers
+    Copyright (c) 2017 Artyom Pavlov
     https://github.com/RustCrypto/traits
 dirs 7.0.0  -  MIT OR Apache-2.0
     by Simon Ochsenreither
+    Copyright (c) 2018-2019 dirs-rs contributors
     https://codeberg.org/dirs/dirs-rs
 dirs-sys 0.5.0  -  MIT OR Apache-2.0
     by Simon Ochsenreither
+    Copyright (c) 2018-2019 dirs-rs contributors
     https://github.com/dirs-dev/dirs-sys-rs
 displaydoc 0.2.7  -  MIT OR Apache-2.0
     by Jane Lusby
     https://github.com/yaahc/displaydoc
 dom_query 0.28.0  -  MIT
     by niklak, importcjj
+    Copyright (c) 2023 Mykola Humanov
     https://github.com/niklak/dom_query
 dpi 0.1.2  -  Apache-2.0 AND MIT
+    libm (MIT):
+    Copyright (c) 2018 Jorge Aparicio
+    Derived from musl libc (https://www.musl-libc.org/):
+    Copyright © 2005-2020 Rich Felker, et al.
+    CORE-MATH routines (https://core-math.gitlabpages.inria.fr/) use the MIT
+      license on a per-file basis.
+    From the musl libc COPYRIGHT file:
+    Much of the math library code (src/math/* and src/complex/*) is
+    Copyright © 1993,2004 Sun Microsystems or
+    Copyright © 2003-2011 David Schultz or
+    Copyright © 2003-2009 Steven G. Kargl or
+    Copyright © 2003-2009 Bruce D. Evans or
+    Copyright © 2008 Stephen L. Moshier or
+    Copyright © 2017-2018 Arm Limited
+    and labelled as such in comments in the individual source files. All have
+      been licensed under extremely permissive terms.
     https://github.com/rust-windowing/winit
 dtoa 1.0.11  -  MIT OR Apache-2.0
     by David Tolnay
@@ -254,6 +304,7 @@ dyn-clone 1.0.20  -  MIT OR Apache-2.0
     by David Tolnay
     https://github.com/dtolnay/dyn-clone
 equivalent 1.0.3  -  Apache-2.0 OR MIT
+    Copyright (c) 2016--2023
     https://github.com/indexmap-rs/equivalent
 erased-serde 0.4.10  -  MIT OR Apache-2.0
     by David Tolnay
@@ -266,148 +317,179 @@ fdeflate 0.3.7  -  MIT OR Apache-2.0
     https://github.com/image-rs/fdeflate
 flate2 1.1.10  -  MIT OR Apache-2.0
     by Alex Crichton, Josh Triplett
+    Copyright (c) 2014-2026 Alex Crichton
     https://github.com/rust-lang/flate2-rs
 fnv 1.0.7  -  Apache-2.0 OR MIT
     by Alex Crichton
+    Copyright (c) 2017 Contributors
     https://github.com/servo/rust-fnv
 foldhash 0.2.0  -  Zlib
     by Orson Peters
+    Copyright (c) 2024 Orson Peters
     https://github.com/orlp/foldhash
 form_urlencoded 1.2.2  -  MIT OR Apache-2.0
     by The rust-url developers
+    Copyright (c) 2013-2016 The rust-url developers
     https://github.com/servo/rust-url
 generic-array 0.14.7  -  MIT
     by Bartłomiej Kamiński, Aaron Trent
+    Copyright (c) 2015 Bartłomiej Kamiński
     https://github.com/fizyk20/generic-array.git
 getrandom 0.3.4  -  MIT OR Apache-2.0
     by The Rand Project Developers
+    Copyright (c) 2018-2025 The rust-random Project Developers
+    Copyright (c) 2014 The Rust Project Developers
     https://github.com/rust-random/getrandom
 getrandom 0.4.3  -  MIT OR Apache-2.0
     by The Rand Project Developers
+    Copyright (c) 2018-2026 The rust-random Project Developers
+    Copyright (c) 2014 The Rust Project Developers
     https://github.com/rust-random/getrandom
 glob 0.3.4  -  MIT OR Apache-2.0
     by The Rust Project Developers
+    Copyright (c) 2014 The Rust Project Developers
     https://github.com/rust-lang/glob
 hashbrown 0.12.3  -  MIT OR Apache-2.0
     by Amanieu d'Antras
+    Copyright (c) 2016 Amanieu d'Antras
     https://github.com/rust-lang/hashbrown
 hashbrown 0.17.1  -  MIT OR Apache-2.0
+    Copyright (c) 2016 Amanieu d'Antras
     https://github.com/rust-lang/hashbrown
 heck 0.5.0  -  MIT OR Apache-2.0
+    Copyright (c) 2015 The Rust Project Developers
     https://github.com/withoutboats/heck
-hex 0.4.3  -  MIT OR Apache-2.0
-    by KokaKiwi
-    https://github.com/KokaKiwi/rust-hex
 html5ever 0.39.0  -  MIT OR Apache-2.0
     by The html5ever Project Developers
+    Copyright (c) 2014 The html5ever Project Developers
     https://github.com/servo/html5ever
 http 1.5.0  -  MIT OR Apache-2.0
     by Alex Crichton, Carl Lerche, Sean McArthur
+    Copyright 2017 http-rs authors
+    Copyright (c) 2017 http-rs authors
     https://github.com/hyperium/http
 ico 0.5.0  -  MIT
     by Matthew D. Steele
+    Copyright (c) 2018 Matthew D. Steele
     https://github.com/mdsteele/rust-ico
 icu_collections 2.3.0  -  Unicode-3.0
     by The ICU4X Project Developers
+    Copyright © 2020-2024 Unicode, Inc.
     https://github.com/unicode-org/icu4x
 icu_locale_core 2.3.0  -  Unicode-3.0
     by The ICU4X Project Developers
+    Copyright © 2020-2024 Unicode, Inc.
     https://github.com/unicode-org/icu4x
 icu_normalizer 2.3.0  -  Unicode-3.0
     by The ICU4X Project Developers
+    Copyright © 2020-2024 Unicode, Inc.
     https://github.com/unicode-org/icu4x
 icu_normalizer_data 2.3.0  -  Unicode-3.0
     by The ICU4X Project Developers
+    Copyright © 2020-2024 Unicode, Inc.
     https://github.com/unicode-org/icu4x
 icu_properties 2.3.0  -  Unicode-3.0
     by The ICU4X Project Developers
+    Copyright © 2020-2024 Unicode, Inc.
     https://github.com/unicode-org/icu4x
 icu_properties_data 2.3.0  -  Unicode-3.0
     by The ICU4X Project Developers
+    Copyright © 2020-2024 Unicode, Inc.
     https://github.com/unicode-org/icu4x
 icu_provider 2.3.1  -  Unicode-3.0
     by The ICU4X Project Developers
+    Copyright © 2020-2024 Unicode, Inc.
     https://github.com/unicode-org/icu4x
 ident_case 1.0.1  -  MIT OR Apache-2.0
     by Ted Driggs
     https://github.com/TedDriggs/ident_case
 idna 1.1.0  -  MIT OR Apache-2.0
     by The rust-url developers
+    Copyright (c) 2013-2025 The rust-url developers
     https://github.com/servo/rust-url/
 idna_adapter 1.2.2  -  Apache-2.0 OR MIT
     by The rust-url developers
+    Copyright (c) The rust-url developers
     https://github.com/hsivonen/idna_adapter
 indexmap 1.9.3  -  Apache-2.0 OR MIT
+    Copyright (c) 2016--2017
     https://github.com/bluss/indexmap
 indexmap 2.14.2  -  Apache-2.0 OR MIT
+    Copyright (c) 2016--2017
     https://github.com/indexmap-rs/indexmap
 infer 0.22.0  -  MIT
     by Bojan
+    Copyright (c) 2019 Bojan
     https://github.com/bojand/infer
 itoa 1.0.18  -  MIT OR Apache-2.0
     by David Tolnay
     https://github.com/dtolnay/itoa
-jiff 0.2.38  -  Unlicense OR MIT
-    by Andrew Gallant
-    https://github.com/BurntSushi/jiff
-jiff-core 0.1.1  -  Unlicense OR MIT
-    by Andrew Gallant
-    https://github.com/BurntSushi/jiff
-jiff-tzdb 0.1.9  -  Unlicense OR MIT
-    by Andrew Gallant
-    https://github.com/BurntSushi/jiff
-jiff-tzdb-platform 0.1.3  -  Unlicense OR MIT
-    by Andrew Gallant
-    https://github.com/BurntSushi/jiff
 json-patch 4.2.0  -  MIT OR Apache-2.0
     by Ivan Dubrov
+    Copyright (c) 2017 Ivan Dubrov
     https://github.com/idubrov/json-patch
 jsonptr 0.7.1  -  MIT OR Apache-2.0
     by chance dinkins, André Sá de Mello, Oliver Wangler
+    Copyright 2024 Chance Dinkins
+    Copyright (c) 2022 Chance Dinkins
     https://github.com/chanced/jsonptr
 keyboard-types 0.8.3  -  MIT OR Apache-2.0
     by Pyfisch
+    Copyright (c) 2017 Pyfisch
     https://github.com/rust-windowing/keyboard-types
 libc 0.2.191  -  MIT OR Apache-2.0
+    Copyright (c) The Rust Project Developers
     https://github.com/rust-lang/libc
 litemap 0.8.3  -  Unicode-3.0
     by The ICU4X Project Developers
+    Copyright © 2020-2024 Unicode, Inc.
     https://github.com/unicode-org/icu4x
 lock_api 0.4.14  -  MIT OR Apache-2.0
     by Amanieu d'Antras
+    Copyright (c) 2016 The Rust Project Developers
     https://github.com/Amanieu/parking_lot
 log 0.4.34  -  MIT OR Apache-2.0
     by The Rust Project Developers
+    Copyright (c) 2014 The Rust Project Developers
     https://github.com/rust-lang/log
 markup5ever 0.39.0  -  MIT OR Apache-2.0
     by The html5ever Project Developers
+    Copyright (c) 2014 The html5ever Project Developers
     https://github.com/servo/html5ever
 memchr 2.8.3  -  Unlicense OR MIT
     by Andrew Gallant, bluss
+    Copyright (c) 2015 Andrew Gallant
     https://github.com/BurntSushi/memchr
 mime 0.3.17  -  MIT OR Apache-2.0
     by Sean McArthur
+    Copyright (c) 2014 Sean McArthur
     https://github.com/hyperium/mime
 miniz_oxide 0.8.9  -  MIT OR Zlib OR Apache-2.0
     by Frommi, oyvindln, Rich Geldreich richgel99@gmail.com
+    Copyright 2013-2014 RAD Game Tools and Valve Software
+    Copyright 2010-2014 Rich Geldreich and Tenacious Software LLC
+    Copyright (c) 2017 Frommi
+    Copyright (c) 2017-2024 oyvindln
     https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide
 miniz_oxide 0.9.1  -  MIT OR Zlib OR Apache-2.0
     by Frommi, oyvindln, Rich Geldreich richgel99@gmail.com
+    Copyright 2013-2014 RAD Game Tools and Valve Software
+    Copyright 2010-2014 Rich Geldreich and Tenacious Software LLC
+    Copyright (c) 2017 Frommi
+    Copyright (c) 2017-2024 oyvindln
     https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide
-mio 1.2.4  -  MIT
-    by Carl Lerche, Thomas de Zeeuw, Tokio Contributors
-    https://github.com/tokio-rs/mio
 muda 0.20.0  -  Apache-2.0 OR MIT
+    Copyright (c) 2022-2022 Tauri Programme within The Commons Conservancy
+    Copyright 2020-2022, The Tauri Programme in the Commons Conservancy
     https://github.com/tauri-apps/muda
 new_debug_unreachable 1.0.6  -  MIT
     by Matt Brubeck, Jonathan Reem
+    Copyright (c) 2015 Jonathan Reem
     https://github.com/mbrubeck/rust-debug-unreachable
 num-conv 0.2.2  -  MIT OR Apache-2.0
     by Jacob Pratt
+    Copyright (c) Jacob Pratt
     https://github.com/jhpratt/num-conv
-num-traits 0.2.19  -  MIT OR Apache-2.0
-    by The Rust Project Developers
-    https://github.com/rust-num/num-traits
 once_cell 1.21.4  -  MIT OR Apache-2.0
     by Aleksey Kladov
     https://github.com/matklad/once_cell
@@ -416,94 +498,106 @@ option-ext 0.2.0  -  MPL-2.0
     https://github.com/soc/option-ext.git
 parking_lot 0.12.5  -  MIT OR Apache-2.0
     by Amanieu d'Antras
+    Copyright (c) 2016 The Rust Project Developers
     https://github.com/Amanieu/parking_lot
 parking_lot_core 0.9.12  -  MIT OR Apache-2.0
     by Amanieu d'Antras
+    Copyright (c) 2016 The Rust Project Developers
     https://github.com/Amanieu/parking_lot
 percent-encoding 2.3.2  -  MIT OR Apache-2.0
     by The rust-url developers
+    Copyright (c) 2013-2025 The rust-url developers
     https://github.com/servo/rust-url/
 phf 0.13.1  -  MIT
     by Steven Fackler
+    Copyright (c) 2014-2022 Steven Fackler, Yuki Okushi
     https://github.com/rust-phf/rust-phf
 phf_generator 0.13.1  -  MIT
     by Steven Fackler
+    Copyright (c) 2014-2022 Steven Fackler, Yuki Okushi
     https://github.com/rust-phf/rust-phf
 phf_macros 0.13.1  -  MIT
     by Steven Fackler
+    Copyright (c) 2014-2022 Steven Fackler, Yuki Okushi
     https://github.com/rust-phf/rust-phf
 phf_shared 0.13.1  -  MIT
     by Steven Fackler
+    Copyright (c) 2014-2022 Steven Fackler, Yuki Okushi
     https://github.com/rust-phf/rust-phf
 pin-project-lite 0.2.17  -  Apache-2.0 OR MIT
     https://github.com/taiki-e/pin-project-lite
 plist 1.10.1  -  MIT
     by Ed Barnard
+    Copyright (c) 2015 Edward Barnard
     https://github.com/ebarnard/rust-plist/
 png 0.17.16  -  MIT OR Apache-2.0
     by The image-rs Developers
+    Copyright (c) 2015 nwin
     https://github.com/image-rs/image-png
 png 0.18.1  -  MIT OR Apache-2.0
     by The image-rs Developers
+    Copyright (c) 2015 nwin
     https://github.com/image-rs/image-png
 potential_utf 0.1.6  -  Unicode-3.0
     by The ICU4X Project Developers
+    Copyright © 2020-2024 Unicode, Inc.
     https://github.com/unicode-org/icu4x
 powerfmt 0.2.1  -  MIT OR Apache-2.0
     by Jacob Pratt
+    Copyright 2023 Jacob Pratt et al.
+    Copyright (c) 2023 Jacob Pratt et al.
     https://github.com/jhpratt/powerfmt
 precomputed-hash 0.1.1  -  MIT
     by Emilio Cobos Álvarez
+    Copyright (c) 2017 Emilio Cobos Álvarez
     https://github.com/emilio/precomputed-hash
 proc-macro2 1.0.107  -  MIT OR Apache-2.0
     by David Tolnay, Alex Crichton
     https://github.com/dtolnay/proc-macro2
 quick-xml 0.42.0  -  MIT
+    Copyright (c) 2016 Johann Tuffe
     https://github.com/tafia/quick-xml
 quote 1.0.47  -  MIT OR Apache-2.0
     by David Tolnay
     https://github.com/dtolnay/quote
 raw-window-handle 0.6.2  -  MIT OR Apache-2.0 OR Zlib
     by Osspial
+    Copyright (c) 2019 Osspial
     https://github.com/rust-windowing/raw-window-handle
-ref-cast 1.0.27  -  MIT OR Apache-2.0
-    by David Tolnay
-    https://github.com/dtolnay/ref-cast
-ref-cast-impl 1.0.27  -  MIT OR Apache-2.0
-    by David Tolnay
-    https://github.com/dtolnay/ref-cast
 regex 1.13.1  -  MIT OR Apache-2.0
     by The Rust Project Developers, Andrew Gallant
+    Copyright (c) 2014 The Rust Project Developers
     https://github.com/rust-lang/regex
 regex-automata 0.4.18  -  MIT OR Apache-2.0
     by The Rust Project Developers, Andrew Gallant
+    Copyright (c) 2014 The Rust Project Developers
     https://github.com/rust-lang/regex
 regex-syntax 0.8.11  -  MIT OR Apache-2.0
     by The Rust Project Developers, Andrew Gallant
+    Copyright (c) 2014 The Rust Project Developers
     https://github.com/rust-lang/regex
 rfd 0.16.0  -  MIT
     by Poly
+    Copyright (c) 2022 Bartłomiej Maryńczak
     https://github.com/PolyMeilex/rfd
 rustc-hash 2.1.3  -  Apache-2.0 OR MIT
     by The Rust Project Developers
     https://github.com/rust-lang/rustc-hash
 same-file 1.0.6  -  Unlicense OR MIT
     by Andrew Gallant
+    Copyright (c) 2017 Andrew Gallant
     https://github.com/BurntSushi/same-file
 schemars 0.8.22  -  MIT
     by Graham Esau
-    https://github.com/GREsau/schemars
-schemars 0.9.0  -  MIT
-    by Graham Esau
-    https://github.com/GREsau/schemars
-schemars 1.2.3  -  MIT
-    by Graham Esau
+    Copyright (c) 2019 Graham Esau
     https://github.com/GREsau/schemars
 schemars_derive 0.8.22  -  MIT
     by Graham Esau
+    Copyright (c) 2019 Graham Esau
     https://github.com/GREsau/schemars
 scopeguard 1.2.0  -  MIT OR Apache-2.0
     by bluss
+    Copyright (c) 2016-2019 Ulrik Sverdrup "bluss" and scopeguard developers
     https://github.com/bluss/scopeguard
 selectors 0.38.0  -  MPL-2.0
     by The Servo Project Developers
@@ -532,47 +626,62 @@ serde_repr 0.1.21  -  MIT OR Apache-2.0
     by David Tolnay
     https://github.com/dtolnay/serde-repr
 serde_spanned 1.1.2  -  MIT OR Apache-2.0
+    Copyright (c) Individual contributors
     https://github.com/toml-rs/toml
 serde_with 3.24.0  -  MIT OR Apache-2.0
     by Jonas Bushart, Marcin Kaźmierczak
+    Copyright (c) 2015
     https://github.com/jonasbb/serde_with/
 serde_with_macros 3.24.0  -  MIT OR Apache-2.0
     by Jonas Bushart
+    Copyright (c) 2015
     https://github.com/jonasbb/serde_with/
 serialize-to-javascript 0.1.2  -  MIT OR Apache-2.0
     by Chip Reed
+    Copyright (c) 2021 Chip Reed
     https://github.com/chippers/serialize-to-javascript
 serialize-to-javascript-impl 0.1.2  -  MIT OR Apache-2.0
     by Chip Reed
+    Copyright (c) 2021 Chip Reed
     https://github.com/chippers/serialize-to-javascript
 servo_arc 0.4.3  -  MIT OR Apache-2.0
     by The Servo Project Developers
     https://github.com/servo/stylo
 sha2 0.10.9  -  MIT OR Apache-2.0
     by RustCrypto Developers
+    Copyright (c) 2006-2009 Graydon Hoare
+    Copyright (c) 2009-2013 Mozilla Foundation
+    Copyright (c) 2016 Artyom Pavlov
     https://github.com/RustCrypto/hashes
 simd-adler32 0.3.10  -  MIT
     by Marvin Countryman
+    Copyright (c) [2021] [Marvin Countryman]
     https://github.com/mcountryman/simd-adler32
 siphasher 1.0.4  -  MIT OR Apache-2.0
     by Frank Denis
+    Copyright 2012-2016 The Rust Project Developers.
+    Copyright 2016-2026 Frank Denis.
     https://github.com/jedisct1/rust-siphash
 smallvec 1.16.3  -  MIT OR Apache-2.0
     by The Servo Project Developers
+    Copyright (c) 2018 The Servo Project Developers
     https://github.com/servo/rust-smallvec
-socket2 0.6.5  -  MIT OR Apache-2.0
-    by Alex Crichton, Thomas de Zeeuw
-    https://github.com/rust-lang/socket2
 softbuffer 0.4.8  -  MIT OR Apache-2.0
+    Copyright 2022 Kirill Chibisov
     https://github.com/rust-windowing/softbuffer
 stable_deref_trait 1.2.1  -  MIT OR Apache-2.0
     by Robert Grosse
+    Copyright (c) 2017 Robert Grosse
     https://github.com/storyyeller/stable_deref_trait
 string_cache 0.9.0  -  MIT OR Apache-2.0
     by The Servo Project Developers
+    Copyright (c) 2012-2013 Mozilla Foundation
     https://github.com/servo/string-cache
 strsim 0.11.1  -  MIT
     by Danny Guo, maxbachmann
+    Copyright (c) 2015 Danny Guo
+    Copyright (c) 2016 Titus Wormer <tituswormer@gmail.com>
+    Copyright (c) 2018 Akash Kurdekar
     https://github.com/rapidfuzz/strsim-rs
 syn 2.0.119  -  MIT OR Apache-2.0
     by David Tolnay
@@ -582,36 +691,49 @@ syn 3.0.9  -  MIT OR Apache-2.0
     https://github.com/dtolnay/syn
 synstructure 0.14.0  -  MIT
     by Nika Layzell
+    Copyright 2016 Nika Layzell
     https://github.com/mystor/synstructure
 tao 0.37.1  -  Apache-2.0
     by Tauri Programme within The Commons Conservancy, The winit contributors
+    Copyright 2021-2023, The Tauri Programme in the Commons Conservancy
     https://github.com/tauri-apps/tao
 tauri 2.12.4  -  Apache-2.0 OR MIT
     by Tauri Programme within The Commons Conservancy
+    Copyright (c) 2017 - Present Tauri Apps Contributors
     https://github.com/tauri-apps/tauri
 tauri-codegen 2.7.3  -  Apache-2.0 OR MIT
     by Tauri Programme within The Commons Conservancy
+    Copyright (c) 2017 - Present Tauri Apps Contributors
     https://github.com/tauri-apps/tauri
 tauri-macros 2.7.3  -  Apache-2.0 OR MIT
     by Tauri Programme within The Commons Conservancy
+    Copyright (c) 2017 - Present Tauri Apps Contributors
     https://github.com/tauri-apps/tauri
 tauri-plugin-dialog 2.8.3  -  Apache-2.0 OR MIT
     by Tauri Programme within The Commons Conservancy
+    Copyright 2019-2022, The Tauri Programme in the Commons Conservancy
+    Copyright (c) 2017 - Present Tauri Apps Contributors
     https://github.com/tauri-apps/plugins-workspace
 tauri-plugin-fs 2.7.1  -  Apache-2.0 OR MIT
     by Tauri Programme within The Commons Conservancy
+    Copyright 2019-2022, The Tauri Programme in the Commons Conservancy
+    Copyright (c) 2017 - Present Tauri Apps Contributors
     https://github.com/tauri-apps/plugins-workspace
 tauri-runtime 2.12.2  -  Apache-2.0 OR MIT
     by Tauri Programme within The Commons Conservancy
+    Copyright (c) 2017 - Present Tauri Apps Contributors
     https://github.com/tauri-apps/tauri
 tauri-runtime-wry 2.12.2  -  Apache-2.0 OR MIT
     by Tauri Programme within The Commons Conservancy
+    Copyright (c) 2017 - Present Tauri Apps Contributors
     https://github.com/tauri-apps/tauri
 tauri-utils 2.10.2  -  Apache-2.0 OR MIT
     by Tauri Programme within The Commons Conservancy
+    Copyright (c) 2017 - Present Tauri Apps Contributors
     https://github.com/tauri-apps/tauri
 tendril 0.5.1  -  MIT OR Apache-2.0
     by Keegan McAllister, Simon Sapin, Chris Morgan
+    Copyright (c) 2015 Keegan McAllister
     https://github.com/servo/html5ever
 thiserror 2.0.21  -  MIT OR Apache-2.0
     by David Tolnay
@@ -621,145 +743,196 @@ thiserror-impl 2.0.21  -  MIT OR Apache-2.0
     https://github.com/dtolnay/thiserror
 time 0.3.55  -  MIT OR Apache-2.0
     by Jacob Pratt, Time contributors
+    Copyright (c) Jacob Pratt et al.
     https://github.com/time-rs/time
 time-core 0.1.9  -  MIT OR Apache-2.0
     by Jacob Pratt, Time contributors
+    Copyright (c) Jacob Pratt et al.
     https://github.com/time-rs/time
 time-macros 0.2.32  -  MIT OR Apache-2.0
     by Jacob Pratt, Time contributors
+    Copyright (c) Jacob Pratt et al.
     https://github.com/time-rs/time
 tinystr 0.8.4  -  Unicode-3.0
     by The ICU4X Project Developers
+    Copyright © 2020-2024 Unicode, Inc.
     https://github.com/unicode-org/icu4x
-tinyvec 1.13.3  -  Zlib OR Apache-2.0 OR MIT
-    by Lokathor
-    https://github.com/Lokathor/tinyvec
 tokio 1.54.0  -  MIT
     by Tokio Contributors
+    Copyright (c) Tokio Contributors
     https://github.com/tokio-rs/tokio
 toml 1.1.8+spec-1.1.0  -  MIT OR Apache-2.0
+    Copyright (c) Individual contributors
     https://github.com/toml-rs/toml
 toml_datetime 1.1.2+spec-1.1.0  -  MIT OR Apache-2.0
+    Copyright (c) Individual contributors
     https://github.com/toml-rs/toml
 toml_parser 1.1.5+spec-1.1.0  -  MIT OR Apache-2.0
+    Copyright (c) Individual contributors
     https://github.com/toml-rs/toml
 toml_writer 1.1.3+spec-1.1.0  -  MIT OR Apache-2.0
+    Copyright (c) Individual contributors
     https://github.com/toml-rs/toml
 tracing 0.1.44  -  MIT
     by Eliza Weisman, Tokio Contributors
+    Copyright (c) 2019 Tokio Contributors
     https://github.com/tokio-rs/tracing
 tracing-core 0.1.36  -  MIT
     by Tokio Contributors
+    Copyright (c) 2019 Tokio Contributors
     https://github.com/tokio-rs/tracing
-tray-icon 0.25.1  -  MIT OR Apache-2.0
-    https://github.com/tauri-apps/tray-icon
 typeid 1.0.3  -  MIT OR Apache-2.0
     by David Tolnay
     https://github.com/dtolnay/typeid
 typenum 1.20.1  -  MIT OR Apache-2.0
+    Copyright 2014 Paho Lurie-Gregg
+    Copyright (c) 2014 Paho Lurie-Gregg
     https://github.com/paholg/typenum
 unicode-ident 1.0.27  -  (MIT OR Apache-2.0) AND Unicode-3.0
     by David Tolnay
+    Copyright © 1991-2023 Unicode, Inc.
     https://github.com/dtolnay/unicode-ident
 unicode-segmentation 1.13.3  -  MIT OR Apache-2.0
     by kwantam, Manish Goregaokar
+    Copyright (c) 2015 The Rust Project Developers
     https://github.com/unicode-rs/unicode-segmentation
 url 2.5.8  -  MIT OR Apache-2.0
     by The rust-url developers
+    Copyright (c) 2013-2025 The rust-url developers
     https://github.com/servo/rust-url
 urlpattern 0.6.0  -  MIT
     by the Deno authors, crowlKats
+    Copyright (c) 2021 the Deno authors
     https://github.com/denoland/rust-urlpattern
 utf8_iter 1.0.4  -  Apache-2.0 OR MIT
     by Henri Sivonen
+    Copyright Mozilla Foundation
     https://github.com/hsivonen/utf8_iter
 uuid 1.28.0  -  Apache-2.0 OR MIT
     by Ashley Mannix, Dylan DPC, Hunar Roop Kahlon
+    Copyright (c) 2014 The Rust Project Developers
+    Copyright (c) 2018 Ashley Mannix, Christopher Armstrong, Dylan DPC, Hunar
+      Roop Kahlon
     https://github.com/uuid-rs/uuid
 walkdir 2.5.0  -  Unlicense OR MIT
     by Andrew Gallant
+    Copyright (c) 2015 Andrew Gallant
     https://github.com/BurntSushi/walkdir
 web-time 1.1.0  -  MIT OR Apache-2.0
+    Copyright 2023 dAxpeDDa
+    Copyright (c) 2023 dAxpeDDa
     https://github.com/daxpedda/web-time
 web_atoms 0.2.6  -  MIT OR Apache-2.0
     by The html5ever Project Developers
+    Copyright (c) 2014 The html5ever Project Developers
     https://github.com/servo/html5ever
 webview2-com 0.39.1  -  MIT
+    Copyright (c) 2021 Bill Avery
     https://github.com/wravery/webview2-rs
 webview2-com-macros 0.8.1  -  MIT
+    Copyright (c) 2021 Bill Avery
     https://github.com/wravery/webview2-rs
 webview2-com-sys 0.39.1  -  MIT
+    Copyright (c) 2021 Bill Avery
     https://github.com/wravery/webview2-rs
 winapi-util 0.1.11  -  Unlicense OR MIT
     by Andrew Gallant
+    Copyright (c) 2017 Andrew Gallant
     https://github.com/BurntSushi/winapi-util
 window-vibrancy 0.8.1  -  Apache-2.0 OR MIT
     by Tauri Programme within The Commons Conservancy
+    Copyright (c) 2020-2022 Tauri Programme within The Commons Conservancy
+    Copyright 2020-2022, The Tauri Programme in the Commons Conservancy
     https://github.com/tauri-apps/tauri-plugin-vibrancy
 windows 0.62.2  -  MIT OR Apache-2.0
+    Copyright (c) Microsoft Corporation.
     https://github.com/microsoft/windows-rs
 windows-collections 0.3.2  -  MIT OR Apache-2.0
+    Copyright (c) Microsoft Corporation.
     https://github.com/microsoft/windows-rs
 windows-core 0.62.2  -  MIT OR Apache-2.0
+    Copyright (c) Microsoft Corporation.
     https://github.com/microsoft/windows-rs
 windows-future 0.3.2  -  MIT OR Apache-2.0
+    Copyright (c) Microsoft Corporation.
     https://github.com/microsoft/windows-rs
 windows-implement 0.60.2  -  MIT OR Apache-2.0
+    Copyright (c) Microsoft Corporation.
     https://github.com/microsoft/windows-rs
 windows-interface 0.59.3  -  MIT OR Apache-2.0
+    Copyright (c) Microsoft Corporation.
     https://github.com/microsoft/windows-rs
 windows-link 0.2.1  -  MIT OR Apache-2.0
+    Copyright (c) Microsoft Corporation.
     https://github.com/microsoft/windows-rs
 windows-numerics 0.3.1  -  MIT OR Apache-2.0
+    Copyright (c) Microsoft Corporation.
     https://github.com/microsoft/windows-rs
 windows-result 0.4.1  -  MIT OR Apache-2.0
+    Copyright (c) Microsoft Corporation.
     https://github.com/microsoft/windows-rs
 windows-strings 0.5.1  -  MIT OR Apache-2.0
+    Copyright (c) Microsoft Corporation.
     https://github.com/microsoft/windows-rs
 windows-sys 0.60.2  -  MIT OR Apache-2.0
     by Microsoft
+    Copyright (c) Microsoft Corporation.
     https://github.com/microsoft/windows-rs
 windows-sys 0.61.2  -  MIT OR Apache-2.0
+    Copyright (c) Microsoft Corporation.
     https://github.com/microsoft/windows-rs
 windows-targets 0.53.5  -  MIT OR Apache-2.0
+    Copyright (c) Microsoft Corporation.
     https://github.com/microsoft/windows-rs
 windows-threading 0.2.1  -  MIT OR Apache-2.0
+    Copyright (c) Microsoft Corporation.
     https://github.com/microsoft/windows-rs
 windows-version 0.1.7  -  MIT OR Apache-2.0
+    Copyright (c) Microsoft Corporation.
     https://github.com/microsoft/windows-rs
 windows_x86_64_msvc 0.53.1  -  MIT OR Apache-2.0
+    Copyright (c) Microsoft Corporation.
     https://github.com/microsoft/windows-rs
 winnow 1.0.4  -  MIT
     https://github.com/winnow-rs/winnow
 writeable 0.6.4  -  Unicode-3.0
     by The ICU4X Project Developers
+    Copyright © 2020-2024 Unicode, Inc.
     https://github.com/unicode-org/icu4x
 wry 0.57.0  -  Apache-2.0 OR MIT
     by Tauri Programme within The Commons Conservancy
+    Copyright (c) 2020-2023 Ngo Iok Ui & Tauri Programme within The Commons
+      Conservancy
+    Copyright 2020-2023, The Tauri Programme in the Commons Conservancy
     https://github.com/tauri-apps/wry
 yoke 0.8.3  -  Unicode-3.0
     by Manish Goregaokar
+    Copyright © 2020-2024 Unicode, Inc.
     https://github.com/unicode-org/icu4x
 yoke-derive 0.8.4  -  Unicode-3.0
     by Manish Goregaokar
+    Copyright © 2020-2024 Unicode, Inc.
     https://github.com/unicode-org/icu4x
 zerofrom 0.1.8  -  Unicode-3.0
     by The ICU4X Project Developers
+    Copyright © 2020-2024 Unicode, Inc.
     https://github.com/unicode-org/icu4x
 zerofrom-derive 0.1.8  -  Unicode-3.0
     by Manish Goregaokar
+    Copyright © 2020-2024 Unicode, Inc.
     https://github.com/unicode-org/icu4x
 zerotrie 0.2.5  -  Unicode-3.0
     by The ICU4X Project Developers
+    Copyright © 2020-2024 Unicode, Inc.
     https://github.com/unicode-org/icu4x
 zerovec 0.11.8  -  Unicode-3.0
     by The ICU4X Project Developers
+    Copyright © 2020-2024 Unicode, Inc.
     https://github.com/unicode-org/icu4x
 zerovec-derive 0.11.6  -  Unicode-3.0
     by Manish Goregaokar
+    Copyright © 2020-2024 Unicode, Inc.
     https://github.com/unicode-org/icu4x
-zlib-rs 0.6.8  -  Zlib
-    https://github.com/trifectatechfoundation/zlib-rs
 zmij 1.0.23  -  MIT
     by David Tolnay
     https://github.com/dtolnay/zmij
