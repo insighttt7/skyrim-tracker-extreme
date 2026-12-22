@@ -1,41 +1,74 @@
 # Changelog
 
+## v2.3.0 - 2026-12-22
+
+New
+- Click an entry in Progress Changed to open its tab, expand the block and highlight the entry. The comparison stays open. STE clears a search or filter only if it would hide the entry.
+- Open the latest comparison from Settings > Tools > Progress Changed.
+- Search all nine categories by local or full FormID. Full IDs follow the current save's load order, including light plugins.
+- Export not done adds a Status column to the CSV. Failed quests and unticked Mark entries have separate labels.
+- Turn off UI animations under Settings > View. The change takes effect immediately and leaves theme changes, add-on transitions, smooth scrolling and the loading screen unchanged.
+- Settings > View also lets you turn off Skia Graphite. By default, WebView2 decides whether to use it. Restart STE after changing this setting.
+
+Look
+- The Add-ons list shows two entries at a time. Each shows the version and author below the name, followed by the plugin and activation status.
+- In Progress Changed, the underline now clears the tails of letters such as g, y and p.
+- The Mark and Done buttons keep their underline when pressed. The block border no longer flashes when you tick an entry with UI animations off.
+
+Fixes
+- Progress Changed skips entries with an unknown status. Disabling an add-on hides its entries without replacing the comparison. Enabling it again brings them back.
+- While a save loads or reloads, repeated clicks no longer start a second operation. Mark all can no longer change the previous character's ticks during loading.
+- Save Details stays unavailable during loading and closes if the load fails. Returning from an error restores focus to the search field unless you have opened another panel.
+- STE now reads settings.json files saved with a UTF-8 BOM, preserving settings and Mark ticks.
+- STE no longer deletes temporary folders whose names start with SkyrimTrackerExtreme_ at startup. Checking folder permissions leaves any existing .write_test file untouched.
+- Importing a JSON file with invalid progress lists no longer clears the current checklist.
+
+The program
+- Fast loading keeps the current screen visible until the next save is ready. Cancelling the file dialog or returning from a loading error leaves the previous save open.
+- Starting STE twice from the same folder brings the first window to the front. Copies in different folders can run independently.
+- Settings, Mark ticks and translations carry over from 2.2.0. STE remembers the selected tab and the Ingredients filter.
+- If the plugin list in a save differs from its declared size, STE logs a warning in data\error.log and uses the plugins it could read.
+- Rust now handles progress counts, tracking rules, statistics, FormID lookup, save comparisons and CSV exports. The command-line parser keeps the skyrim-tracker/2 JSON format.
+- The interface is written in TypeScript. Building the desktop app requires Node.js and npm. The portable app runs without either.
+- Nine CSV tables have new column names. MapMarkerExport.csv is now map_markers.csv. Map markers use six-digit local IDs. Mark quests use manual in TrackingMode, and rules use category codes such as QUST, SPEL and LCTN.
+- Add-ons that use the old columns or codes need updating. For USSEP, use USSEP - Compatibility 1.0.2.
+
 ## v2.2.0 - 2026-12-14
 
 New
-- STE now fully supports **add-ons**. They can add new entries, replace existing ones or remove them from the checklist. Enable or disable them in **Settings (F6)**. STE reloads the current save and applies only enabled add-ons whose plugins are present in that save.
-- Open **Save Details (F7)** from Settings or the keyboard. You can keep **Progress Changed (F5)** open alongside it to investigate a change between saves.
-- In **Quests**, inspect recorded stages, completion and failure labels, tracking conditions and fallback records. Manual Mark entries stay in the main checklist.
-- In **Collectibles** and **Books**, see which homes hold an item. Each match shows the container, mannequin or room ID and its plugin. An incomplete scan can show **Unknown** when the tracker cannot confirm an item.
-- Press **Ctrl + F** in Save Details to search the current list by name, ID, plugin or house. Each list remembers its search and selection. Click an ID or plugin name in the details pane to copy it.
-- Enable **Fast loading** under **Settings (F6) > View** to skip loading animations. Results appear as soon as they are ready. A static indicator appears if loading takes longer than 200 ms. The option is off by default.
+- STE now fully supports add-ons. They can add new entries, replace existing ones or remove them from the checklist. Enable or disable them in Settings (F6). STE reloads the current save and applies only enabled add-ons whose plugins are present in that save.
+- Open Save Details (F7) from Settings or the keyboard. You can keep Progress Changed (F5) open alongside it to investigate a change between saves.
+- In Quests, inspect recorded stages, completion and failure labels, tracking conditions and fallback records. Manual Mark entries stay in the main checklist.
+- In Collectibles and Books, see which homes hold an item. Each match shows the container, mannequin or room ID and its plugin. An incomplete scan can show Unknown when the tracker cannot confirm an item.
+- Press Ctrl + F in Save Details to search the current list by name, ID, plugin or house. Each list remembers its search and selection. Click an ID or plugin name in the details pane to copy it.
+- Enable Fast loading under Settings (F6) > View to skip loading animations. Results appear as soon as they are ready. A static indicator appears if loading takes longer than 200 ms. The option is off by default.
 - The player panel now shows current and maximum Health, Magicka and Stamina from the save.
-- The command-line parser now includes item locations in the `storage` section of its JSON export.
+- The command-line parser now includes item locations in the storage section of its JSON export.
 
 Look
 - The player panel keeps its four-row layout in narrow windows. Icons replace labels when space is tight. Hover over a shortened value to read it in full.
 - The level ring now shows the saved XP immediately in both themes. The compact header's completion bar and percentage turn green at 100%.
 - Updated the Shouts icon in the tabs, compact header and Statistics in both themes.
-- Renamed **Reset all settings** to **Reset view settings**. It restores the default view, including Fast loading, and keeps your Mark ticks.
+- Renamed Reset all settings to Reset view settings. It restores the default view, including Fast loading, and keeps your Mark ticks.
 
 Fixes
 - Reduced delays when loading saves and opening the compact header for the first time. Switching themes after visiting several tabs no longer briefly freezes the interface or shifts the scroll position.
 - Tab and other browser navigation keys no longer move focus or activate controls. Tracker shortcuts and text editing still work in search fields.
-- Civil War quests and military camps now follow the side chosen in *The Jagged Crown*. Joining a faction alone no longer closes the other path.
-- The game can reset the completion flag for *Dragon Hunting* after the quest ends (fixed by USSEP). Since *Dragon Research* can only be completed after *Dragon Hunting*, STE now uses stage 100 of *Dragon Research* as a fallback to confirm completion of *Dragon Hunting*.
-- *Scroll Scouting* may never start if you already have the Elder Scroll in your inventory. STE now counts it as complete when you finish *Unseen Visions*.
+- Civil War quests and military camps now follow the side chosen in The Jagged Crown. Joining a faction alone no longer closes the other path.
+- The game can reset the completion flag for Dragon Hunting after the quest ends (fixed by USSEP). Since Dragon Research can only be completed after Dragon Hunting, STE now uses stage 100 of Dragon Research as a fallback to confirm completion of Dragon Hunting.
+- Scroll Scouting may never start if you already have the Elder Scroll in your inventory. STE now counts it as complete when you finish Unseen Visions.
 - Fort Dawnguard no longer counts as discovered while its marker is visible but fast travel is unavailable. An unreadable saved marker now stays unknown in the parser.
 - Flame Stalk and Nightshade each use the variant with the most learned effects. The primary variant wins a tie. Learning all four effects requires a single variant.
 - Differences in plugin name capitalization no longer cause the tracker to miss progress.
 - Improved detection of damaged and truncated saves. Failed loads preserve the last successfully opened save.
-- Tracking rules now handle `done` and `not_done` consistently across categories. Missing plugins and unknown records no longer satisfy `not_done`.
+- Tracking rules now handle done and not_done consistently across categories. Missing plugins and unknown records no longer satisfy not_done.
 
 Content
-- The quest checklist now has 629 rows, including *Ancient Ice*, *Over the Edge* and *Smith 'N Slash*.
-- **All Treasure Maps** adds 11 manual Mark entries to Quests, covering Treasure Maps I-X and the Fort Neugrad Treasure Map.
+- The quest checklist now has 629 rows, including Ancient Ice, Over the Edge and Smith 'N Slash.
+- All Treasure Maps adds 11 manual Mark entries to Quests, covering Treasure Maps I-X and the Fort Neugrad Treasure Map.
 - Fishing and Saints and Seducers now have their own Creation Club section, separate from the Anniversary Edition section.
-- Reorganized the Blades and Dark Brotherhood blocks and removed both *Compelling Tribute* rows.
-- *The Forgemaster's Fingers* and *Black Book* are now Optional. The *Bittercup* choice determines whether *Master Transmute* is on the alternative path.
+- Reorganized the Blades and Dark Brotherhood blocks and removed both Compelling Tribute rows.
+- The Forgemaster's Fingers and Black Book are now Optional. The Bittercup choice determines whether Master Transmute is on the alternative path.
 - Updated completion and failure stage labels in Save Details. These annotations leave quest tracking conditions unchanged.
 
 ## v2.1.1 - 2026-11-07

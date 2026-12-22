@@ -1,6 +1,6 @@
 [package]
 name = "ste-core"
-version = "2.2.0"
+version = "2.3.0"
 edition = "2024"
 description = "Skyrim Tracker Extreme - save parser (no dependencies)"
 license-file = "../LICENSE.txt"
