@@ -159,8 +159,11 @@ Progress Changed (F5)
 ==============================================================================
 
 Top bar
-  - Theme switches between Dragonbone Parchment and Stalhrim Hollow.
-    STE starts with the light theme and remembers your choice.
+  - Click the theme icon to the left of Choose .ess file to select one
+    of three themes. The current theme appears on the right. STE
+    remembers your choice.
+    With the page focused, press Tab and Enter to open the picker.
+    Use the arrow keys to move, Enter to select or Esc to close.
   - Choose .ess file shows the file name after loading.
   - Search by English or translated name, Editor ID or FormID. Use 1 to 6
     hex digits for a local ID or 8 for a full ID from the current save.
@@ -235,7 +238,7 @@ Settings (F6)
                               smooth scrolling and the loading screen
                               keep their own behavior.
       Skia Graphite           On by default. WebView2 decides whether to
-                              use Graphite. Restart STE after changing it.
+                              use it. Restart STE after changing this setting.
       Fast loading            Skip the progress screen. Off by default.
   - TOOLS
       Save Details (F7)       Inspect quest stages and item storage.
@@ -246,10 +249,11 @@ Settings (F6)
       Reset Mark ticks        Remove all ticks for the current character.
                               Click Sure? within 3 seconds to confirm.
                               Closing Settings or changing saves cancels it.
-      Reset view settings     Restore the light theme, English, normal rows,
-                              All filters and visible IDs. UI animations
-                              and Skia Graphite turn on. Fast loading
-                              turns off. Restart to apply Graphite changes.
+      Reset view settings     Restore the default theme, English,
+                              normal rows, All filters and visible IDs.
+                              UI animations and Skia Graphite turn on.
+                              Fast loading turns off. Restart to apply
+                              Graphite changes.
                               Mark ticks, add-on choices, zoom, window
                               size and the last save folder are kept.
       Reset Progress Changed  Clear the latest comparison immediately.
@@ -656,8 +660,8 @@ Entry names change, including the names and sorting in Save Details.
 The interface and untranslated entries stay in English. Search accepts
 both English and translated names.
 
-STE loads the first valid file for each language code in filename order
-and logs duplicates and unreadable files in error.log.
+In lang, STE loads the first valid file for each language code in
+filename order and logs duplicates and unreadable files in error.log.
 
 
 ==============================================================================
@@ -685,8 +689,19 @@ after a successful reload. If the plugin is absent, the checkbox is
 disabled and your preference is kept.
 
 When several add-ons replace the same entry, the later plugin wins.
-Disabling an add-on preserves its Mark ticks. Add-on entries may need
-separate translations. Contact the add-on author for support.
+Disabling an add-on preserves its Mark ticks.
+
+An add-on can include its own translations. Place each language file
+beside addon.json. For example, a German translation goes here.
+
+    Skyrim Tracker Extreme\addons\xx-addon\de.json
+
+Restart STE and select the language under F6 > Language. You can use
+an add-on translation without installing the main language pack.
+Only the winning add-on supplies a translation for a replaced entry.
+Missing names use a matching base translation when available, then
+the English name. A broken translation is logged in error.log and
+does not disable the add-on.
 
 
 ==============================================================================
