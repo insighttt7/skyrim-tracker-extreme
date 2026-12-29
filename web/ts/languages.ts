@@ -1,6 +1,5 @@
 (function(){
-  /* languages */
-  // the app passes the files from lang\ (main.rs); english is built in
+  // rust combines base and add-on names before the page loads
   const LANG_KEY='skyrim-tracker-lang';
   const SECTION:Dict<string>={skyrim:'quests',dawnguard:'quests',dragonborn:'quests',subquests:'quests',bosses:'quests',treasures:'quests',locations:'locations',
     spells:'spells',shouts:'shouts',enchanting:'enchanting',ingredients:'ingredients',perks:'perks',books:'books',collectibles:'collectibles'};

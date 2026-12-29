@@ -110,7 +110,7 @@ pub(crate) fn setup(
         }
     }
     let addons = addons_json(&state.addons);
-    let langs = load_langs(&state.error_log);
+    let langs = load_langs(&state.error_log, &state.addons, &catalog);
     let translated = crate::search::languages(&catalog, &langs);
     app.manage(std::sync::Arc::new(catalog));
     let scale = app.primary_monitor().ok().flatten().map(|m| m.scale_factor()).unwrap_or(1.0);

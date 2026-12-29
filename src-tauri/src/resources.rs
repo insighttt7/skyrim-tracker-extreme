@@ -1,6 +1,7 @@
 use std::path::{Path, PathBuf};
 
 use serde_json::{Map, Value};
+use ste_core::{addons::Addon, engine::Catalog};
 
 use crate::{logging::log_error, paths::app_dir, APP_VERSION};
 
@@ -101,11 +102,8 @@ fn read_lang(path: &Path) -> Result<Value, String> {
     Ok(Value::Object(lang))
 }
 
-/// every language in lang\ (made if missing); bad files are skipped and logged
-pub(crate) fn load_langs(log: &Path) -> Vec<Value> {
-    let dir = app_dir().join("lang");
-    let _ = std::fs::create_dir_all(&dir);
-    let mut files: Vec<PathBuf> = match std::fs::read_dir(&dir) {
+fn language_files(dir: &Path) -> Vec<PathBuf> {
+    let mut files: Vec<PathBuf> = match std::fs::read_dir(dir) {
         Ok(rd) => rd
             .filter_map(|e| e.ok().map(|e| e.path()))
             .filter(|p| p.is_file() && p.extension().is_some_and(|x| x.eq_ignore_ascii_case("json")))
@@ -113,8 +111,46 @@ pub(crate) fn load_langs(log: &Path) -> Vec<Value> {
         Err(_) => return Vec::new(),
     };
     files.sort();
+    files
+}
+
+fn merge_addon_language(path: &Path, id: &str, catalog: &Catalog, langs: &mut Vec<Value>) -> Result<(), String> {
+    let local = read_lang(path)?;
+    let code = local["code"].as_str().ok_or("missing language code")?;
+    let expected = format!("{}.json", code.to_ascii_lowercase());
+    if path.file_name() != Some(expected.as_ref()) {
+        return Err(format!("language code requires {expected}"));
+    }
+
+    // qualify only keys owned by this add-on, including keys that contain colons
+    let mut names = catalog.records().iter().filter_map(|record| {
+        if record.id.addon.as_deref() != Some(id) {
+            return None;
+        }
+        let section = record.id.category.name();
+        let text = local["rows"][section][&record.id.key].as_str()?;
+        Some((section, &record.inner_key, text))
+    }).peekable();
+    if names.peek().is_none() {
+        return Err("no translations match this add-on's rows".into());
+    }
+    // keep the main pack's display name when present
+    let index = langs.iter().position(|l| l["code"] == code).unwrap_or_else(|| {
+        langs.push(serde_json::json!({"code":code, "name":local["name"], "rows":{}}));
+        langs.len() - 1
+    });
+    for (section, key, text) in names {
+        langs[index]["rows"][section][key] = Value::from(text);
+    }
+    Ok(())
+}
+
+pub(crate) fn load_langs(log: &Path, addons: &[Addon], catalog: &Catalog) -> Vec<Value> {
+    let root = app_dir();
+    let dir = root.join("lang");
+    let _ = std::fs::create_dir_all(&dir);
     let mut langs: Vec<Value> = Vec::new();
-    for f in files {
+    for f in language_files(&dir) {
         let shown = format!("lang\\{}", f.file_name().map(|n| n.to_string_lossy()).unwrap_or_default());
         match read_lang(&f) {
             Ok(l) => {
@@ -126,6 +162,17 @@ pub(crate) fn load_langs(log: &Path) -> Vec<Value> {
                 }
             }
             Err(e) => log_error(log, &format!("{shown} skipped"), &e),
+        }
+    }
+    for addon in addons.iter().filter(|a| a.error.is_none()) {
+        for path in language_files(&root.join("addons").join(&addon.folder)) {
+            let Some(stem) = path.file_stem().and_then(|s| s.to_str()) else { continue };
+            if stem.len() != 2 || !stem.bytes().all(|b| b.is_ascii_alphabetic()) {
+                continue;
+            }
+            if let Err(e) = merge_addon_language(&path, &addon.id, catalog, &mut langs) {
+                log_error(log, &format!("addons\\{}\\{stem}.json skipped", addon.folder), &e);
+            }
         }
     }
     langs

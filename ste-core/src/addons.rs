@@ -79,7 +79,7 @@ pub fn read_addons(dir: &Path, tracker_version: &str, base: &Tables) -> Vec<Addo
             for f in inner.flatten() {
                 let name = f.file_name().to_string_lossy().into_owned();
                 let low = name.to_lowercase();
-                if !(low.ends_with(".json") || low.ends_with(".csv")) || !f.path().is_file() {
+                if !(low == "addon.json" || low.ends_with(".csv")) || !f.path().is_file() {
                     continue;
                 }
                 files.push((name, std::fs::read(f.path()).map_err(|e| e.to_string())));
