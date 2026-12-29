@@ -23,17 +23,43 @@ essInput.addEventListener('change',()=>{
   TrackerLoader.pick(f);
 });
 
-/* sticky-shell scroll buttons */
-required(document.getElementById('scrollTopBtn')).addEventListener('click',()=>{
-  window.scrollTo({top:0,behavior:scrollBehavior()});
-});
-required(document.getElementById('scrollBottomBtn')).addEventListener('click',()=>{
-  const go=(b:ScrollBehavior)=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:b});
+function scrollToEdge(edge:'top'|'bottom'){
+  const gap=()=>document.documentElement.scrollHeight-window.scrollY-innerHeight;
+  const bottom=edge==='bottom';
+  if(bottom?gap()<=2:window.scrollY<=0)return;
+  const controller=new AbortController();
+  const {signal}=controller;
+  let timer=0,tries=0;
+  function cancel(){
+    controller.abort();
+    clearTimeout(timer);
+  }
+  for(const event of ['pointerdown','keydown','click']){
+    window.addEventListener(event,cancel,{capture:true,passive:true,signal});
+  }
+  window.addEventListener('wheel',()=>{
+    cancel();
+    window.scrollTo({top:window.scrollY,behavior:'instant'});
+  },{capture:true,passive:true,signal});
+  // offscreen blocks can change the page height as they come into view
+  const go=(behavior:ScrollBehavior)=>window.scrollTo({top:bottom?document.documentElement.scrollHeight:0,behavior});
+  function fix(){
+    if(gap()<=2||tries++>=5)return cancel();
+    go('auto');
+    timer=setTimeout(fix,120);
+  }
+  if('onscrollend' in window){
+    timer=setTimeout(cancel,3000);
+    window.addEventListener('scrollend',()=>{
+      if(!bottom)return cancel();
+      clearTimeout(timer);
+      timer=setTimeout(fix,30);
+    },{once:true,signal});
+  }else timer=setTimeout(bottom?fix:cancel,900);
   go(scrollBehavior());
-  // the page height may change on the way: check again at the end
-  let tries=0;const fix=()=>{const gap=document.documentElement.scrollHeight-(window.scrollY+innerHeight);if(gap>2&&tries++<5){go('auto');setTimeout(fix,120)}};
-  if('onscrollend' in window) window.addEventListener('scrollend',()=>setTimeout(fix,30),{once:true}); else setTimeout(fix,900);
-});
+}
+required(document.getElementById('scrollTopBtn')).addEventListener('click',()=>scrollToEdge('top'));
+required(document.getElementById('scrollBottomBtn')).addEventListener('click',()=>scrollToEdge('bottom'));
 
 /* search results, sticky header and tabs */
 function initializeTracker(){
