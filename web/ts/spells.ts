@@ -81,14 +81,6 @@ function updateTopSpellsStat(){
     total++;
     if(st && st.dataset.status === 'done') done++;
   });
-  document.querySelectorAll<HTMLElement>('.stat').forEach(stat=>{
-    const nameEl = stat.querySelector<HTMLElement>('.stat-name');
-    if(nameEl && nameEl.textContent.trim()==='Spells'){
-      const val = stat.querySelector<HTMLElement>('.stat-val');
-      if(val){
-        val.innerHTML = '<span class="done">'+done+'</span><span class="sep">/</span><span class="total">'+total+'</span>';
-      }
-    }
-  });
+  showTopTotal('spells',[done,total]);
 }
 

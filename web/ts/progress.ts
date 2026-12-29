@@ -75,13 +75,7 @@ function updateTopQuestStat(){
       if(isQuestDone(q))done++;
     });
   });
-  document.querySelectorAll<HTMLElement>('.stat').forEach(stat=>{
-    const nameEl=stat.querySelector<HTMLElement>('.stat-name');
-    if(nameEl&&nameEl.textContent.trim()==='Quests'){
-      const val=stat.querySelector<HTMLElement>('.stat-val');
-      if(val)val.innerHTML='<span class="done">'+done+'</span><span class="sep">/</span><span class="total">'+total+'</span>';
-    }
-  });
+  showTopTotal('quests',[done,total]);
 }
 
 function updateStatsColors(){
@@ -108,14 +102,6 @@ function updateTopLocationsStat(){
     total++;
     if(locationIsDone(q)) done++;
   });
-  document.querySelectorAll<HTMLElement>('.stat').forEach(stat=>{
-    const nameEl = stat.querySelector<HTMLElement>('.stat-name');
-    if(nameEl && nameEl.textContent.trim()==='Locations'){
-      const val = stat.querySelector<HTMLElement>('.stat-val');
-      if(val){
-        val.innerHTML = '<span class="done">'+done+'</span><span class="sep">/</span><span class="total">'+total+'</span>';
-      }
-    }
-  });
+  showTopTotal('locations',[done,total]);
 }
 

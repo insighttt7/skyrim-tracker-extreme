@@ -33,11 +33,15 @@ function showTotal(el:HTMLElement,[done,total]:CountPair){
   required(el.querySelector<HTMLElement>('.total')).textContent=String(total);
 }
 
-function engineTop(cat:string){
-  if(!engineView)return false;
+function showTopTotal(cat:string,counts:CountPair){
   const tab=cat==='quests'?'skyrim':cat;
   const el=document.querySelector<HTMLElement>('.stat[data-go="'+tab+'"] .stat-val');
-  if(el)showTotal(el,engineView.totals[cat]);
+  if(el)showTotal(el,counts);
+}
+
+function engineTop(cat:string){
+  if(!engineView)return false;
+  showTopTotal(cat,engineView.totals[cat]);
   return true;
 }
 

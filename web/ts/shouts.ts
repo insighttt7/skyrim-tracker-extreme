@@ -64,15 +64,7 @@ function updateTopShoutsStat(){
     });
     if(allLearned) done++;
   });
-  document.querySelectorAll<HTMLElement>('.stat').forEach(stat=>{
-    const nameEl = stat.querySelector<HTMLElement>('.stat-name');
-    if(nameEl && nameEl.textContent.trim()==='Shouts'){
-      const val = stat.querySelector<HTMLElement>('.stat-val');
-      if(val){
-        val.innerHTML = '<span class="done">'+done+'</span><span class="sep">/</span><span class="total">'+total+'</span>';
-      }
-    }
-  });
+  showTopTotal('shouts',[done,total]);
 }
 
 

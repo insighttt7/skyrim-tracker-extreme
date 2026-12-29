@@ -83,14 +83,6 @@ function updateTopIngredientsStat(){
     const st = q.querySelector<HTMLElement>('.chip[data-role="status"]');
     if(st && st.dataset.status === 'done') done++;
   });
-  document.querySelectorAll<HTMLElement>('.stat').forEach(stat=>{
-    const nameEl = stat.querySelector<HTMLElement>('.stat-name');
-    if(nameEl && nameEl.textContent.trim()==='Ingredients'){
-      const val = stat.querySelector<HTMLElement>('.stat-val');
-      if(val){
-        val.innerHTML = '<span class="done">'+done+'</span><span class="sep">/</span><span class="total">'+total+'</span>';
-      }
-    }
-  });
+  showTopTotal('ingredients',[done,total]);
 }
 
