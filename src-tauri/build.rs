@@ -17,13 +17,13 @@ fn compile_ui(out: &Path) {
         "../web/ipc.ts",
         "src/ipc.ts",
         "src/shim.ts",
-        "build_support/ui.cjs",
+        "build_support/ui.cts",
     ] {
         println!("cargo:rerun-if-changed={input}");
     }
     let status = Command::new("node")
         .current_dir("..")
-        .arg("src-tauri/build_support/ui.cjs")
+        .arg("src-tauri/build_support/ui.cts")
         .arg(out)
         .status()
         .expect("install Node.js and npm as described in BUILD.md");

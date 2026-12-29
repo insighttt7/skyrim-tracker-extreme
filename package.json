@@ -1,12 +1,14 @@
 {
   "name": "ste-ui",
   "private": true,
+  "engines": { "node": "^22.18.0 || >=23.6.0" },
   "scripts": {
-    "check": "tsc --noEmit",
-    "build": "node src-tauri/build_support/ui.cjs",
-    "test": "npm run build && node tests/ui.test.cjs"
+    "check": "tsc --noEmit && tsc -p tsconfig.node.json",
+    "build": "node src-tauri/build_support/ui.cts",
+    "test": "npm run build && node tests/ui.test.cts"
   },
   "devDependencies": {
+    "@types/node": "22.20.8",
     "typescript": "5.9.3"
   }
 }
