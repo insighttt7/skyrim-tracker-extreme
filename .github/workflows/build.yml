@@ -1,6 +1,5 @@
 name: Build
 
-# Builds the exe from the sources; run it by hand from the Actions tab.
 on:
   workflow_dispatch:
 
@@ -16,6 +15,7 @@ jobs:
           cache: npm
 
       - run: npm ci --ignore-scripts
+      - run: npm run check
       - run: npm test
       - name: Build
         run: cargo build --release --locked
