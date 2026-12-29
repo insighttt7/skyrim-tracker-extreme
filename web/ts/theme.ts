@@ -1,32 +1,35 @@
-function applyThemeNow(theme:string){
-  if(theme==='light'){
-    document.body.classList.add('theme-parchment');
-    themeBtn.title='Theme: Dragonbone Parchment';
-  } else {
-    document.body.classList.remove('theme-parchment');
-    themeBtn.title='Theme: Stalhrim Hollow';
+const themeBtn=required(document.getElementById('themeBtn'));
+const palette=required(document.getElementById('palette'));
+const themeOptions=Array.from(palette.querySelectorAll('button'));
+const THEME_BG:Record<Theme,string>={stalhrim:'#141a20',dragonbone:'#d3bfa3',dwemer:'#211f1d'};
+let themePending:Theme|null=null;
+function currentTheme():Theme{
+  const classes=document.body.classList;
+  return classes.contains('theme-parchment')?'dragonbone':classes.contains('theme-dwemer')?'dwemer':'stalhrim';
+}
+function drawTheme(){
+  const theme=currentTheme();
+  for(const button of themeOptions){
+    const active=button.dataset.theme===theme;
+    button.setAttribute('aria-pressed',String(active));
+    if(active){
+      themeBtn.replaceChildren(required(button.firstElementChild).cloneNode(true));
+      themeBtn.title='Theme: '+button.title;
+      themeBtn.setAttribute('aria-label',themeBtn.title);
+    }
   }
-  document.dispatchEvent(new Event('themechange'));
+  const focused=document.activeElement;
+  palette.append(...themeOptions);
+  palette.append(required(palette.querySelector('[aria-pressed=true]')));
+  if(focused instanceof HTMLButtonElement&&palette.contains(focused))focused.focus({preventScroll:true});
 }
-const THEME_BG:Dict<string>={dark:'#141a20',light:'#d3bfa3'};
-/* decode both backgrounds before revealing the window */
-const BG_PICS:Dict<HTMLImageElement|null>={dark:document.querySelector<HTMLImageElement>('.bg-pic.dark'),light:document.querySelector<HTMLImageElement>('.bg-pic.light')};
-const BG_DECODED:Dict<Promise<void>>={};
-function bgReady(theme:string){
-  const img=BG_PICS[theme];
-  if(!img||!img.decode) return Promise.resolve();
-  if(!BG_DECODED[theme]) BG_DECODED[theme]=img.decode().catch(()=>{});
-  return Promise.race([BG_DECODED[theme],new Promise(r=>setTimeout(r,1500))]);
+function bgReady(theme:Theme){
+  const img=required(document.querySelector<HTMLImageElement>('.bg-pic.'+theme));
+  return Promise.race([img.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,1500))]);
 }
-window.STE_BG_READY=Promise.all([bgReady('dark'),bgReady('light')]);
-window.steBgReady=bgReady;   // used by the app at start-up
-let themePending:string|null=null;
-function currentTheme(){
-  return document.body.classList.contains('theme-parchment')?'light':'dark';
-}
-function requestedTheme(){
-  return themePending||currentTheme();
-}
+window.STE_BG_READY=bgReady(currentTheme());
+window.steBgReady=bgReady;
+
 // save reloads still need a cover while the lists are rebuilt
 function fadeCover(cover:HTMLElement,show:boolean){
   const opacity=0.999;
@@ -42,28 +45,34 @@ function commitTheme(){
   const starting=root.classList.contains('ste-preload');
   root.classList.add('ste-preload');
   try{
-    applyThemeNow(themePending);
+    setThemeClasses(themePending);
+    drawTheme();
+    document.dispatchEvent(new Event('themechange'));
     // resolve the new colours before enabling individual hover transitions
     void root.offsetHeight;
   }finally{
     if(!starting) root.classList.remove('ste-preload');
   }
 }
-async function applyTheme(theme:string){
+async function applyTheme(theme:Theme){
+  try{localStorage.setItem(THEME_KEY,theme)}catch{}
   if(themePending){themePending=theme;return}
+  if(theme===currentTheme())return;
   themePending=theme;
   try{
-    if(reducedMotion()||!document.startViewTransition){
-      commitTheme();
-      return;
-    }
-    // coalesce rapid clicks before capturing the old frame
-    await Promise.all([bgReady(theme),new Promise(resolve=>setTimeout(resolve,80))]);
     while(themePending!==currentTheme()){
-      const transition=document.startViewTransition(commitTheme);
-      // a skipped animation rejects ready but still runs the update callback
-      transition.ready.catch(()=>{});
-      await transition.finished;
+      const target:Theme=themePending;
+      await bgReady(target);
+      if(target!==themePending)continue;
+      if(reducedMotion()||!document.startViewTransition){
+        commitTheme();
+      }else{
+        const transition=document.startViewTransition(()=>{
+          if(themePending===target)commitTheme();
+        });
+        transition.ready.catch(()=>{});
+        await transition.finished;
+      }
     }
   }finally{
     themePending=null;
@@ -71,21 +80,54 @@ async function applyTheme(theme:string){
   }
 }
 
-themeBtn.addEventListener('click',()=>{
-  const next=requestedTheme()==='light'?'dark':'light';
-  applyTheme(next);
-  try{ localStorage.setItem(THEME_KEY,next); }catch(e){}
-});
-
-/* first start: light theme (the page default); a theme picked later is remembered */
-(function(){
-  try{
-    let saved=localStorage.getItem(THEME_KEY);
-    const OLD:Dict<string>={daedric:'dark',parchment:'light'};   // theme names from 1.0.0
-    if(saved&&OLD[saved]){saved=OLD[saved];localStorage.setItem(THEME_KEY,saved);}
-    if(saved==='dark') applyThemeNow('dark');
-  }catch(e){}
-})();
+function fitPalette(){
+  if(palette.hidden)return;
+  const left=required(themeBtn.parentElement);
+  const room=Math.max(0,(left.getBoundingClientRect().left-12)/(left.currentCSSZoom||1));
+  palette.style.marginLeft=-Math.min(room,palette.offsetWidth-themeBtn.offsetWidth)+'px';
+}
+function showPalette(open:boolean,focus=false){
+  palette.hidden=!open;
+  required(themeBtn.parentElement).classList.toggle('expanded',open);
+  themeBtn.setAttribute('aria-expanded',String(open));
+  fitPalette();
+  if(focus)(open?required(palette.querySelector<HTMLButtonElement>('[aria-pressed=true]')):themeBtn).focus({preventScroll:true});
+}
+function closePalette(){
+  if(!palette.hidden)showPalette(false,palette.contains(document.activeElement));
+}
+themeBtn.addEventListener('click',()=>showPalette(true,true));
+for(const button of themeOptions){
+  button.addEventListener('click',()=>{
+    closePalette();
+    applyTheme(normalizeTheme(button.dataset.theme));
+  });
+}
+document.addEventListener('pointerdown',e=>{
+  if(e.target instanceof Node&&!palette.contains(e.target)&&!themeBtn.contains(e.target))closePalette();
+},true);
+window.addEventListener('resize',fitPalette);
+window.addEventListener('keydown',e=>{
+  if(palette.hidden)return;
+  if(e.key==='Escape'){
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    closePalette();
+    return;
+  }
+  if(['Tab','F4','F5','F6','F7'].includes(e.key)||e.ctrlKey||e.metaKey){
+    closePalette();
+    return;
+  }
+  const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1}[e.key];
+  if(!step)return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  const buttons=Array.from(palette.querySelectorAll('button'));
+  const index=buttons.findIndex(b=>b===document.activeElement);
+  buttons[(index+step+buttons.length)%buttons.length].focus({preventScroll:true});
+},true);
+drawTheme();
 
 buildFilters('skyrim');
 applyAllFilters();

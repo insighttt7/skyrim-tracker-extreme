@@ -105,6 +105,7 @@ window.ProgressChanged=(function(){
   window.addEventListener('resize',()=>{if(last) fit()});
   function open(){
     if(!last||!LoadState.canOpenPanel)return;
+    closePalette();
     const active=document.activeElement;
     if(active instanceof HTMLElement&&!box.contains(active)){
       previousFocus=active.closest('.settings-box')?document.querySelector<HTMLElement>('.set-btn'):active;

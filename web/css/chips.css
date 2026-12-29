@@ -49,12 +49,12 @@ body .inner .chip{height:24px;padding:0 9px;font-size:12px}
 .chip.hearthfire{--c:var(--c-hf)}
 .chip.rarecurios{--c:var(--c-rc)}
 body.compact-rows .chip{height:21px;padding:0 8px;font-size:11.5px}
-.chip.dawnguard,.chip.dragonborn,.chip.necromantic,.chip.hearthfire,.chip.rarecurios,.chip.ae{--pl-fill:44%;--pl-text:20%}
-.chip.not,.chip.notobtained,.chip.notdiscovered{--c:var(--c-not);--pl-fill:22%;--pl-edge:50%;--pl-text:55%}
-.chip.rarecurios,.chip.hearthfire,.chip.ae{--pl-fill:36%;--pl-text:15%}
-.chip.ae{--c:var(--c-ae);min-width:0;letter-spacing:.12em;--pl-fill:46%;--pl-text:22%}
-.chip.addon{--c:var(--c-addon);--pl-fill:36%;--pl-text:15%;letter-spacing:.1em}
-.chip.mark.m-toggle:hover,.chip.done.m-toggle:hover,.ma:hover,.ma.all:hover{--pl-fill:52%;--pl-edge:90%;--pl-text:22%}
+.chip.dawnguard,.chip.dragonborn,.chip.necromantic,.chip.hearthfire,.chip.rarecurios,.chip.ae{--pl-text:20%}
+.chip.not,.chip.notobtained,.chip.notdiscovered{--c:var(--c-not);--pl-text:55%}
+.chip.rarecurios,.chip.hearthfire,.chip.ae{--pl-text:15%}
+.chip.ae{--c:var(--c-ae);min-width:0;letter-spacing:.12em;--pl-text:22%}
+.chip.addon{--c:var(--c-addon);--pl-text:15%;letter-spacing:.1em}
+.chip.mark.m-toggle:hover,.chip.done.m-toggle:hover,.ma:hover,.ma.all:hover{--pl-text:22%}
 .q .s > .chip + .chip{margin-left:12px}
 body :is(.chip:not(.retort),.tip-body .chip-inline,.ma,.stp){padding:0 2px;font-weight:700}
 body:where(:not(.theme-parchment)) .chip,

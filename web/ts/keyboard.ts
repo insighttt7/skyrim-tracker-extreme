@@ -26,6 +26,12 @@ function ctrlShortcut(e:KeyboardEvent,code:string){
       ||commands.some(code=>ctrlShortcut(e,code))
       ||(control&&!e.altKey&&zoomKeys.has(e.code)&&(!e.shiftKey||e.code==='Equal'));
     if(appHotkey)return;
+    if(plain&&e.key==='Tab'&&e.target===document.body&&LoadState.canOpenPanel&&!document.querySelector('.settings-box.on,.progress-changed-box.on,.save-details-box.on')){
+      e.preventDefault();
+      themeBtn.focus({preventScroll:true});
+      return;
+    }
+    if(plain&&(e.key==='Enter'||e.key===' ')&&e.target.closest('#themeBtn,#palette button'))return;
     const composing=e.isComposing||e.key==='Process'||e.key==='Dead'
       ||(e.getModifierState('AltGraph')&&e.key.length===1);
     const editCommand=control&&!e.altKey&&editCommands.has(e.code)

@@ -29,6 +29,9 @@ pub(crate) struct AppState {
 }
 
 fn normalize_render_settings(settings: &mut Map<String, Value>) {
+    if !settings.get("theme").is_some_and(|v| valid_setting("theme", v)) {
+        settings.insert("theme".into(), Value::from("dragonbone"));
+    }
     let legacy = settings.remove("disable_ui_animations");
     let animations = settings.get("ui_animations").and_then(Value::as_bool)
         .or_else(|| legacy.and_then(|v| v.as_bool()).map(|disabled| !disabled))
@@ -50,15 +53,6 @@ impl AppState {
             },
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
             Err(e) => log_error(&error_log, "settings.json could not be read, defaults are used", &e.to_string()),
-        }
-        // old theme names from 1.0.0
-        let old = match settings.get("theme").and_then(Value::as_str) {
-            Some("daedric") => Some("dark"),
-            Some("parchment") => Some("light"),
-            _ => None,
-        };
-        if let Some(t) = old {
-            settings.insert("theme".into(), Value::from(t));
         }
         settings.entry("fast_loading").or_insert(Value::Bool(false));
         normalize_render_settings(&mut settings);
@@ -101,7 +95,8 @@ impl AppState {
 
 pub(crate) fn theme_background(theme: Option<&str>) -> &'static str {
     match theme {
-        Some("dark") => "#141a20",
+        Some("stalhrim") => "#141a20",
+        Some("dwemer") => "#211f1d",
         _ => "#d3bfa3",
     }
 }
@@ -113,6 +108,9 @@ pub(crate) fn hex_color(c: &str) -> (u8, u8, u8) {
 
 pub(crate) fn valid_setting(key: &str, value: &Value) -> bool {
     if !PAGE_KEYS.contains(&key) { return false; }
+    if key == "theme" {
+        return matches!(value.as_str(), Some("stalhrim" | "dragonbone" | "dwemer"));
+    }
     if value.is_null() { return true; }
     let ids = |v: &Value| v.as_array().is_some_and(|a| a.iter().all(|id| id.as_str().is_some_and(|s| !s.is_empty())));
     match key {
@@ -162,6 +160,28 @@ pub(crate) fn exclusive<T>(state: &AppState, busy: T, failed: impl FnOnce() -> T
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn theme_defaults_and_native_backgrounds() {
+        for (input, expected, color) in [
+            (json!({}), "dragonbone", "#d3bfa3"),
+            (json!({"theme":null}), "dragonbone", "#d3bfa3"),
+            (json!({"theme":"dark"}), "dragonbone", "#d3bfa3"),
+            (json!({"theme":"dragonbone"}), "dragonbone", "#d3bfa3"),
+            (json!({"theme":"stalhrim"}), "stalhrim", "#141a20"),
+            (json!({"theme":"dwemer"}), "dwemer", "#211f1d"),
+        ] {
+            let mut settings = input.as_object().unwrap().clone();
+            settings.insert("marks".into(), json!({"Eira":["quest"]}));
+            settings.insert("lang".into(), json!("RU"));
+            assert_eq!(valid_setting("theme", &input["theme"]), input["theme"] == expected);
+            normalize_render_settings(&mut settings);
+            assert_eq!(settings["theme"], expected);
+            assert_eq!(theme_background(settings["theme"].as_str()), color);
+            assert_eq!(settings["marks"], json!({"Eira":["quest"]}));
+            assert_eq!(settings["lang"], "RU");
+        }
+    }
 
     #[test]
     fn render_settings_preserve_preferences_and_remove_legacy_key() {

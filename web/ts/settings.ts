@@ -153,7 +153,7 @@ window.Settings=(function(){
       status.className='settings-status '+color;
     }
   }
-  function show(){if(!LoadState.canOpenPanel)return;window.SaveDetails.hide();refresh();fit();box.classList.add('on');window.ProgressChanged.hide()}
+  function show(){if(!LoadState.canOpenPanel)return;closePalette();window.SaveDetails.hide();refresh();fit();box.classList.add('on');window.ProgressChanged.hide()}
   function hide(){cancelMark();box.classList.remove('on')}
   document.addEventListener('savefiltersready',cancelMark);
   document.addEventListener('savestart',cancelMark);
@@ -217,8 +217,7 @@ window.Settings=(function(){
     },()=>count+' entries exported','Could not export CSV');
   }
   function resetSettings(){
-    if(requestedTheme()!=='light') applyTheme('light');
-    try{localStorage.removeItem(THEME_KEY)}catch(e){}
+    applyTheme('dragonbone');
     window.setCompactRows(false);
     window.setLanguage('EN');
     try{localStorage.removeItem(FILTER_KEY)}catch(e){}

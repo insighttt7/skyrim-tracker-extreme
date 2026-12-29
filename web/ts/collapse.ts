@@ -61,7 +61,7 @@ const measureActiveBlocks=(function(){
     queue=[];
     measure(blocksOf([...document.querySelectorAll<HTMLElement>('.panel')]));
   });
-  // density changes every block (both themes have the same heights)
+  // density changes every block (all themes have the same heights)
   let compactRows=document.body.classList.contains('compact-rows');
   new MutationObserver(()=>{const d=document.body.classList.contains('compact-rows');if(d!==compactRows){compactRows=d;all()}}).observe(document.body,{attributes:true,attributeFilter:['class']});
   let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;later(all,250)}});

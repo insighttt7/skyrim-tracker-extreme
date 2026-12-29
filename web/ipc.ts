@@ -13,7 +13,7 @@ export type LoadReply = {operation: number, name: string, settingsSaved: boolean
 )
 
 export interface PageSettings {
-  theme: string
+  theme: 'stalhrim' | 'dragonbone' | 'dwemer'
   tab: string
   dense: string
   eid: string
@@ -26,7 +26,7 @@ export interface PageSettings {
   skia_graphite: boolean
 }
 export type Setting = {
-  [K in keyof PageSettings]: {key: K, value: PageSettings[K] | null}
+  [K in keyof PageSettings]: {key: K, value: PageSettings[K] | (K extends 'theme' ? never : null)}
 }[keyof PageSettings]
 
 type Count = [done: number, total: number]

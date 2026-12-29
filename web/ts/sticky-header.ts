@@ -18,7 +18,3 @@ const shell=required(document.getElementById('stickyShell'));
   measure();
   window.refreshSticky=()=>{measure();req()};
 })();
-
-const themeBtn=required(document.getElementById('themeBtn'));
-const THEME_KEY='skyrim-tracker-theme';
-

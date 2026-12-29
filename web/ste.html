@@ -52,7 +52,7 @@
   </defs>
 </svg>
 
-<div class="bg-base"><img class="bg-pic dark" alt="" draggable="false" src="bg/stalhrim_dark_5k_q82.webp"><img class="bg-pic light" alt="" draggable="false" src="bg/dragonbone_5k_q82.webp"></div>
+<div class="bg-base"><img class="bg-pic stalhrim" alt="" draggable="false" src="bg/stalhrim_hollow5k_q82.webp"><img class="bg-pic dragonbone" alt="" draggable="false" src="bg/dragonbone_parchment5k_q82.webp"><img class="bg-pic dwemer" alt="" draggable="false" src="bg/dwemer_citadel5k_q95.webp"></div>
 
 <div class="wrap">
 
@@ -60,10 +60,12 @@
 
   <div class="topbar">
     <div class="left">
-      <button class="theme-btn" id="themeBtn" title="Theme: Dragonbone Parchment">
-        <span class="icon-moon"></span>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-      </button>
+      <div id="palette" role="group" aria-label="Theme" hidden>
+        <button type="button" data-theme="stalhrim" title="Stalhrim Hollow" aria-label="Stalhrim Hollow"><span aria-hidden="true" class="icon-moon"></span></button>
+        <button type="button" data-theme="dragonbone" title="Dragonbone Parchment" aria-label="Dragonbone Parchment"><svg aria-hidden="true" class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+        <button type="button" data-theme="dwemer" title="Dwemer Citadel" aria-label="Dwemer Citadel"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21h20M3 21V11l4-3v13m10 0V8l4 3v10M7 9V6l5-4 5 4v3M7 7h10M10 21v-6l2-2 2 2v6M12 9v1"/></svg></button>
+      </div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-controls="palette" aria-expanded="false"></button>
       <label class="choose-btn" id="chooseBtn" aria-keyshortcuts="F4 Control+o" title="Choose .ess file (F4 or Ctrl+O)">
         <svg viewBox="0 0 16 16" fill="none"><path d="M2 4a1 1 0 011-1h3l1.5 1.5H13a1 1 0 011 1V12a1 1 0 01-1 1H3a1 1 0 01-1-1V4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
         <span class="choose-label" id="chooseLabel">Choose .ess file</span>

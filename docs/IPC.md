@@ -98,11 +98,12 @@ After a successful reload, [settings.ts](../web/ts/settings.ts) persists the new
 
 ## Settings
 
-The shell supplies the initial page settings at startup. [state.rs](../src-tauri/src/state.rs) validates each `set_setting` key and value against the following `PageSettings` fields. Passing `null` removes the key.
+The shell supplies the initial page settings at startup. [state.rs](../src-tauri/src/state.rs) validates each `set_setting` key and value against the following `PageSettings` fields. Passing `null` removes any key except `theme`. The shell rejects invalid theme writes, including `null`. On startup, a missing or unrecognised theme defaults to `dragonbone`.
 
 | Value type | Keys |
 |---|---|
-| String | `theme`, `tab`, `dense`, `eid`, `lang` |
+| `stalhrim`, `dragonbone` or `dwemer` | `theme` |
+| String | `tab`, `dense`, `eid`, `lang` |
 | Boolean | `fast_loading`, `ui_animations`, `skia_graphite` |
 | Array of nonempty strings | `addons_off` |
 | Character names mapped to arrays of nonempty strings | `marks` |
