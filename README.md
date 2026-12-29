@@ -1,21 +1,41 @@
-# Skyrim Tracker Extreme
+<h1 align="center">Skyrim Tracker Extreme</h1>
 
-Skyrim Tracker Extreme (STE) is a Windows desktop app that tracks completion in Skyrim Special Edition and Anniversary Edition. It reads Skyrim save files (`.ess`) without modifying them and compares progress between saves. This repository contains the Rust parser, Tauri desktop app, web interface and tracking tables.
+<p align="center">A completion tracker for Skyrim Special Edition and Anniversary Edition.</p>
 
-[Downloads](https://www.nexusmods.com/skyrimspecialedition/mods/193801) · [User manual](docs/README.txt) · [Build requirements](BUILD.md) · [Changelog](CHANGELOG.md) · [Add-on Kit](https://github.com/insighttt7/ste-addons-kit)
+<div align="center">
+
+[![Nexus Mods](https://img.shields.io/badge/Nexus_Mods-B95216?style=flat)](https://www.nexusmods.com/skyrimspecialedition/mods/193801) [![Changelog](https://img.shields.io/github/v/tag/insighttt7/skyrim-tracker-extreme?sort=semver&label=Changelog&color=24746B&style=flat)](CHANGELOG.md) [![Add-on Kit](https://img.shields.io/badge/Add--on_Kit-343941?style=flat&logo=github&logoColor=white)](https://github.com/insighttt7/ste-addons-kit)
+
+</div>
+
+Skyrim Tracker Extreme is a Windows desktop app that reads Skyrim `.ess` save files without modifying them. It tracks completed entries and compares progress between saves.
 
 ## Contents
 
-1. [Repository structure](#repository-structure)
-2. [Architecture](#architecture)
-3. [Tables](#tables)
-4. [File formats](#file-formats)
-5. [Runtime files](#runtime-files)
-6. [Building](#building)
-7. [Command-line parser](#command-line-parser)
-8. [License](#license)
+1. [Documentation](#documentation)
+2. [Repository structure](#repository-structure)
+3. [Architecture](#architecture)
+4. [Tables](#tables)
+5. [File formats](#file-formats)
+6. [Runtime files](#runtime-files)
+7. [Building](#building)
+8. [Command-line parser](#command-line-parser)
+9. [License](#license)
+
+## Documentation
+
+| Guide | Topics |
+|---|---|
+| [User guide](docs/README.txt) | Installation, controls, tracking requirements and troubleshooting |
+| [Building on Windows](BUILD.md) | Prerequisites, tests and packaging |
+| [Tracking tables](tables/README.md) | CSV formats, row keys and tracking rules |
+| [Save parser](docs/PARSER.md) | ESS parsing, quest stages and JSON output |
+| [Desktop IPC](docs/IPC.md) | Commands and events between Rust and the WebView2 interface |
 
 ## Repository structure
+
+<details>
+<summary>View the directory tree</summary>
 
 ```text
 skyrim-tracker-extreme/
@@ -48,7 +68,7 @@ skyrim-tracker-extreme/
 │   ├── src/window.rs            WebView2 configuration and window startup
 │   ├── src/ipc.ts               typed load requests and reply validation
 │   ├── src/shim.ts              interface bridge to Tauri
-│   ├── build_support/ui.cjs     local TypeScript compiler setup and invocation
+│   ├── build_support/ui.cts     local TypeScript compiler setup and invocation
 │   ├── build.rs                 embedded web asset assembly
 │   └── tauri.conf.json          application configuration
 ├── web/
@@ -67,14 +87,17 @@ skyrim-tracker-extreme/
 │   └── build.yml                manual Windows build workflow
 ├── Cargo.toml                   workspace and release build settings
 ├── Cargo.lock                   pinned Rust dependency versions
-├── package.json                 TypeScript dependency and npm scripts
+├── package.json                 development dependencies and npm scripts
 ├── package-lock.json            pinned npm dependency versions
 ├── tsconfig.json                strict interface checks
+├── tsconfig.node.json           strict build script and test checks
 ├── build.bat                    Windows build and release packaging
 ├── BUILD.md
 ├── CHANGELOG.md
 └── LICENSE.txt
 ```
+
+</details>
 
 ## Architecture
 
@@ -122,6 +145,23 @@ Keep hexadecimal IDs as text to preserve leading zeros. The tables and the [sear
 
 Translation files in `lang/` use `ste-lang/1` and map row keys to localized names by category. Each add-on has its own directory under `addons/` with an `addon.json` manifest (`ste-addon/1`). Both directories are relative to the executable.
 
+An add-on can include partial translations beside `addon.json`. For example, `addons/my-addon/de.json` can translate a quest from that add-on's CSV.
+
+```json
+{
+  "format": "ste-lang/1",
+  "code": "DE",
+  "name": "German",
+  "rows": {
+    "quests": { "MQ101": "Entfesselt" }
+  }
+}
+```
+
+Use a lowercase two-letter filename matching the uppercase language code. Copy the exact `Key` from the category's CSV, or `EditorID` if it has no `Key` column. STE adds the add-on ID internally. English names stay in the CSV.
+
+A language appears in F6 even without a main pack if at least one translation matches an installed, valid add-on row. The main pack supplies the language name when available. Otherwise the first matching add-on in folder order supplies it. Only the winning row's translation applies. An eligible base translation can fill a gap, followed by the English name. Invalid translation files are logged separately and leave the add-on enabled.
+
 ## Runtime files
 
 The executable embeds the compiled interface, fonts, backgrounds and base tables. STE loads translations and add-ons from disk at startup. The following tree shows the portable package with the default data directory and both runtime files present.
@@ -149,7 +189,7 @@ At startup, [paths.rs](src-tauri/src/paths.rs) creates each candidate directory 
 
 If all three checks fail, STE falls back to the temporary directory itself. The choice of data directory affects only settings and diagnostics. The paths to `lang/` and `addons/` stay relative to the executable.
 
-- `settings.json` stores preferences, window geometry, disabled add-on IDs and manual marks grouped by character name. [state.rs](src-tauri/src/state.rs) writes changes to a temporary file in the same directory and renames it to `settings.json`.
+- `settings.json` stores preferences, window geometry, disabled add-on IDs and manual marks grouped by character name. The `theme` field records which of the three themes is selected. [state.rs](src-tauri/src/state.rs) writes changes to a temporary file in the same directory and renames it to `settings.json`.
 - `error.log` is created on the first diagnostic write. [logging.rs](src-tauri/src/logging.rs) appends timestamped entries for errors and warnings, including invalid add-ons, unreadable translations and conflicting rules.
 
 ## Building
@@ -160,7 +200,7 @@ The desktop build uses Node.js and npm to compile strict TypeScript. [build.rs](
 
 | Generated directory | Contents |
 |---|---|
-| `node_modules/` | Local TypeScript compiler. [ui.cjs](src-tauri/build_support/ui.cjs) runs `npm ci` if the compiler is missing. |
+| `node_modules/` | Local TypeScript compiler and Node.js types. [ui.cts](src-tauri/build_support/ui.cts) runs `npm ci` if the compiler is missing. |
 | `.ste-js/` | JavaScript emitted by `npm run build` and used by the interface tests. |
 | `target/` | Default Cargo output directory for compiled binaries and intermediate files, including the desktop build's TypeScript output. |
 | `src-tauri/gen/` | Tauri-generated configuration schemas and permission manifests. |
